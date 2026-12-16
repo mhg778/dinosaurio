@@ -15021,8 +15021,8 @@ if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); el
 
 (function () {
 'use strict';
-var W = window, D = document, DRAFT_KEY = 'dino_draft_v3', DRAFT_MAX = 10;
-var inAudit = false, catDef26 = false, confirmClr = false, draftCodes = [];
+var W = window, D = document, DRAFT_KEY = 'dino3_sim_v1', LEGACY_KEY = 'dino_draft_v3', DRAFT_MAX = 10;
+var inAudit = false, catDef26 = false, confirmClr = false, confirmRst = false, draftCodes = [], perfilGuardado = null, PERFIL_BASE = null;
 
 var AREAS = {
   ALL: [],
@@ -15055,8 +15055,70 @@ function cleanCodes(arr) {
   }
   return o;
 }
-function loadDraft() { try { var r = W.localStorage && W.localStorage.getItem(DRAFT_KEY); draftCodes = r ? cleanCodes(JSON.parse(r)) : []; } catch (e) { draftCodes = []; } }
-function saveDraft() { try { if (W.localStorage) W.localStorage.setItem(DRAFT_KEY, JSON.stringify(draftCodes)); } catch (e) { } }
+/* Almacén local {v:1, perfil:{…}, borrador:[códigos]} en «dino3_sim_v1». Si no existe, se lee la clave anterior «dino_draft_v3» (solo la lista de códigos). */
+var CAMPOS = ['aspEscala', 'aspExp', 'aspTit', 'aspCur', 'aspArea', 'aspZona', 'aspGenServ', 'aspGenAcad', 'aspGenOtro'];
+function leerAlmacen() {
+  try {
+    var r = W.localStorage && W.localStorage.getItem(DRAFT_KEY), o;
+    if (r) { o = JSON.parse(r); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; }
+    r = W.localStorage && W.localStorage.getItem(LEGACY_KEY);
+    if (r) return { v: 1, borrador: JSON.parse(r) };
+  } catch (e) { }
+  return null;
+}
+function perfilActual() {
+  if (!$('aspExp')) return perfilGuardado;
+  var p = {}; CAMPOS.forEach(function (id) { p[id] = $(id).value; }); return p;
+}
+function loadDraft() {
+  var o = leerAlmacen();
+  draftCodes = o ? cleanCodes(o.borrador) : [];
+  perfilGuardado = o && o.perfil && typeof o.perfil === 'object' ? o.perfil : null;
+}
+function saveDraft() {
+  try {
+    if (!W.localStorage) return;
+    var o = { v: 1, borrador: draftCodes }, p = perfilActual();
+    if (p) o.perfil = p;
+    perfilGuardado = p;
+    W.localStorage.setItem(DRAFT_KEY, JSON.stringify(o));
+  } catch (e) { }
+}
+/* Pone en el formulario solo los valores válidos: una opción que exista en los desplegables y un número dentro de min y max. */
+function aplicarPerfil(p) {
+  if (!p || typeof p !== 'object') return;
+  CAMPOS.forEach(function (id) {
+    var el = $(id), v = p[id], n; if (!el || v == null) return; v = String(v);
+    if (el.tagName === 'SELECT') { if (Array.prototype.some.call(el.options, function (o) { return o.value === v; })) el.value = v; }
+    else { n = parseFloat(v.replace(',', '.')); if (isFinite(n) && n >= +el.min && n <= +el.max) el.value = String(n); }
+  });
+}
+/* Perfiles de ejemplo con valores inventados para probar; los méritos generales quedan como estaban de partida. */
+var EJEMPLOS = {
+  inicio: { aspEscala: 'Tropa y Marinería', aspExp: 0, aspTit: 1, aspCur: 2, aspArea: 'ALL', aspZona: 'ALL' },
+  tecnico: { aspEscala: 'Suboficial', aspExp: 5, aspTit: 2, aspCur: 4, aspArea: 'TIC', aspZona: 'ALL' },
+  senior: { aspEscala: 'Oficial', aspExp: 12, aspTit: 4, aspCur: 8, aspArea: 'TIC', aspZona: 'ALL' }
+};
+function cargarEjemplo(k) {
+  if (!EJEMPLOS[k]) return;
+  aplicarPerfil(Object.assign({}, PERFIL_BASE, EJEMPLOS[k]));
+  renderBaremo(); saveDraft(); toast('Perfil de ejemplo cargado. Cambia lo que quieras.');
+}
+function renderRst() {
+  var box = $('aspRstBox'); if (!box) return;
+  box.innerHTML = confirmRst
+    ? '<span class="as-n" style="margin:0 6px 0 0">¿Borrar tu perfil y ' + (draftCodes.length === 1 ? 'la plaza' : 'las ' + draftCodes.length + ' plazas') + ' del borrador?</span><button type="button" id="aspRstOk" style="border-color:var(--danger);color:var(--danger)">Confirmar</button><button type="button" id="aspRstNo">Cancelar</button>'
+    : '<button type="button" id="aspRst" class="as-lnk">Restablecer perfil y borrador</button>';
+  if ($('aspRst')) $('aspRst').onclick = function () { confirmRst = true; renderRst(); };
+  if ($('aspRstNo')) $('aspRstNo').onclick = function () { confirmRst = false; renderRst(); };
+  if ($('aspRstOk')) $('aspRstOk').onclick = restablecer;
+}
+function restablecer() {
+  aplicarPerfil(PERFIL_BASE); draftCodes = []; confirmRst = false; confirmClr = false;
+  notifyDraft(); renderRst();
+  try { if (W.localStorage) { W.localStorage.removeItem(DRAFT_KEY); W.localStorage.removeItem(LEGACY_KEY); } } catch (e) { }
+  toast('Perfil y borrador restablecidos.');
+}
 function findRow26(code) {
   var C = W.RAW_CATALOG || [], s = String(code), i, fb = null;
   for (i = 0; i < C.length; i++) if (String(C[i][2]) === s) { if (C[i][0] === 2026) return C[i]; if (!fb) fb = C[i]; }
@@ -15076,7 +15138,7 @@ function rowMeta(r) {
   return { years: yrs, reused: reused };
 }
 function notifyDraft() {
-  saveDraft();
+  saveDraft(); renderRst();
   if ($('tabDraftLabel')) $('tabDraftLabel').textContent = 'Tu borrador (' + draftCodes.length + '/10)';
   if ($('aspDraftKpi')) $('aspDraftKpi').textContent = draftCodes.length + ' / 10';
   renderDraft(); syncCatBtns(); if ($('aspAltList')) renderBaremo();
@@ -15150,6 +15212,8 @@ function injectCss() {
     '.asp-cat-draft-btn{margin-left:4px;padding:4px 8px;font:600 12px var(--font-ui,system-ui,sans-serif);border-radius:6px;border:1px solid var(--cta);background:transparent;color:var(--cta);cursor:pointer}.asp-cat-draft-btn:hover{background:var(--cta);color:var(--cta-ink)}' +
     '.asp-cat-draft-btn.in{background:transparent;color:#b4e86c}' +
     '.plaza-modal-box{border-color:var(--mode-accent,var(--cyan))!important;border-top:3px solid var(--mode-accent,var(--cyan))!important}' +
+    '.as-ej button{padding:0 12px;font-size:13px}' +
+    '.as-lnk{color:var(--muted)!important;font:500 13px var(--font-ui,system-ui,sans-serif)}' +
     '@media(max-width:960px){.as-g{grid-template-columns:1fr}}' +
     '@media(max-width:600px){.as-f2,.as-f3,.as-ks{grid-template-columns:1fr}.as-r{grid-template-columns:38px 1fr}.as-bs{grid-column:1/-1}}';
   D.head.appendChild(s);
@@ -15235,6 +15299,26 @@ function probarEnLab(escala, comunes) {
   W.DINO_SHELL.enterMode('plan', 'plan-entrada');
   if (W.DINO_SHELL.showToast) W.DINO_SHELL.showToast('Perfil cargado como ' + (comunes ? 'Cuerpos Comunes' : esc2 + ' de Ejércitos') + ': experiencia, titulación y cursos', 3200);
 }
+/* Siguiente hito: de los tres méritos (un curso, un nivel de titulación, el siguiente tramo de experiencia), el salto más pequeño que aún suma. */
+function siguienteHito(b) {
+  var base = b.e26.total, cand = [], g, y;
+  function suma(yrs, tit, nC) { return baremoDe(yrs, tit, nC, '2026').total - base; }
+  if (b.nCur < 8) {
+    g = suma(b.yrs, b.tit, b.nCur + 1);
+    if (g > 1e-9) cand.push({ g: g, t: 'un curso afín más (20 horas o más)' + (b.nCur + 1 >= 8 ? ', el último que cuenta' : '') });
+  }
+  if (b.tit < 5) {
+    g = suma(b.yrs, Math.floor(b.tit) + 1, b.nCur);
+    if (g > 1e-9) cand.push({ g: g, t: 'un nivel más de titulación afín' });
+  }
+  for (y = Math.floor(b.yrs) + 1; y <= 35; y++) {
+    g = suma(y, b.tit, b.nCur);
+    if (g > 1e-9) { cand.push({ g: g, t: 'llegar a ' + y + ' años de experiencia civil afín (' + (y - b.yrs === 1 ? '1 año más' : fmt(y - b.yrs, 0) + ' años más') + ')' }); break; }
+  }
+  if (!cand.length) return 'Has llegado al tope de cada apartado del baremo 2026 (' + fmt(base, 1) + ' / 50): no queda ningún mérito por sumar.';
+  cand.sort(function (a, c) { return a.g - c.g; });
+  return 'Siguiente hito: ' + cand[0].t + ' suma ' + fmtS(cand[0].g, 1) + ' pts y deja el mérito específico en ' + fmt(base + cand[0].g, 1) + ' / 50.';
+}
 function getBaremo() {
   var yrs = Math.max(0, parseFloat(($('aspExp') || {}).value || 7) || 0);
   var tit = parseFloat(($('aspTit') || {}).value || 3) || 0;
@@ -15261,6 +15345,7 @@ function renderBaremo() {
     $('aspCurNote').textContent = b.nCur > 8 ? 'Tope alcanzado: cuentan como máximo 8 cursos (4,0 puntos).' : 'Cada curso de 20 h o más suma 0,5 puntos (máximo 8 cursos = 4,0 puntos).';
     $('aspCurNote').className = b.nCur > 8 ? 'as-cw' : 'as-n';
   }
+  if ($('aspHito')) $('aspHito').textContent = siguienteHito(b);
   if ($('aspBrk')) $('aspBrk').textContent = 'Desglose 2026: experiencia ' + fmt(b.e26.expPts, 1) + ' · titulación ' + fmt(b.e26.titulosPts, 1) + ' · cursos ' + fmt(b.e26.otrosCursosPts, 1) + ' pts.';
 
   var listEl = $('aspAltList'), cnt = $('aspAltCnt'); if (!listEl) return;
@@ -15300,6 +15385,7 @@ function mountBaremo() {
   var p = D.createElement('section'); p.id = 'paneAspBaremo'; p.className = 'dino-tab-pane'; p.style.display = 'none';
   p.innerHTML =
     '<div class="as-g"><div class="as-c"><div class="as-h"><h2>Calcula tu puntuación con el baremo 2026</h2> <span class="ev-badge ev-obs">Apéndice 3</span></div>' +
+    '<div role="group" aria-label="Perfiles de ejemplo" style="margin-bottom:10px"><p class="as-n" style="margin:0 0 6px">Prueba con un perfil de ejemplo (valores inventados):</p><div class="as-bs as-ej"><button type="button" data-aej="inicio">Acceso inicial</button><button type="button" data-aej="tecnico">Técnico, 5 años</button><button type="button" data-aej="senior">Senior, 10+ años</button></div></div>' +
     '<div class="as-f2">' +
       '<label class="as-f">Categoría<select id="aspEscala"><option value="Oficial">Oficial</option><option value="Suboficial">Suboficial</option><option value="Tropa y Marinería">Tropa y Marinería</option><option value="ALL">Todas</option></select></label>' +
       '<label class="as-f">Años de experiencia civil afín<input type="number" id="aspExp" min="0" max="35" value="7"></label>' +
@@ -15313,12 +15399,14 @@ function mountBaremo() {
     '<div class="as-f3" style="margin-top:8px"><label class="as-f">Servicio previo (0-10)<input type="number" id="aspGenServ" min="0" max="10" step="0.5" value="0"></label><label class="as-f">Académicos (0-10)<input type="number" id="aspGenAcad" min="0" max="10" step="0.5" value="5"></label><label class="as-f">Generales (0-30)<input type="number" id="aspGenOtro" min="0" max="30" step="0.5" value="4"></label></div></details>' +
     '<div class="as-ks"><div class="as-k hi"><div class="as-kl">Mérito específico 2026</div><div class="as-kv" id="aspScore26">21,0 / 50</div><div class="as-n" id="aspScoreDiff"></div></div>' +
     '<div class="as-k"><div class="as-kl">Nota total estimada</div><div class="as-kv" style="color:var(--text)" id="aspScoreTot">30,0 / 100</div><div class="as-n">Con bloques generales</div></div>' +
-    '<div class="as-k"><div class="as-kl">Plazas en borrador</div><div class="as-kv" id="aspDraftKpi">0 / 10</div><div class="as-n">Límite base 7.1.f</div></div></div></div>' +
+    '<div class="as-k"><div class="as-kl">Plazas en borrador</div><div class="as-kv" id="aspDraftKpi">0 / 10</div><div class="as-n">Límite base 7.1.f</div></div></div><p class="as-n" id="aspHito" style="margin-top:10px"></p><div class="as-bs" id="aspRstBox" style="margin-top:8px"></div></div>' +
     '<div class="as-c"><div class="as-h"><h3>Vacantes compatibles en 2026</h3><span class="as-n" id="aspAltCnt" style="margin:0"></span></div><div id="aspAltList"></div></div></div>';
   ancla.parentNode.insertBefore(p, ancla);
+  PERFIL_BASE = perfilActual();
+  p.querySelectorAll('[data-aej]').forEach(function (b) { b.onclick = function () { cargarEjemplo(b.getAttribute('data-aej')); }; });
   $('aspToLab').onclick = function () { probarEnLab(); };
   ['aspEscala', 'aspExp', 'aspTit', 'aspCur', 'aspArea', 'aspZona', 'aspGenServ', 'aspGenAcad', 'aspGenOtro'].forEach(function (id) {
-    var el = $(id); if (el) { el.addEventListener('input', renderBaremo); el.addEventListener('change', renderBaremo); }
+    var el = $(id); if (el) { el.addEventListener('input', function () { renderBaremo(); saveDraft(); }); el.addEventListener('change', function () { renderBaremo(); saveDraft(); }); }
   });
 }
 
@@ -15416,7 +15504,7 @@ function boot() {
     var d = W.DINO_SHARE.decodeState(W.location ? W.location.hash : '');
     if (d && Array.isArray(d.d) && d.d.length) draftCodes = cleanCodes(d.d);
   }
-  mountBaremo(); setupCatalog(); hook(); notifyDraft(); syncViews();
+  mountBaremo(); aplicarPerfil(perfilGuardado); setupCatalog(); hook(); notifyDraft(); syncViews();
   var n = 0, iv = setInterval(function () {
     n++; if (W.DINO_CATALOG_READY && W.RAW_CATALOG && W.RAW_CATALOG.length) { clearInterval(iv); renderBaremo(); renderDraft(); syncCatBtns(); } else if (n > 60) clearInterval(iv);
   }, 150);
@@ -16312,6 +16400,7 @@ function injectPrintCss() {
   if ($('dino3-print-css')) return;
   var s = D.createElement('style'); s.id = 'dino3-print-css';
   s.textContent =
+    '@page{margin:10mm 12mm}' +
     '@media print{' +
       'html,body{background:#fff!important}' +
       '#dinoBg,#dinoBar,#dinoPortal,#dinoAyuda,#dinoTip,#dinoToast{display:none!important}' +
@@ -16331,6 +16420,7 @@ function injectPrintCss() {
       '#printReport .p3-kpi{border:.7pt solid #777;padding:2.5mm;background:#f7f9fa}' +
       '#printReport .p3-kpi b{display:block;font:700 13pt Arial,sans-serif;color:#000}' +
       '#printReport .p3-warn{font-weight:700;color:#000;text-decoration:underline}' +
+      '#printReport table.p3-draft{table-layout:fixed;font-size:8.5pt;margin:1.5mm 0 0}#printReport table.p3-draft td{padding:1mm 1.5mm}#printReport table.p3-draft td.num{font-size:8.5pt}' +
       '#printReport tr,#printReport figure,#printReport .p3-kpis{break-inside:avoid;page-break-inside:avoid}' +
     '}';
   D.head.appendChild(s);
@@ -16462,7 +16552,7 @@ function buildDraftPDFHtml() {
   var rows = items.length ? items.map(function (it) {
     var r = it.row;
     var hist = it.years && it.years.length ? (it.years.join(', ') + ' (' + it.years.length + '/4)') : '2026';
-    var warn = it.reused ? '<span class="p3-warn">Código reutilizado (citar con año 2026)</span>' : 'Sin incidencias de código';
+    var warn = it.reused ? '<span class="p3-warn">Reutilizado: citar año 2026</span>' : 'Sin incidencias';
     return '<tr><td class="num"><strong>' + it.rank + '</strong></td>' +
       '<td class="num"><strong>' + esc(it.code) + '</strong></td>' +
       '<td>' + (r ? esc(r[1]) : '-') + '</td>' +
@@ -16478,7 +16568,7 @@ function buildDraftPDFHtml() {
     '<p class="p3-meta">Fecha: ' + esc(fecha) + ' · Orden de preferencias (límite base 7.1.f: 10 plazas)</p>' +
     kpiHtml +
     '<h2>Plazas seleccionadas por orden de preferencia</h2>' +
-    '<table><thead><tr><th class="num">#</th><th class="num">Código</th><th>Ejército</th><th>Categoría</th><th class="num">Plazas</th><th>Cometido y unidad</th><th>Historial 2023-2026</th><th>Control de código</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<table class="p3-draft"><colgroup><col style="width:4%"><col style="width:8%"><col style="width:8%"><col style="width:11%"><col style="width:6%"><col style="width:38%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr><th class="num">#</th><th class="num">Código</th><th>Ejército</th><th>Categoría</th><th class="num">Plazas</th><th>Cometido y unidad</th><th>Historial 2023-2026</th><th>Control de código</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '</div>';
 }
 
