@@ -188,9 +188,9 @@
 
     <div class="wrap" id="dinoMain" role="main" tabindex="-1">
         <div class="vista-cab" id="vistaCab"><div class="vista-tx"><h2 id="vistaTit">DINOSAURIO</h2><p id="vistaSub"></p></div>
-<div id="dinoCtx" role="group" aria-label="Cuerpo o escala que se analiza" hidden>
+<div id="dinoCtx" role="group" aria-label="Escala que se analiza" hidden>
   <div class="ctx-in">
-    <details class="ctx-menu" id="ctxMenu"><summary id="ctxSum"><span class="ctx-l" id="ctxCuerpoL">Cuerpo</span><strong id="ctxCuerpoV">Oficiales</strong></summary>
+    <details class="ctx-menu" id="ctxMenu"><summary id="ctxSum"><span class="ctx-l" id="ctxCuerpoL">Escala</span><strong id="ctxCuerpoV">Oficiales</strong></summary>
     <div class="ctx-seg" id="catSelector" role="group" aria-labelledby="ctxCuerpoL"><button type="button" class="cat-btn sel" data-cat="oficiales">Oficiales</button><button type="button" class="cat-btn" data-cat="suboficiales">Suboficiales</button><button type="button" class="cat-btn" data-cat="tropa">Tropa y Marinería</button><button type="button" class="cat-btn" data-cat="comunes">Cuerpos Comunes</button></div></details>
     <span class="ctx-hint" id="dinoCtxHint"></span>
   </div>
@@ -872,7 +872,7 @@
     <p>Los resultados se ordenan y se pueden marcar como favoritos. Un botón aplica el escenario al Laboratorio. Se guardan en CSV (Excel), en JSON reabrible o en un informe imprimible a PDF, con los supuestos y el aviso de que las sensibilidades son ilustrativas.</p>
     <p><strong>Un escenario con mejor resultado no es una recomendación</strong>: es una comparación dentro del modelo. La columna de años de servicio usa una aproximación continua para poder comparar cambios pequeños.</p>
     <h4>Ayuda integrada en las seis pestañas</h4>
-    <p>Cada pestaña tiene su propia ayuda, dentro de la herramienta y junto a lo que explica. Al pasar el ratón (o al enfocar con el teclado) por un rótulo aparece un <strong>globo</strong> con una explicación breve en lenguaje llano. Junto a los rótulos principales hay un icono <strong>ⓘ</strong>: al pulsarlo se abre el panel de ayuda en el paso que corresponde. El botón <strong>«Ayuda»</strong>, al principio de cada pestaña, abre un panel flotante sin salir de la página.</p>
+    <p>Cada pestaña tiene su propia ayuda, dentro de la herramienta y junto a lo que explica. Al pasar el ratón (o al enfocar con el teclado) por un rótulo aparece un <strong>globo</strong> con una explicación breve en lenguaje llano. Junto a los rótulos principales hay un icono <strong>ⓘ</strong>: al pulsarlo muestra esa misma explicación y, si el rótulo tiene un paso del tutorial, abre el panel de ayuda en ese paso. El botón <strong>«Ayuda»</strong>, al principio de cada pestaña, abre un panel flotante sin salir de la página.</p>
     <p>El panel explica la tarea de esa pestaña en pasos ilustrados, indica lo que puede y no puede decirse con sus resultados y propone qué hacer si algo no sale. El panel se puede imprimir y los globos se pueden desactivar desde él.</p>
     <p>Las cifras de los globos y de los pasos se comprueban automáticamente contra lo que muestra o calcula la herramienta, y el mismo contenido genera el manual impreso. En pantallas táctiles no hay «pasar el ratón»: los iconos ⓘ y el panel funcionan, pero los globos de botones y de etiquetas de evidencia no se muestran.</p>
     <h4 id="docGlosario">Glosario de términos</h4>
@@ -5255,8 +5255,8 @@ function __dinoEsc(v) {
       gn = { oficiales: 'Oficial', suboficiales: 'Suboficial', tropa: 'Tropa y Marinería' };
     var go = cat === 'comunes' ? a.value === 'Cuerpos Comunes' && c.value === 'ALL' : c.value === gn[cat];
     n.textContent = go
-      ? 'Cuerpo elegido: ' + dQ + '. El listado sigue esa selección; puedes ajustar los filtros del catálogo.'
-      : 'Cuerpo elegido: ' +
+      ? 'Escala elegida: ' + dQ + '. El listado sigue esa selección; puedes ajustar los filtros del catálogo.'
+      : 'Escala elegida: ' +
         dQ +
         '. Estás utilizando filtros manuales del catálogo; volver a pulsar una categoría superior los sincroniza.';
   };
@@ -12044,11 +12044,11 @@ window.DINO_DATASET = {
     }
   }
 
-  /* Cabecera de cada vista: título y para qué sirve (una frase). El cuerpo solo aparece donde cambia la cifra. */
+  /* Cabecera de cada vista: título y para qué sirve (una frase). La escala solo aparece donde cambia la cifra. */
   var CABECERAS = {
-    'plan-fuerza': { t: 'Plantilla y retorno', s: 'Cómo evoluciona la plantilla hasta 2040 según el baremo, las bajas y el cupo, y cuántos años de servicio útil aporta.', cuerpo: true },
-    'plan-entrada': { t: 'Edad de ingreso', s: 'Qué edad media tienen los que entran según las reglas de puntuación. Mueve una regla y mira cuánto cambia.', cuerpo: true },
-    'plan-opt': { t: 'Optimización y oferta', s: 'Qué cambios de baremo logran una edad objetivo con la menor distorsión y cuánto aporta la repesca.', cuerpo: true },
+    'plan-fuerza': { t: 'Plantilla y retorno', s: 'Evolución de la plantilla hasta 2040 según baremo, bajas y cupo, y años de servicio útil.', cuerpo: true },
+    'plan-entrada': { t: 'Edad de ingreso', s: 'Edad media de quienes entran según las reglas. Mueve una regla y mira cuánto cambia.', cuerpo: true },
+    'plan-opt': { t: 'Optimización y oferta', s: 'Qué cambios de baremo logran una edad objetivo con poca distorsión y qué aporta la repesca.', cuerpo: true },
     'asp-baremo': { t: 'Tu puntuación y destinos', s: 'Calcula tu puntuación con el baremo 2026 y mira qué vacantes encajan con tu perfil.', cuerpo: false },
     'asp-cat': { t: 'Catálogo 2023-2026', s: 'Las vacantes de las cuatro convocatorias, con aviso de los códigos que se reutilizan.', cuerpo: false },
     'asp-draft': { t: 'Tu borrador', s: 'Ordena hasta 10 plazas preferentes y prepara la lista para imprimir.', cuerpo: false }
@@ -12308,7 +12308,7 @@ window.DINO_DATASET = {
     }
   }
 
-  /* Menú del Cuerpo (3.32): el resumen muestra siempre el cuerpo activo; se cierra al elegir, al pulsar fuera y con Escape. */
+  /* Menú de la escala (3.32): el resumen muestra siempre la escala activa; se cierra al elegir, al pulsar fuera y con Escape. */
   function iniciarMenuCuerpo() {
     var m = $('ctxMenu'), sel = $('catSelector'), val = $('ctxCuerpoV'); if (!m || !sel || !val) return;
     function sync() { var b = sel.querySelector('.cat-btn.sel') || sel.querySelector('.cat-btn.active'); if (b) val.textContent = b.textContent; }
@@ -13541,7 +13541,7 @@ function montar() {
     '<p class="fa-sub" id="faEscVacio">Todavía no hay escenarios guardados. Guarda dos o más para verlos lado a lado.</p>' +
     '<div class="fa-tw" id="faEscTabla" tabindex="0" role="region" aria-label="Comparación de escenarios guardados"></div>' +
     '<p class="fa-sub fa-w" id="faEscAviso" role="status"></p>' +
-    '<p class="fa-sub">Los escenarios se guardan solo en este navegador. El ejército, el horizonte y el cuerpo elegidos arriba se aplican a todas las columnas.</p>';
+    '<p class="fa-sub">Los escenarios se guardan solo en este navegador. Lo elegido arriba en ejército, horizonte y escala se aplica a todas las columnas.</p>';
   antes.parentNode.insertBefore(el, antes.nextSibling);
   [['faEscB', 'baremo'], ['faEscR', 'bajas'], ['faEscC', 'cupo']].forEach(function (x) {
     $(x[0]).onchange = function (ev) { inc[x[1]] = ev.target.checked; render(ultimaComp); };
@@ -15249,7 +15249,7 @@ function renderBaremo() {
       '<span class="as-n" style="margin:0">' + esc(m.years.join(', ')) + ' (' + m.years.length + '/4)</span></div>' +
       '<div style="margin:6px 0 4px"><strong>' + esc(r[6]) + '</strong> · <span class="as-n">' + esc(r[7]) + '</span></div>' +
       (r[10] ? '<div class="as-n">Titulación: ' + esc(r[10]) + '</div>' : '') + extra +
-      '<div class="as-bs" style="margin-top:8px"><button type="button" class="' + (inD ? '' : 'as-p') + '" data-aa="' + esc(cod) + '">' + (inD ? '✓ En borrador' : '+ Añadir al borrador') + '</button><button type="button" data-af="' + esc(cod) + '">Ver ficha</button>' +
+      '<div class="as-bs" style="margin-top:8px"><button type="button" class="' + (inD ? '' : 'as-p') + '" data-aa="' + esc(cod) + '" aria-label="' + (inD ? 'Quitar la plaza ' : 'Añadir la plaza ') + esc(cod) + (inD ? ' del borrador' : ' al borrador') + '">' + (inD ? '✓ En borrador' : '+ Borrador') + '</button><button type="button" data-af="' + esc(cod) + '">Ver ficha</button>' +
       (n ? '<button type="button" data-al="' + esc(r[3]) + '" data-com="' + (comunes ? '1' : '') + '">Probar en el Laboratorio</button>' : '') + '</div></div>';
   }
   listEl.innerHTML =
@@ -15310,7 +15310,7 @@ function syncCatBtns() {
       btn.setAttribute('data-draft-code', cod); btn.onclick = function () { DINO_DRAFT.toggle(cod); };
       td.appendChild(btn);
     }
-    var inD = DINO_DRAFT.has(cod); btn.classList.toggle('in', inD); btn.textContent = inD ? '✓ En borrador' : '+ Borrador';
+    var inD = DINO_DRAFT.has(cod); btn.classList.toggle('in', inD); btn.textContent = inD ? '✓ En borrador' : '+ Borrador'; btn.setAttribute('aria-label', (inD ? 'Quitar la plaza ' : 'Añadir la plaza ') + cod + (inD ? ' del borrador' : ' al borrador'));
   });
 }
 function setupCatalog() {
@@ -15709,7 +15709,7 @@ function showTip(el) {
     var sub = D.createElement('div'); sub.className = 'a3-tip-s';
     sub.textContent = el.hasAttribute('data-help-step')
       ? ('Clic en ⓘ: abre el paso ' + hStep + ' del tutorial')
-      : ('Más detalle en el botón «?» (paso ' + hStep + ')');
+      : ('Más detalle en el botón «Ayuda» (paso ' + hStep + ')');
     g.appendChild(sub);
   }
   g.hidden = false;
@@ -15787,7 +15787,7 @@ var HELP = {
         ['¿Qué significa la línea de la escala 2026 bajo la columna 1?', 'El mismo cálculo con −0,05 años, unos 18 días menos en la edad media de los seleccionados. Sale de un análisis externo que aplicó la escala 2026 a las solicitudes de 2023-2025, con medianas anuales de −0,03, −0,07 y −0,04. Es una simulación, no un descenso observado, y su intervalo, de −0,23 a +0,10, incluye el cero. El método y sus límites están en Documentación.'],
         ['¿Por qué cambiar el baremo mueve tan despacio la edad de la plantilla?', 'Por la inercia del personal ya en plantilla (2.989 efectivos en 2025): el baremo solo modifica las nuevas incorporaciones.'],
         ['¿Cómo junto varios cambios a la vez?', 'En «Escenario combinado», bajo las tres columnas: marca baremo, bajas y cupo. Se simulan juntos, así que el resultado no tiene por qué ser la suma de las columnas; la línea de debajo muestra ambas cifras.'],
-        ['¿Qué guarda un escenario?', 'Los cambios marcados con sus cifras, los supuestos y el cupo futuro. No guarda resultados: se recalculan con el ejército, el horizonte y el cuerpo que tengas elegidos. Quedan solo en este navegador, no viajan en el enlace compartido y se pierden si borras los datos del navegador.'],
+        ['¿Qué guarda un escenario?', 'Los cambios marcados con sus cifras, los supuestos y el cupo futuro. No guarda resultados: se recalculan con lo que tengas elegido en ejército, horizonte y escala. Quedan solo en este navegador, no viajan en el enlace compartido y se pierden si borras los datos del navegador.'],
         ['¿Frente a qué se comparan los escenarios?', 'Frente a «sin cambios» con sus mismos supuestos y el cupo de 2026 constante. Con cupo por fases difiere de las columnas de arriba, cuyo «sin cambios» ya incluye las fases.'],
         ['¿Qué representa la franja sombreada en el gráfico 2D?', 'La franja donde está el 80 % central de las edades de la plantilla (percentiles P10 y P90), no un margen de error estadístico.'],
         ['¿Por qué pone «Más de H años» en renovación de la mitad?', 'Porque dentro del horizonte elegido el personal de partida de 2025 sigue pesando más del 50 % del total.']]
@@ -15812,7 +15812,7 @@ var HELP = {
           ['«Puedo sumar la repesca, la escala de 2026 y el tope del modelo.»', 'Son métodos distintos con datos distintos: la pantalla Conclusiones los ordena por tamaño, no los suma.'],
          ['«La repesca explica el descenso de edad de 2023 a 2024.»', 'En 2023 no se puede separar la repesca porque las plazas del catálogo no cuadran con las clasificadas; solo se reconstruyen 2024 y 2025.'],
         ['«La segunda vuelta es un procedimiento oficial en vigor.»', 'El simulador de segunda vuelta es un ejercicio hipotético con tasas supuestas por ti.']],
-    q: [['El objetivo de edad que busco no es factible', 'Solo son alcanzables los objetivos dentro del rango mostrado debajo del selector para el cuerpo activo.'],
+    q: [['El objetivo de edad que busco no es factible', 'Solo son alcanzables los objetivos dentro del rango mostrado debajo del selector para la escala activa.'],
         ['¿De dónde salen las edades de «Quién solicita y quién entra»?', 'De los listados oficiales (Anexo I clasificados y Anexo II no clasificados) procesados fuera de la aplicación. La aplicación solo guarda recuentos y medias de 5 o más personas; no guarda ningún dato que identifique a personas.'],
         ['¿Qué muestra la subvista «Conclusiones»?', 'Junta en una pantalla lo que mueve la edad media de entrada con los datos de 2023-2025: la diferencia entre clasificadas y solicitantes, la repesca, la escala de 2026 y el tope del modelo, cada una con su etiqueta de evidencia. No calcula nada nuevo: lee las cifras de las demás pantallas. Son métodos distintos, así que se comparan en tamaño, no se suman.'],
         ['¿Qué muestra «Cuánto cambia la edad por la repesca»?', 'La edad de las clasificadas reales frente a la que saldría si cada vacante tuviera solo las plazas del catálogo, sin las reasignadas. Se reconstruye fuera de la aplicación y sirve para ver cuánto del descenso se debe a la repesca. No es una medida: supone el orden de prelación por vacante y que nadie cambia de petición.'],
@@ -15908,16 +15908,16 @@ function buildTutorialSteps(mode) {
 
   return [
     {
-      n: 1, v: 'plan-fuerza', t: 'Elige cuerpo, ejército y horizonte',
-      svg: SV.frame('Elegir ámbito y horizonte', 'Esquema de los selectores de cuerpo, ejército y horizonte', 'Plantilla y retorno', '#54c8ff',
-        SV.R(14, 34, 112, 32, '#142234', '#54c8ff', 1.3, 6) + SV.T(24, 48, 'Cuerpo / Escala', 8, '#8fa6be') + SV.T(24, 60, 'Oficiales ▾', 10, '#e6eff9', 'start', '700') + SV.cal(1, 126, 36) +
+      n: 1, v: 'plan-fuerza', t: 'Elige escala, ejército y horizonte',
+      svg: SV.frame('Elegir ámbito y horizonte', 'Esquema de los selectores de escala, ejército y horizonte', 'Plantilla y retorno', '#54c8ff',
+        SV.R(14, 34, 112, 32, '#142234', '#54c8ff', 1.3, 6) + SV.T(24, 48, 'Escala', 8, '#8fa6be') + SV.T(24, 60, 'Oficiales ▾', 10, '#e6eff9', 'start', '700') + SV.cal(1, 126, 36) +
         SV.R(138, 34, 118, 32, '#142234', '#2c4054', 1, 6) + SV.T(148, 48, 'Ejército', 8, '#8fa6be') + SV.T(148, 60, 'Fuerzas Armadas', 9.5, '#e6eff9', 'start', '700') +
         SV.R(266, 34, 100, 32, '#142234', '#54c8ff', 1.3, 6) + SV.T(276, 48, 'Horizonte', 8, '#8fa6be') + SV.T(276, 60, hH + ' años ▾', 10, '#54c8ff', 'start', '700') + SV.cal(2, 366, 36) +
         SV.R(14, 80, 352, 42, '#142234', '#2c4054', 1, 7) +
         SV.T(24, 98, 'Plantilla oficial de partida (cierre 2025): 2.989 reservistas', 9.5, '#e6eff9', 'start', '700') +
         SV.T(24, 113, 'Edad media calibrada: 50,2 años · Límites: 61 años (OF/SOF) y 58 (Tropa)', 8.5, '#a9bed4') +
-        SV.bubble(136, 'Cada grupo tiene su modelo:', 'Cambiar de cuerpo ajusta los límites de edad y los pesos.')),
-      cap: '<p>Selecciona el cuerpo arriba (<b>①</b>) y fija ejército y horizonte (actualmente <b>' + hH + ' años</b>, <b>②</b>) en la tira de filtros de <b>Plantilla y retorno</b>.</p>'
+        SV.bubble(136, 'Cada grupo tiene su modelo:', 'Cambiar de escala ajusta los límites de edad y los pesos.')),
+      cap: '<p>Selecciona la escala arriba (<b>①</b>) y fija ejército y horizonte (actualmente <b>' + hH + ' años</b>, <b>②</b>) en la tira de filtros de <b>Plantilla y retorno</b>.</p>'
     },
     {
       n: 2, v: 'plan-fuerza', t: 'Compara baremo, bajas anuales y cupo',
