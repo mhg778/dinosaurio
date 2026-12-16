@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DINOSAURIO 3.0</title>
     <style id="dino-css">*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#0b1119;color:#e4edf7;font:15px/1.5 Arial,sans-serif}:root{--bg:#0b1119;--panel:#121d29;--panel-2:#182735;--border:#304255;--muted:#adc0d4;--dim:#9bb0c5;--text:#e4edf7;--cyan:#54c8ff;--lime:#b6df72;--warn:#ffab9b;--danger:#ffa3a6;--khaki:#e4edf7;--accent:#54c8ff;--accent-2:#ff9d8a;--olive:#284657;--olive-light:#b6df72;--radius:12px;--radius-sm:6px}[hidden],.hidden{display:none !important}a{color:var(--cyan);cursor:pointer}button,input,select{font:inherit}button,select,input[type='number']{border:1px solid var(--border);border-radius:7px;background:#192c3d;color:var(--text);padding:8px 10px}button{cursor:pointer;min-height:36px}button:disabled{opacity:0.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}input[type='checkbox']{accent-color:var(--cyan);width:17px;height:17px}input[type='range']{width:100%;accent-color:var(--cyan);min-height:28px}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left}th{font-weight:700;color:var(--muted)}.num,.big-number,input[type='number']{font-variant-numeric:tabular-nums}.num{text-align:right}h1,h2,h3{line-height:1.25;margin:0 0 10px}h1{font-size:26px;letter-spacing:0.08em}h2{font-size:18px}h3{font-size:16px}p{margin:6px 0 12px}.wrap{max-width:1420px;margin:auto;padding:0 24px}.snap-actions,.mc-export-row,.rot3d-controls,.mode-switch{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cat-btn{padding:7px 12px}.cat-btn.sel,.journey-btn.active,.mode-btn.sel,.rot3d-btn.active{background:var(--sel-bg);border-color:var(--mode-accent);color:#fff;font-weight:700}.ev-badge,.pill,.status-pill,.lever-beta-badge,.badge-code,.dino-tag,.badge-ejercito,.delta-tag{display:inline-block;border:1px solid var(--border);border-radius:5px;padding:2px 6px;font-size:12px}.ev-obs,.fixed{color:var(--ev-obs)}.ev-est{color:var(--ev-est)}.ev-rec{color:var(--ev-rec)}.modified{color:var(--warn)}.error,.danger,.infeasible{color:var(--danger)}.minor,.sub,.mc-foot,.chart-foot,.sens-sub,.delta-note{color:var(--muted);font-size:13px}.f-right{float:right}.lab-context-bar,.evidence-status-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:9px;margin:10px 0}.journey-btn{display:block;text-align:left;padding:14px;flex:1}.journey-btn strong,.journey-btn span{display:block}.journey-btn small{color:var(--muted)}.lab-workspace-grid{display:grid;grid-template-columns:minmax(330px,0.85fr) minmax(430px,1.15fr);gap:22px;align-items:start;margin-top:16px}.lab-workspace-grid>div:nth-child(2){position:sticky;top:12px}.card,.evidence-card,.mc-card,.policy-panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px;min-width:0}.policy-panel{border-color:#497891}.policy-field{display:block;margin:14px 0}.policy-field strong{float:right;color:var(--cyan)}.policy-field input{display:block;margin-top:6px}.lever-group-title{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px}.lever-item-card{border:1px solid var(--border);border-radius:9px;background:#152332;padding:12px;margin-bottom:10px}.lever-item-card.modified{border-color:#548093}.l-top,.l-tit,.l-met,.l-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.l-top{justify-content:space-between;margin-bottom:6px}.lever-name{font-weight:700;font-size:14px}.l-met{font-size:12px;color:var(--muted)}.lever-val-scen{color:var(--cyan);font-weight:700}.l-wrap{flex:1;min-width:120px}.lever-num-input{width:76px;padding:6px !important}.btn-lever-reset{padding:6px 9px}.descriptive,.merit-detail,details{border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:12px}.triple-display-grid,.mc-kpi-grid,.delta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.display-box,.mc-kpi,.delta-item{background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:14px}.display-label,.kl,.di-label{font-size:12px;color:var(--muted)}.big-number{font-size:32px;line-height:1.3;font-weight:700;white-space:nowrap}.cyan,.kv,.di-val{color:var(--cyan)}.dim{color:var(--muted)}.lime{color:var(--lime)}.amber{color:var(--warn)}canvas{display:block;width:100%;height:auto;max-width:100%}.chart-overlay{font-size:12px;border:1px solid var(--border);padding:8px;margin-bottom:8px}.ov-row,.ss-row{display:flex;justify-content:space-between;gap:10px}.hyp-only{display:none}.hyp-active .hyp-only{display:flex}.snap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.snap-col{padding:12px;border:1px solid var(--border);border-radius:8px;min-width:0}.snap-title{font-weight:700}.snap-empty{font-size:13px;color:var(--muted);padding:12px 0}.snap-stats{font-size:12px}.snap-actions{margin-top:10px}.mc-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;padding:14px;background:var(--panel-2);border-radius:8px}.mc-ctrl{flex:1;min-width:160px}.mc-ctrl label{display:block;color:var(--muted);font-size:13px}.mc-snap-checks{min-width:160px}.mc-snap-check{display:flex;align-items:center;gap:6px}.mc-run-btn{background:var(--cta);color:var(--cta-ink);min-height:42px}.mc-kpi-grid{grid-template-columns:repeat(4,1fr)}.kv{font-size:22px;font-weight:700}.mc-chart-box{padding:14px;border:1px solid var(--border);border-radius:9px;margin:14px 0;display:none}.mc-card.has-results .mc-chart-box{display:block}.empty-state{text-align:center;padding:28px;background:#152332;border:1px dashed #4a687f;border-radius:9px;margin:14px 0}.mc-legend,.mc-multi-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:8px 0}.mc-export-row{margin-top:12px}.mc-status{padding:8px 0;color:var(--cyan)}.mc-spectral-box{margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}.mc-spectral-box canvas{max-height:65vh;object-fit:contain}.cap-note{display:none;padding:10px;border:1px solid #977747;background:#302b21;color:#f4d9a6;font-size:13px;margin-top:8px}.cap-note.show{display:block}.chart-box,.bayes-note,.target-setting-box{background:var(--panel-2);padding:12px;border-radius:8px;margin:10px 0}.doc-dialog{max-width:1000px;width:90vw;max-height:88vh;background:var(--float);color:var(--text);border:1px solid var(--float-line);border-radius:12px;padding:0}.doc-dialog::backdrop{background:#000b}.doc-dialog-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel)}.doc-dialog-body{padding:18px;overflow:auto}.doc-tab-btn.active{border-color:var(--cyan)}.doc-section h4{color:var(--cyan);margin:16px 0 6px}.doc-table{font-size:13px}footer{padding:18px 24px;text-align:center;color:var(--muted);font-size:13px}.pag-btn{padding:5px 9px}.catalog-table-wrap{overflow:auto}#chartAgeEffect{margin:12px 0}#printReport{display:none}@media (max-width:960px){.lab-workspace-grid{grid-template-columns:1fr}.lab-workspace-grid>div:nth-child(2){position:static}.wrap{padding:0 14px}.big-number{font-size:27px}}@media (max-width:620px){.triple-display-grid,.snap-grid,.mc-kpi-grid{grid-template-columns:1fr 1fr}.display-box:last-child{grid-column:1/-1}.journey-btn{min-width:220px}.big-number{font-size:26px}.l-met{width:100%}.mc-ctrl{min-width:140px}.doc-dialog{width:96vw}h1{font-size:23px}}@media print{body>*:not(#printReport){display:none !important}#printReport{display:block !important;background:white;color:black;padding:12px;font:14px Arial}#printReport table{border-collapse:collapse}#printReport td,#printReport th{border:1px solid #aaa;padding:6px}#printReport img{max-width:100%}}.journey-selector-card{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.journey-btn{min-width:0;padding:14px 16px;text-align:left;background:#101b26;border-radius:10px}.journey-btn strong{display:block;font-size:16px;margin:3px 0}.journey-btn small{font-size:12px}.journey-btn.active{box-shadow:inset 3px 0 0 var(--cyan)}.lab-context-bar,.lever-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lab-context-bar{padding:10px 12px;background:#101b26;border:1px solid var(--border);border-radius:10px}.context-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.l-top{display:flex;justify-content:space-between;gap:8px}.l-met{display:flex;gap:7px;align-items:center;white-space:nowrap}.l-ctrl{display:grid;grid-template-columns:minmax(0,1fr) 64px 32px;gap:8px;align-items:center;margin-top:7px}.lever-num-input{width:64px !important;min-height:32px !important}.lever-group-title{display:flex;gap:8px;align-items:center;padding:12px 0 6px;border-top:1px solid rgba(255,255,255,0.08)}.lever-group-title .f-right{margin-left:auto}details.descriptive,details.fold-panel{margin-top:12px;background:#101b26;border:1px solid #497891;border-radius:9px;padding:0}details.descriptive[open],details.fold-panel[open]{background:#142331}.snap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.snap-col{border:1px solid var(--border);border-radius:9px;padding:10px;background:#101b26;min-width:0}.snap-title{font-size:13px;font-weight:700}.snap-empty{padding:18px 4px;color:var(--muted);font-size:12px}.ss-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(255,255,255,0.06);font-size:12px}.delta-per-block,.sens-per-block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dpb-row,.spb-row{display:flex;justify-content:space-between;gap:6px;padding:6px;background:#101b26;border:1px solid var(--border);border-radius:6px;font-size:12px}.mc-card{padding:16px}.mc-controls{display:grid;grid-template-columns:minmax(300px,1.6fr) repeat(3,minmax(150px,1fr)) auto;gap:12px;align-items:end;padding:12px;background:#101b26;border:1px solid var(--border);border-radius:10px}.mc-ctrl label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.mc-val{display:block;color:var(--cyan);font-size:12px;margin-top:5px}.mc-snap-checks{display:flex;gap:7px;flex-wrap:wrap}.mc-snap-check{font-size:12px}.mc-run-btn{min-height:40px;white-space:nowrap;background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}.mc-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.mc-kpi{padding:10px;text-align:center;border:1px solid var(--border);border-radius:9px;background:#101b26}.mc-kpi .kv{font-size:19px;font-weight:700;color:var(--cyan)}.mc-kpi .kl{font-size:12px;color:var(--muted)}.mc-chart-box{padding:12px;border:1px solid var(--border);border-radius:10px;background:#101b26}.mc-chart-box canvas{display:block;width:100%;max-height:360px}.empty-state{padding:14px;margin:10px 0;border:1px dashed #497891;border-radius:10px;background:rgba(84,200,255,0.05)}.mc-export-row{padding-top:10px;border-top:1px dashed var(--border)}.mc-status{min-height:20px;font-size:12px;color:var(--muted);padding:5px 0}.mc-spectral-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)}.pdf-report .pdf-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.pdf-report .pdf-kpi{border:1px solid #aebdc8;border-radius:2mm;padding:3mm;background:#f3f7fa}.pdf-report .pdf-kpi b{display:block;font-size:14pt;color:#173a52}.pdf-report h1{font-size:18pt;color:#173a52}.pdf-report h2{font-size:11pt;color:#173a52;border-bottom:1px solid #8aa3b5}.pdf-report .pdf-sub,.pdf-report .pdf-note{font-size:8.5pt;color:#52616d}@media (max-width:960px){.mc-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.snap-grid{grid-template-columns:1fr}}@media (max-width:620px){.journey-selector-card{grid-template-columns:1fr}.mc-controls,.mc-kpi-grid{grid-template-columns:1fr 1fr}.mc-run-btn{grid-column:1/-1}.l-ctrl{grid-template-columns:minmax(0,1fr) 58px 30px}.delta-per-block,.sens-per-block{grid-template-columns:1fr}.cat-btn,.btn-doc-header{font-size:12px;padding:6px 8px}}@media print{@page{size:A4;margin:10mm}#printReport{padding:0 !important;font:10pt Arial !important}#printReport table{width:100%;border-collapse:collapse;font-size:8.4pt}#printReport th{background:#173a52 !important;color:#fff !important}#printReport th,#printReport td{border:1px solid #b8c5ce !important;padding:1.6mm 2mm}}.dino-tab-pane{display:block;width:100%}.badge-extra,.badge-pill,.delta-reforma-pill,.rule-constancy-tag,.mc-pill,.subtotal-badge,.lever-count-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--border);background:var(--panel-2);color:var(--muted)}.badge-extra{border-color:rgba(255,141,145,0.45);color:var(--danger);background:rgba(255,141,145,0.1)}.badge-pill,.mc-pill{border-color:rgba(84,200,255,0.4);color:var(--cyan);background:rgba(84,200,255,0.1)}.delta-reforma-pill{border-color:rgba(182,223,114,0.4);color:var(--lime);background:rgba(182,223,114,0.1)}.rule-constancy-tag{border-color:rgba(255,157,138,0.35);color:var(--warn);background:rgba(255,157,138,0.08)}.lever-count-badge.has-mod{border-color:var(--cyan);color:var(--cyan);background:rgba(84,200,255,0.12)}.ev-sup{color:var(--ev-sup);border:1px dashed var(--ev-sup);background:rgba(244,163,200,0.08)}.ev-pro{color:var(--ev-pro);border-color:rgba(216,180,254,0.5);background:rgba(216,180,254,0.1)}.est{color:var(--warn);border-color:rgba(255,157,138,0.4)}.context-label,.ref-lbl{font-size:12px;color:var(--muted);font-weight:600}.baremo-switcher{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.baremo-btn,.btn-sm,.btn-preset,.doc-link-btn,.doc-close-btn{padding:5px 10px;font-size:12.5px;border-radius:6px;border:1px solid var(--border);background:#152535;color:var(--muted);min-height:30px;cursor:pointer}.baremo-btn.active,.btn-sm.active,.btn-preset.active{background:var(--sel-bg);border-color:var(--mode-accent);color:#fff;font-weight:700}.btn-jump-mc,.btn-solve-recipe,.btn-snap-action{width:100%;margin-top:10px;padding:10px 14px;font-weight:700;border-radius:8px;background:var(--surface-2);border:1px solid var(--ctl-line);color:#fff}.btn-solve-recipe{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}.snap-a{border-color:#8fae4a}.snap-b{border-color:#e3453f}.snap-c{border-color:#c9a8ff}.lab-actions-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.card-header,.delta-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}.delta-panel,.recipe-proposal-card,.pareto-box,.sec-card{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}.highlight{border-color:var(--cyan) !important;box-shadow:inset 0 0 0 1px rgba(84,200,255,0.25)}.delta-box{border-color:rgba(182,223,114,0.45)}.zero{color:var(--muted);opacity:0.75}.plus{color:var(--warn);border-color:rgba(255,157,138,0.45)}.minus{color:var(--lime);border-color:rgba(182,223,114,0.45)}.lever-slider,.mc-select,.mc-snap-cb{cursor:pointer}.mc-snap-dot,.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}.dot-a,.dot-{background:#e3453f}.dot-b{background:#4a90d9}.dot-c{background:#8fae4a}.sw-band90{border-radius:2px;width:14px;background:rgba(255,157,138,0.22);border:1px solid rgba(255,157,138,0.5)}.sw-band50{border-radius:2px;width:14px;background:rgba(255,157,138,0.45);border:1px solid rgba(255,157,138,0.75)}.sw-hist{border-radius:0;width:14px;height:0;border-top:2px dashed var(--khaki)}.switch{position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.slider-toggle{display:none;width:14px;height:14px;border-radius:3px;border:1px solid var(--border)}.track-wrap{position:relative;width:100%;display:flex;align-items:center}.zone-base{display:none}.dpb-bar-wrap,.spb-bar-wrap{flex:1;height:7px;background:#0b131c;border-radius:4px;position:relative;overflow:hidden;min-width:50px;align-self:center}.dpb-bar{position:absolute;top:0;height:100%;border-radius:4px}.dpb-bar.pos{background:var(--lime);left:50%}.dpb-bar.neg{background:var(--danger);right:50%}.spb-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--warn))}.dpb-label,.spb-label{color:var(--muted);font-size:12px;min-width:62px}.dpb-val,.spb-val{font-weight:700;font-size:12px;text-align:right;min-width:48px}.sens-title{margin:14px 0 4px;font-size:14px;color:var(--khaki);display:flex;align-items:center;gap:8px}.ref-col{border-color:rgba(255,157,138,0.45) !important}.snap-body{margin-top:8px}.mode-banner{padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:#101b26;margin-bottom:14px;border-left:4px solid var(--cyan)}.mode-banner.politica{border-left-color:var(--warn)}.mode-banner.catalogo{border-left-color:var(--cyan)}.mode-banner.decodificador{border-left-color:#c084fc}.filter-grid,.catalog-search-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0;padding:12px;background:var(--panel-2);border:1px solid var(--border);border-radius:10px}.filter-field,.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}.filter-field input,.filter-field select,.field input,.field select{width:100%}.obs-grid-3col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.obs-col{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:14px}.obs-col-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--border)}.obs-metric-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px}.obs-metric-row .val{font-weight:700;font-variant-numeric:tabular-nums}.val.pos{color:var(--lime)}.catalog-table{width:100%;border-collapse:collapse;font-size:13px}.catalog-table th{background:#101b26;color:var(--khaki);padding:9px 8px;border-bottom:2px solid var(--border)}.catalog-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.06);vertical-align:top}.catalog-table tr:hover td{background:rgba(84,200,255,0.05)}.table-pagination{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:8px}.pag-btns,.preset-pills-row,.target-inputs-row,.doc-dialog-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.doc-dialog-nav{padding:10px 16px;border-bottom:1px solid var(--border);background:#101b26}.target-setting-title{font-weight:700;color:var(--warn);margin-bottom:8px;font-size:14px}.target-inputs-row{margin:10px 0}.target-input-field{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);background:var(--panel);padding:6px 10px;border-radius:7px;border:1px solid var(--border)}.target-input-field input{width:78px;text-align:right;font-weight:700}.comb-card{transition:border-color 0.15s}.comb-card:hover{border-color:var(--cyan) !important}.plaza-modal-backdrop{position:fixed;inset:0;background:rgba(6,11,17,0.82);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px;backdrop-filter:blur(3px)}.plaza-modal-backdrop.open{display:flex}.plaza-modal-box{background:var(--float);border:1px solid var(--float-line);border-radius:12px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:20px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.75)}.plaza-modal-close{float:right;background:#192c3d;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:4px 10px;cursor:pointer}.plaza-modal-close:hover{border-color:var(--danger);color:var(--danger)}.report-snap-block{margin:8px 0}.equity-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:12px}.eq-col{background:#101b26;border:1px solid var(--border);border-radius:7px;padding:8px;text-align:center}.eq-col.active{border-color:var(--cyan)}@media (max-width:760px){.obs-grid-3col,.equity-compare{grid-template-columns:1fr}}.wrap,.dino-tab-pane,.lab-workspace-grid,.lab-workspace-grid>*,.card,.evidence-card,.mc-card,.policy-panel{max-width:100%;min-width:0}.lab-context-bar,.lever-toolbar,.lever-toolbar-btns,.context-group,.baremo-switcher,.snap-actions,.mc-export-row,.rot3d-controls{flex-wrap:wrap;min-width:0;max-width:100%}select,input[type='number'],input[type='text'],input[type='range']{max-width:100%;min-width:0}.table-pagination,.catalog-table-wrap{max-width:100%;overflow-x:auto}@media (max-width:1080px){.lab-workspace-grid{grid-template-columns:minmax(0,1fr) !important}.lab-workspace-grid>div:nth-child(2){position:static !important}.mc-controls{grid-template-columns:repeat(auto-fit,minmax(160px,1fr)) !important}.obs-grid-3col{grid-template-columns:minmax(0,1fr) !important}}@media (max-width:640px){.wrap{padding:0 10px !important;width:100% !important}.card,.evidence-card,.mc-card,.policy-panel,.lab-context-bar{padding:10px !important}.triple-display-grid,.mc-kpi-grid,.snap-grid,.delta-grid,.catalog-search-bar,.filter-grid{grid-template-columns:minmax(0,1fr) !important}.catalog-search-bar .field{grid-column:1/-1 !important}.mc-controls{grid-template-columns:minmax(0,1fr) !important}.mc-ctrl,.mc-snap-checks{min-width:0 !important;width:100% !important}.lever-toolbar{flex-direction:column;align-items:stretch;gap:6px}.lever-toolbar-btns{display:grid !important;grid-template-columns:1fr 1fr;gap:6px !important;width:100% !important}.lever-toolbar-btns .btn-sm{width:100%;text-align:center;padding:5px 6px;font-size:12px;white-space:normal}.l-top{flex-direction:column;align-items:flex-start}.l-met{white-space:normal;flex-wrap:wrap}.l-ctrl{grid-template-columns:minmax(0,1fr) 54px 28px !important}.target-inputs-row{flex-direction:column;align-items:stretch}.target-input-field{justify-content:space-between;width:100%}.big-number{font-size:22px !important}}.mc-empirical-help{display:inline-flex;align-items:center;gap:5px;margin-top:6px;max-width:100%;min-height:30px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--cyan);font:inherit;font-size:12px;cursor:pointer;text-align:left}.mc-empirical-help:hover,.mc-empirical-help:focus-visible{background:var(--panel-2);outline:2px solid var(--cyan);outline-offset:2px}.mc-empirical-doc-note{padding:12px;margin-bottom:16px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);line-height:1.55}.mc-empirical-doc-note h4{margin:0 0 8px;color:var(--khaki)}.mc-empirical-doc-note p{margin:0}@media print{.mc-empirical-help{display:none}}#chartMonteCarlo{width:100%;height:360px;max-height:none}.mc-mode-control{min-width:0;max-width:100%;flex-wrap:wrap}#mcDimMode{min-width:0;max-width:100%}#mcThetaGroup,#mcLegend3D{flex-wrap:wrap;gap:8px}@media (max-width:600px){#chartMonteCarlo{height:320px}.mc-mode-control{width:100%}#mcDimMode{width:100%}}.catalog-scope-note{font-size:12px;color:var(--muted);line-height:1.4;margin:10px 0}.report-mc-figure{margin:12px 0;break-inside:avoid;page-break-inside:avoid}.report-mc-image{display:block;width:100%;height:auto}.report-mc-figure figcaption{font-size:9pt;color:#455963;margin-top:5px}@media print{@page{size:A4;margin:12mm}#printReport{padding:0 !important}#printReport table{width:100%;font-size:9pt}#printReport thead{display:table-header-group}#printReport tr{break-inside:avoid;page-break-inside:avoid}#printReport figure{break-inside:avoid;page-break-inside:avoid}#printReport .report-mc-image{width:100%;max-width:100%;height:auto}#printReport h2,#printReport h3{break-after:avoid;page-break-after:avoid}}.m2-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.m2-modebtn{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;cursor:pointer;font:inherit;font-weight:600}.m2-modebtn:hover{border-color:var(--cyan)}.m2-modebtn.sel{background:var(--olive);border-color:var(--cyan);color:#fff}.m2-panel{margin-top:4px}.m2-banner{background:rgba(84,200,255,0.07);border:1px solid rgba(84,200,255,0.3);border-radius:var(--radius-sm);padding:10px 12px;line-height:1.55;margin-bottom:12px}.m2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}.m2-field{display:flex;flex-direction:column;gap:4px}.m2-field label{font-size:12px;color:var(--muted);line-height:1.35}.m2-field input,.m2-field select,.m2-tbl input{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 8px;font:inherit}.m2-tbl input{width:92px;text-align:right}.m2-tbl input:disabled{opacity:0.6}.m2-calib{margin:8px 0;font-size:13px;color:var(--muted)}.m2-tablewrap{overflow-x:auto;margin:8px 0 12px}.m2-tbl th.num,.m2-tbl td.num{text-align:right;white-space:nowrap}.m2-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:8px 0}.m2-h{margin:18px 0 8px;color:var(--text)}.m2-actions{margin:8px 0 4px}.m2-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}.m2-kpi{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;display:flex;flex-direction:column;gap:2px}.m2-kpi span{font-size:12px;color:var(--muted)}.m2-kpi strong{font-size:1.25rem;color:var(--lime)}.m2-kpi small{font-size:12px;color:var(--dim)}.m2-chart{width:100%;height:auto;background:rgba(0,0,0,0.18);border-radius:var(--radius-sm);margin:6px 0}.m2-grid-l{stroke:var(--border);stroke-width:1;opacity:0.7}.m2-axis{fill:var(--muted);font-size:12px}.m2-val{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:8px}.m2-val li{display:flex;gap:10px;align-items:flex-start;background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px}.m2-val li small{color:var(--muted)}.m2-v-aviso{border-color:rgba(255,157,138,0.6) !important}.m2-v-error{border-color:rgba(255,141,145,0.7) !important}.m2-dual{margin-top:18px}.dino-info{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:rgba(84,200,255,0.18);color:#54c8ff;font:800 12px/1 system-ui,sans-serif;cursor:pointer;vertical-align:middle}.dino-info:hover,.dino-info:focus-visible{background:#54c8ff;color:#071022;outline:2px solid var(--focus);outline-offset:1px}#dinoTip{position:fixed;z-index:100001;max-width:300px;background:#0b1530;color:#e8eef9;border:1px solid #54c8ff;border-radius:9px;padding:9px 11px;font:13px/1.42 system-ui,'Segoe UI',Arial,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,0.5);pointer-events:none}#dinoTip[hidden]{display:none}#dinoAyuda{position:fixed;z-index:100000;top:56px;right:12px;bottom:12px;width:min(520px,94vw);display:flex;flex-direction:column;background:#0d1628;color:#e8eef9;border:1px solid #2f4470;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.6);font:14px/1.5 system-ui,'Segoe UI',Arial,sans-serif}#dinoAyuda[hidden]{display:none}#dinoAyuda .nota{background:rgba(84,200,255,0.1);border-left:4px solid #54c8ff;padding:5px 9px;border-radius:4px}#dinoAyuda .aviso{background:rgba(255,122,128,0.12);border-left:4px solid #ff7a80;padding:5px 9px;border-radius:4px}#dinoAyuda details{border:1px solid #2f4470;border-radius:8px;padding:5px 10px;margin:6px 0;background:#101c33}#dinoAyuda summary{cursor:pointer;font-weight:700}@media (max-width:560px){#dinoAyuda{top:8px;right:6px;bottom:6px}}@media print{body.dino-imprimiendo>*:not(#dinoAyuda){display:none !important}body.dino-imprimiendo #dinoAyuda{position:static !important;display:block !important;width:auto !important;box-shadow:none !important;border:0 !important;background:#fff !important;color:#000 !important}body.dino-imprimiendo details{color:#000 !important;background:#fff !important}}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}:root{--mil:#9fb36a}#dinoAyuda{top:44px !important;right:0 !important;bottom:0 !important;border-radius:0 !important;width:min(520px,100vw) !important}#dinoAyuda:not([hidden]){animation:dinoSlide 0.22s ease}.dino-tab-pane{animation:dinoFade 0.22s ease}@keyframes dinoFade{from{opacity:0}to{opacity:1}}@keyframes dinoSlide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}#btnMcMode2{color:var(--mil);border-color:rgba(159,179,106,0.55)}#btnMcMode2.sel{background:rgba(159,179,106,0.2);border-color:var(--mil);color:#fff}#mode2Panel .m2-banner{background:rgba(159,179,106,0.08);border-color:rgba(159,179,106,0.35)}.dino-info{position:relative}.dino-info::after{content:'';position:absolute;inset:-12px}@media (max-width:820px),(pointer:coarse){summary,input[type='number'],input[type='text'],input[type='search'],input[type='button']{min-height:44px}input[type='range']{min-height:44px}}@media (max-width:560px){#dinoAyuda{width:100vw !important}}@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}@media print{body{padding-top:0 !important}}:root{--bg:#0b1118;--surface:#121b25;--surface-2:#18232f;--surface-3:#202e3d;--line:#2f4152;--line-soft:#243443;--text:#f1f5f9;--muted:#b4c3d3;--dim:#a9bccf;--cyan:#5cc8ff;--cyan-neon:#5cc8ff;--mil:#a9c96a;--mil-neon:#a9c96a;--help:#e6eff9;--cta:#ffb340;--cta-hover:#ffc566;--cta-ink:#2a1700;--ctl-line:#6a8196;--float:#1a2735;--float-line:#8296ac;--link:#7fcfff;--visited:#c9a8ff;--focus:#e6eff9;--ev-obs:#8be0a0;--ev-rec:#5fe0d0;--ev-est:#cdd6e0;--ev-sup:#f4a3c8;--ev-pro:#d8b4fe;--sel-bg:rgba(92,200,255,0.22);--lime:#b6df72;--warn:#ffab9b;--danger:#ffb4b7;--panel:var(--surface);--panel-2:var(--surface-2);--border:var(--line);--bar:var(--surface);--mode-accent:#5cc8ff;--mode-neon:#5cc8ff;--mode-bg-soft:rgba(92,200,255,0.12);--mode-btn-bg:#17506f;--mode-ink:#06202e;--radius:12px;--radius-sm:8px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--page:1200px;--font-ui:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:var(--font-ui);--font-mono:var(--font-ui)}body[data-mode="asp"]{--mode-accent:#a9c96a;--mode-neon:#a9c96a;--mode-bg-soft:rgba(169,201,106,0.13);--mode-btn-bg:#3c5322;--mode-ink:#17220a;--sel-bg:rgba(169,201,106,0.24)}html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;background:var(--bg);color:var(--text)}body{margin:0;padding:0;font:16px/1.6 var(--font-ui);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}h1,h2,h3,h4{font-family:var(--font-ui);line-height:1.25;color:var(--text)}h2{font-size:1.25rem;font-weight:650}h3{font-size:1.0625rem;font-weight:650}p,li,td{font-family:var(--font-ui)}.mono,.num,.big-number,.kv{font-family:var(--font-ui);font-variant-numeric:tabular-nums}code,pre{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}.big-number{font-weight:650;letter-spacing:-0.01em}a[href]{color:var(--link);text-decoration:underline;text-underline-offset:3px}a[href]:visited{color:var(--visited)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip-link{position:absolute;left:8px;top:-60px;z-index:100010;background:#ffffff;color:#0b1118;padding:10px 16px;border-radius:var(--radius-sm);font-weight:650}.skip-link:focus{top:8px}a.skip-link,a.skip-link:visited{color:#0b1118;text-decoration:none}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}#dinoBar{position:sticky;top:0;z-index:99000;display:grid;grid-template-columns:auto auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:var(--s5);padding:0 max(var(--s5),calc((100vw - var(--page)) / 2 + var(--s5)));background:var(--surface);border-bottom:1px solid var(--line)}#dinoBar[hidden]{display:none}#dinoBar .bar-top{display:contents}#dinoBrand{grid-area:1 / 1;display:inline-flex;align-items:center;gap:var(--s2);min-height:56px;padding:0;border:0;background:transparent;color:var(--text);font-weight:750;letter-spacing:0.04em;font-size:1rem}#dinoBrand:hover{background:transparent;color:var(--mode-accent)}.mode-seg{grid-area:1 / 2;display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}.mode-seg button{min-height:40px;padding:0 var(--s4);border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:600}.mode-seg button:hover{color:var(--text);border:0}.mode-seg button.active{background:var(--mode-accent);color:var(--mode-ink)}.bar-right{grid-area:1 / 4;display:inline-flex;gap:var(--s2)}.bar-right button{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);border:1px solid var(--ctl-line);border-radius:var(--radius-sm);background:transparent;color:var(--text);font-weight:600}.bar-help-pill{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--help);color:#0b1118;font-weight:800;font-size:0.8125rem}.nav-tabs-bar{grid-area:2 / 1 / 3 / 5;display:flex;gap:var(--s1);min-width:0;margin-left:calc(var(--s4) * -1);overflow-x:auto;scrollbar-width:none}.nav-tabs-bar[hidden]{display:none}.nav-tabs-bar::-webkit-scrollbar{display:none}.nav-tab-btn{position:relative;min-height:48px;padding:0 var(--s4);border:0;border-radius:0;background:transparent;color:var(--muted);font-weight:600;white-space:nowrap}.nav-tab-btn:hover{background:transparent;color:var(--text);border:0}.nav-tab-btn.active{color:var(--text)}.nav-tab-btn.active::after{content:'';position:absolute;left:var(--s4);right:var(--s4);bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--mode-accent)}#dinoCtx[hidden]{display:none}#dinoCtx{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start}.ctx-in{display:contents}.ctx-l{color:var(--muted);font-size:0.875rem;font-weight:650}.ctx-seg{display:inline-flex;flex-wrap:wrap;gap:var(--s2)}.ctx-seg .cat-btn{min-height:44px;padding:0 var(--s4);border:1px solid var(--ctl-line);border-radius:999px;background:transparent;color:var(--muted);font-weight:600}.ctx-seg .cat-btn:hover{color:var(--text)}.ctx-seg .cat-btn.sel,.ctx-seg .cat-btn.active{background:var(--sel-bg);border-color:var(--mode-accent);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px var(--mode-accent)}.ctx-hint{color:var(--dim);font-size:0.875rem}.vista-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s6);padding:var(--s5) 0 var(--s4)}.vista-tx{flex:1 1 420px;min-width:0}.vista-cab h2{margin:0 0 var(--s1);font-size:1.75rem;font-weight:700;letter-spacing:-0.01em}.vista-cab p{margin:0;max-width:72ch;color:var(--muted);font-size:1.0625rem}#dinoPortal{min-height:100vh;display:grid;align-items:center;background:transparent}#dinoPortal[hidden]{display:none}.portal-inner{width:100%;max-width:1040px;margin:0 auto;padding:var(--s7) var(--s5)}.portal-head{text-align:center;margin-bottom:var(--s6)}.portal-title{margin:0 0 var(--s3);font-size:2.25rem;font-weight:750;letter-spacing:0.06em}.portal-sub{margin:0 auto;max-width:62ch;color:var(--muted);font-size:1.0625rem}.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}.portal-card{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s5);padding:var(--s6);background:var(--surface);border:1px solid var(--line);border-radius:16px}.portal-card.plan{border-top:4px solid #5cc8ff}.portal-card.asp{border-top:4px solid #a9c96a}.portal-kicker{margin-bottom:var(--s2);color:var(--muted);font-size:0.875rem;font-weight:650}.portal-card h2{margin:0 0 var(--s3);font-size:1.5rem}.portal-desc{margin:0 0 var(--s4);color:var(--muted)}.portal-list{margin:0;padding-left:1.2em;color:var(--text)}.portal-list li{margin-bottom:var(--s2)}.btn-enter{width:100%;min-height:52px;border:1px solid;border-radius:var(--radius-sm);font-size:1.0625rem;font-weight:700;color:#ffffff}.portal-card.plan .btn-enter{background:#1e4b66;border-color:var(--cyan)}.portal-card.asp .btn-enter{background:#324423;border-color:var(--mil)}.portal-foot{margin-top:var(--s5);text-align:center}#portalTutorialBtn{min-height:44px;padding:0 var(--s5);border:1px solid var(--ctl-line);border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-weight:600}#portalTutorialBtn:hover{color:var(--text)}@media (max-width:820px){.portal-grid{grid-template-columns:1fr}.portal-card{padding:var(--s5)}.portal-title{font-size:1.75rem}}body:not(.in-app)>#dinoMain,body:not(.in-app)>#dinoBar,body:not(.in-app)>#dinoCtx{display:none !important}.wrap,#dinoMain{max-width:var(--page);margin:0 auto;padding:0 var(--s5) var(--s7)}.dino-tab-pane{animation:dinoFade 0.2s ease}@keyframes dinoFade{from{opacity:0}to{opacity:1}}.card,.evidence-card,.mc-card,.policy-panel,.context-strip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}.card{padding:var(--s5);margin-bottom:var(--s4)}.display-box,.mc-kpi,.delta-item,.m2-kpi,.obs-col,.lever-item-card{background:var(--surface-2);border-color:var(--line);border-radius:var(--radius-sm)}#paneAspDraft{max-width:var(--page);margin:0 auto}.draft-placeholder-card{border-top:3px solid var(--mil)}.mas-herr{margin-top:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.mas-herr>summary{padding:var(--s3) var(--s5)}.mas-body{padding:0 var(--s5) var(--s5);display:grid;gap:var(--s4)}button,select,input[type="number"],input[type="text"],input[type="search"]{font:inherit}button{min-height:44px;padding:0 var(--s4);border:1px solid var(--ctl-line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--text);font-weight:600;cursor:pointer}button.primary,.primary{background:var(--cta);border-color:var(--cta);color:var(--cta-ink);font-weight:700}button:disabled{opacity:0.5;cursor:not-allowed}select,input[type="number"],input[type="text"],input[type="search"]{min-height:44px;padding:0 var(--s3);border:1px solid var(--ctl-line);border-radius:var(--radius-sm);background:var(--bg);color:var(--text)}select:hover,input:hover{border-color:var(--text)}input[type="range"]{min-height:44px;accent-color:var(--mode-accent)}input[type="checkbox"],input[type="radio"]{width:22px;height:22px;accent-color:var(--mode-accent)}label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;cursor:pointer}summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);cursor:pointer;color:var(--text);font-weight:650;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform 0.15s}details[open]>summary::before{transform:rotate(45deg)}summary>span[aria-hidden="true"]{display:none}details[open]>summary{margin-bottom:var(--s2)}details.descriptive,details.fold-panel{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2)}details.descriptive>summary,details.fold-panel>summary{padding:0 var(--s4)}details.descriptive>summary::before,details.fold-panel>summary::before{border-color:var(--mode-accent)}details.descriptive[open],details.fold-panel[open]{background:var(--surface-2)}details.descriptive[open]>summary,details.fold-panel[open]>summary{margin-bottom:0;border-bottom:1px solid var(--line-soft)}details.descriptive>:not(summary),details.fold-panel>:not(summary){margin-left:var(--s4);margin-right:var(--s4)}details.descriptive>:last-child,details.fold-panel>:last-child{margin-bottom:var(--s4)}.lever-num-input{min-height:44px !important;width:76px !important}.btn-lever-reset{min-width:44px;min-height:44px}.dino-info::after{inset:-14px}.dino-msg{display:block;margin:4px 0 0;font-size:0.8125rem;line-height:1.4;color:var(--warn)}input[type="number"]{min-width:44px}.lever-val-scen,.ent-boe-eq,.badge-pill,.big-number.cyan{color:#ffffff}.ev-badge.ev-obs{border-color:rgba(139,224,160,0.5);background:rgba(139,224,160,0.08)}.ev-badge.ev-rec{border-color:rgba(95,224,208,0.5);background:rgba(95,224,208,0.08)}.ev-badge.ev-est{border-color:rgba(205,214,224,0.5);background:rgba(205,214,224,0.08)}.ev-badge.ev-sup{border-style:dashed}.ev-badge.ev-pro{border-color:rgba(216,180,254,0.5)}[style^="color:var(--cyan)"],[style*=";color:var(--cyan)"],[style*=";color:var(--cyan)"],[style^="color:var(--accent)"],[style*=";color:var(--accent)"],[style*=";color:var(--accent)"]{color:#ffffff !important}summary [style^="color:var(--cyan)"],summary [style*=";color:var(--cyan)"],summary [style^="color:var(--accent)"],summary [style*=";color:var(--accent)"],button [style^="color:var(--cyan)"],button [style*=";color:var(--cyan)"],a [style^="color:var(--cyan)"],a [style*=";color:var(--cyan)"]{color:var(--cyan) !important}strong[id^="valPolicy"]{color:#ffffff}.dino-info,.fa-id,.ent-id{color:#b3e3ff}button.btn-sm,button.btn-preset,button.mc-empirical-help,button.doc-link-btn,button.doc-close-btn,#recetasNombre{border-color:var(--ctl-line)}.mc-pill,[id^="val-mc"],[id^="mc-kpi-"]{color:#ffffff !important}table{border-collapse:collapse}th{text-align:left;font-weight:650;color:var(--muted)}th,td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--line-soft)}.catalog-table-wrap td a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}#dinoToast{position:fixed;bottom:18px;right:18px;z-index:100005;background:var(--float);border:1px solid var(--float-line);border-left:4px solid var(--mode-accent);color:#fff;padding:12px 18px;border-radius:var(--radius-sm);font-size:0.9375rem;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,0.5)}#dinoUp{position:fixed;left:12px;bottom:12px;z-index:100004;min-height:44px;min-width:44px;padding:0 var(--s4);border:1px solid var(--float-line);border-radius:22px;background:var(--float);color:#fff;font-weight:650;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.55)}#dinoUp[hidden]{display:none}@media (max-width:760px){.wrap,#dinoMain,.ctx-in{padding-left:var(--s4);padding-right:var(--s4)}.vista-cab{padding:var(--s5) 0 var(--s3)}.vista-cab h2{font-size:1.5rem}.card{padding:var(--s4)}.bar-lbl{display:none}.bar-right button{padding:0 var(--s3)}}@media (max-width:560px){#dinoBar{grid-template-columns:auto 1fr auto;padding:0 var(--s3);column-gap:var(--s2)}.bar-right{grid-area:1 / 3}.mode-seg{grid-area:1 / 2;justify-self:start}.brand-txt{display:none}.mode-seg button{padding:0 var(--s3)}.nav-tabs-bar{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:99001;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border-top:1px solid var(--line);overflow:visible}.nav-tabs-bar[hidden]{display:none}.nav-tab-btn{min-height:56px;padding:0 var(--s1);white-space:normal;font-size:0.8125rem;line-height:1.2;text-align:center}.nav-tab-btn.active::after{left:20%;right:20%;top:0;bottom:auto;border-radius:0 0 3px 3px}body.in-app{padding-bottom:56px}#dinoAyuda{top:0 !important;bottom:56px !important}#dinoUp{bottom:64px}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}button:not(:disabled):active,summary:active,.nav-tab-btn:active{transform:none}}@media print{#dinoToast,#dinoUp,#dinoBar,#dinoCtx{display:none !important}body{padding:0 !important}}@media (min-width:900px){#paneAspBaremo .as-g>.as-c:first-child{position:sticky;top:calc(var(--bar-h) + 12px);max-height:calc(100vh - var(--bar-h) - 28px);overflow-y:auto}}@media (max-width:560px){.ctx-seg{display:grid;grid-template-columns:1fr 1fr;width:100%}}#entradaStrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s3) var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 var(--s4)}#entradaStrip .ent-g{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}#entradaStrip .ent-l{color:var(--muted);font-size:0.875rem;font-weight:650}#entradaStrip .ent-estado{flex:1 1 300px;margin:0;color:var(--dim);font-size:0.875rem;text-align:right}#entradaStrip button,#expCurveCard button,#grupoSinEfectoEdad summary,#entBoeNotice button{min-height:44px;min-width:44px}.ent-seg{display:inline-flex;border:1px solid var(--ctl-line);border-radius:var(--radius-sm);overflow:hidden}.ent-seg button{border:0;border-radius:0;background:var(--bg);color:var(--muted);padding:0 var(--s4);font-weight:600}.ent-seg button + button{border-left:1px solid var(--ctl-line)}.ent-seg button:hover{color:var(--text)}.ent-seg button.active,.ent-seg button.baremo-btn.active{background:var(--sel-bg);color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--mode-accent)}#entBoeNotice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s3) var(--s4);margin:0 0 var(--s4);border:1px solid rgba(255,157,138,0.5);border-radius:var(--radius-sm);background:rgba(255,157,138,0.08);color:var(--warn)}#entBoeNotice[hidden]{display:none}.ent-sw{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);cursor:pointer;font-weight:600;color:var(--text)}.ent-beta,.ent-boe-eq{display:inline-block;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:0.8125rem;font-weight:650;margin-left:var(--s1);white-space:nowrap}.ent-boe-eq{color:#fff;border-color:rgba(255,255,255,0.4)}.ent-i{width:44px;height:44px;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}.ent-id{width:20px;height:20px;border-radius:50%;background:rgba(92,200,255,0.18);color:var(--cyan);font-size:0.75rem;font-weight:800;line-height:20px;text-align:center}.ent-i:hover .ent-id,.ent-i:focus-visible .ent-id{background:var(--cyan);color:#071022}#grupoSinEfectoEdad{margin-top:var(--s3);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 var(--s3)}#grupoSinEfectoEdad[open]{padding-bottom:var(--s3)}.ent-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}.ent-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--line-soft)}.ent-c h3{margin:0 var(--s2) 0 0;display:inline;font-size:1.0625rem}.ent-pri{background:var(--cta);border-color:var(--cta);color:var(--cta-ink);font-weight:700;padding:0 var(--s4)}.ent-ps{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}.ent-p{font-size:0.875rem;padding:0 var(--s3);background:var(--surface-2);color:var(--muted)}.ent-p.active{background:var(--sel-bg);border-color:var(--mode-accent);color:#fff;font-weight:700}.ent-tg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s3)}.ent-tf{display:flex;flex-direction:column;gap:var(--s1);font-size:0.8125rem;font-weight:600;color:var(--muted)}.ent-tf input{min-height:44px;width:100%;text-align:right}.ent-sb{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--s2)}.ent-sb svg{display:block;width:100%;height:auto}.ent-pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}.ent-pb{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--s3)}.ent-pl{font-size:0.8125rem;font-weight:600;color:var(--muted)}.ent-pv{margin-top:var(--s1);font-size:0.9375rem;font-weight:700;color:var(--text)}.ent-ok{color:var(--lime)}.ent-w{color:var(--warn)}.ent-d{color:var(--muted)}.ent-nt{margin:var(--s3) 0 0;font-size:0.875rem;line-height:1.5;color:var(--muted)}@media (max-width:760px){.ent-tg{grid-template-columns:repeat(4,minmax(0,1fr))}.ent-pg{grid-template-columns:1fr}}@media (max-width:480px){.ent-tg{grid-template-columns:repeat(2,minmax(0,1fr))}}.policy-field{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2);margin:var(--s3) 0;font-weight:600}.policy-field strong{margin-left:auto}.policy-field .dino-info{order:2}.policy-field input[type="range"]{order:3;flex:1 1 100%}.lever-group-title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s5) 0 var(--s2);color:var(--muted);font-size:0.875rem;font-weight:650}.lever-group-title .f-right{margin-left:auto}.subtotal-badge{padding:2px 10px;border-radius:999px;background:var(--surface-3);color:var(--text);font-weight:650}</style>
-<style id="m3-css">body{--md-surface:color-mix(in srgb,var(--mode-accent) 5%,#090f15);--md-sc-lowest:color-mix(in srgb,var(--mode-accent) 3%,#06090d);--md-sc-low:color-mix(in srgb,var(--mode-accent) 9%,#0d151c);--md-sc:color-mix(in srgb,var(--mode-accent) 12%,#111b24);--md-sc-high:color-mix(in srgb,var(--mode-accent) 15%,#15212b);--md-sc-highest:color-mix(in srgb,var(--mode-accent) 18%,#192630);--md-outline-variant:color-mix(in srgb,var(--mode-accent) 26%,#2b3a48);--bg:var(--md-surface);--surface:var(--md-sc-low);--surface-2:var(--md-sc);--surface-3:var(--md-sc-high);--line:var(--md-outline-variant);--line-soft:color-mix(in srgb,var(--md-outline-variant) 60%,var(--md-sc-low));--float:var(--md-sc-highest);--ctl-line:color-mix(in srgb,var(--mode-accent) 22%,#6b7f93);--float-line:color-mix(in srgb,var(--mode-accent) 24%,#8296ac);background:transparent}:root{--r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:28px;--r-full:999px;--radius:12px;--radius-sm:8px;--elev-1:0 1px 2px rgba(0,0,0,0.45),0 1px 3px 1px rgba(0,0,0,0.25);--elev-3:0 1px 3px rgba(0,0,0,0.5),0 4px 8px 3px rgba(0,0,0,0.3);--elev-4:0 2px 3px rgba(0,0,0,0.5),0 6px 10px 4px rgba(0,0,0,0.3);--st-hover:color-mix(in srgb,currentColor 8%,transparent);--st-focus:color-mix(in srgb,currentColor 12%,transparent);--st-press:color-mix(in srgb,currentColor 12%,transparent)}:root :is(button,summary,.nav-tab-btn,.cat-btn,.dino-info,.fa-id,.ent-id,.btn-sm):not(:disabled):hover{background-image:linear-gradient(var(--st-hover),var(--st-hover))}:root :is(button,summary,.nav-tab-btn,.cat-btn,.dino-info,.fa-id,.ent-id,.btn-sm):not(:disabled):focus-visible{background-image:linear-gradient(var(--st-focus),var(--st-focus))}:root :is(button,summary,.nav-tab-btn,.cat-btn,.dino-info,.fa-id,.ent-id,.btn-sm):not(:disabled):active{background-image:linear-gradient(var(--st-press),var(--st-press))}button:disabled{opacity:0.38}body{line-height:1.5}h2{font-size:1.375rem;line-height:1.27;font-weight:600}h3{font-size:1rem;line-height:1.5;font-weight:600}.vista-cab h2{font-size:1.75rem;line-height:1.29;font-weight:600;letter-spacing:0}:root button,:root summary{font-size:0.875rem;line-height:1.25rem;letter-spacing:0.006em}:root small{font-size:0.75rem}.ev-badge,.badge-pill,.subtotal-badge{font-size:0.75rem;line-height:1rem;letter-spacing:0.04em}html{background:#090f15}#dinoBg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:var(--mode-accent);background:var(--md-surface)}.dino-bg-svg{position:absolute;inset:0;width:100%;height:100%;display:none}body.in-app[data-mode="plan"] #bgPlan,body.in-app[data-mode="asp"] #bgAsp{display:block}body:not(.in-app) #dinoBg{background:#080e16}body.in-app #tacticalBgSvg,body:not(.in-app) .dino-bg-svg:not(#tacticalBgSvg){display:none}body:not(.in-app) #tacticalBgSvg{display:block}#tacticalBgSvg .radar-sweep{transform-origin:720px 465px;animation:dinoRadarSpin 42s linear infinite}@keyframes dinoRadarSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#tacticalBgSvg .radar-sweep{animation:none}}@media print{#dinoBg{display:none}}#dinoBar{background:var(--md-sc);border-bottom:1px solid var(--md-outline-variant);box-shadow:var(--elev-1)}.mode-seg{background:var(--md-sc-lowest);border-color:var(--ctl-line)}.vista-cab{margin:var(--s4) 0 var(--s4);padding:var(--s5) var(--s6);border:1px solid var(--md-outline-variant);border-radius:var(--r-xl);background:linear-gradient(100deg,color-mix(in srgb,var(--mode-accent) 20%,var(--md-sc-low)) 0%,var(--md-sc-low) 75%)}.nav-tab-btn{font-size:0.875rem}.nav-tab-btn:hover{border-radius:var(--r-sm) var(--r-sm) 0 0}:root button{border-radius:var(--r-full)}:root button.btn-sm,:root button.btn-preset{border-radius:var(--r-sm)}:root .ent-seg button,:root .fa-seg button,:root .o-seg button,:root .mode-seg button{border-radius:0}:root .mode-seg button{border-radius:var(--r-full)}:root .nav-tab-btn,:root .a3-t{border-radius:0}:root .catalog-table-wrap button,:root .catalog-table button{border-radius:var(--r-sm)}:root .dino-info,:root .fa-id,:root .ent-id,:root .btn-lever-reset{border-radius:50%}.ent-seg,.fa-seg,.o-seg{border-radius:22px;border-color:var(--ctl-line)}.ent-seg button,.fa-seg button,.o-seg button{background:transparent}.ent-seg button.active::before,.fa-seg button.active::before,.o-seg button.active::before,.ctx-seg .cat-btn.sel::before,.ctx-seg .cat-btn.active::before{content:'\2713';display:inline-block;margin-right:6px;font-weight:800}.ent-seg button.active,.fa-seg button.active,.o-seg button.active{box-shadow:none}.ev-badge{border-radius:var(--r-sm)}:root :is(select,input[type="number"],input[type="text"],input[type="search"]){border-radius:var(--r-xs);background:var(--md-sc-lowest)}:root :is(select,input[type="number"],input[type="text"],input[type="search"]):focus{border-color:var(--mode-accent);box-shadow:0 0 0 1px var(--mode-accent)}.card,.evidence-card,.mc-card,.policy-panel,.context-strip,.as-c,.fa-card,#optSubOferta .o-card,.mas-herr{background:var(--md-sc-low);border-color:var(--md-outline-variant);border-radius:var(--r-md);box-shadow:var(--elev-1)}.display-box,.mc-kpi,.delta-item,.m2-kpi,.obs-col,.lever-item-card,.as-k,.as-it,.as-r,.fa-col,.fa-fbox{background:var(--md-sc);border-color:var(--md-outline-variant)}#dinoToast,#dinoUp{box-shadow:var(--elev-3)}#dinoUp{border-radius:var(--r-lg)}#dinoToast{border-radius:var(--r-xs);background:#dde6ef;color:#0b1118;border:0;box-shadow:var(--elev-3)}.doc-dialog,.plaza-modal-box{border-radius:var(--r-xl);box-shadow:var(--elev-4)}.doc-dialog::backdrop{background:rgba(0,0,0,0.32)}#dinoAyuda{box-shadow:var(--elev-4)}.portal-card{border-radius:var(--r-xl)}.portal-card.plan{background:color-mix(in srgb,#5cc8ff 9%,#0d151c);border-top:0;border-color:color-mix(in srgb,#5cc8ff 30%,#1b2a38)}.portal-card.asp{background:color-mix(in srgb,#a9c96a 9%,#0d151c);border-top:0;border-color:color-mix(in srgb,#a9c96a 30%,#1b2a38)}@media (max-width:560px){.nav-tabs-bar{background:var(--md-sc);border-top:1px solid var(--md-outline-variant);box-shadow:0 -1px 3px rgba(0,0,0,0.4)}.nav-tab-btn{isolation:isolate;font-size:0.75rem;letter-spacing:0.03em}.nav-tab-btn.active::after{content:'';position:absolute;z-index:-1;top:6px;bottom:6px;left:3px;right:3px;height:auto;border-radius:var(--r-lg);background:var(--sel-bg)}.vista-cab{padding:var(--s4);border-radius:var(--r-lg)}}:root{--bar-h:53px}@media (min-width:561px) and (max-width:1019px){:root{--bar-h:97px}#dinoBrand{min-height:52px}.nav-tab-btn{min-height:44px}}@media (min-width:561px) and (max-width:640px){.nav-tab-btn{padding:0 var(--s3)}.nav-tab-btn.active::after{left:var(--s3);right:var(--s3)}}@media (min-width:1020px){#dinoBar{grid-template-columns:auto auto 1fr auto;grid-template-rows:auto;column-gap:var(--s4)}#dinoBrand{min-height:52px}.nav-tabs-bar{grid-area:1 / 3;margin-left:var(--s2);align-self:stretch}.nav-tab-btn{min-height:52px;padding:0 var(--s3)}.nav-tab-btn.active::after{left:var(--s3);right:var(--s3)}#dinoShareBtn .bar-lbl{display:none}}@media (min-width:1020px) and (max-width:1249px){.brand-txt{display:none}.mode-seg button{padding:0 var(--s3)}}.vista-tx{flex-basis:300px}.ctx-menu,details.ctx-menu{position:relative;border:0 !important;background:none !important;padding:0 !important;margin:0 !important;box-shadow:none !important}.ctx-menu>summary::before{content:none !important}#dinoMain .vista-cab #vistaSub{max-width:none}.ctx-menu>summary{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1px solid var(--ctl-line);border-radius:999px;cursor:pointer;list-style:none;color:var(--text);background:transparent}.ctx-menu>summary::-webkit-details-marker{display:none}.ctx-menu>summary::after{content:"\25BE";font-size:12px;margin-left:var(--s1)}.ctx-menu[open]>summary{border-color:var(--mode-accent)}.ctx-menu>summary:hover{border-color:var(--mode-accent)}.ctx-menu .ctx-seg{display:flex;flex-direction:column;flex-wrap:nowrap;position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:240px;padding:var(--s2);gap:var(--s1);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.45);overflow:visible;width:auto}.ctx-menu .ctx-seg .cat-btn{width:100%;justify-content:flex-start;text-align:left;border-radius:8px}@media (max-width:560px){#dinoCtx{width:100%}.ctx-menu{width:100%}.ctx-menu .ctx-seg{left:0;right:0}.ctx-menu>summary{width:100%;justify-content:space-between}.vista-cab p{font-size:0.9375rem;line-height:1.4}#entradaStrip .ent-estado{text-align:left;flex-basis:100%;font-size:0.8125rem;line-height:1.35}#entradaStrip{gap:var(--s2) var(--s3);padding:var(--s3)}#entradaStrip #entModoL{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}:root .dino-info,:root .fa-id,:root .ent-id{color:#d3eeff}:root button,:root summary,:root .nav-tab-btn,:root select,:root input{transition:color 0.2s cubic-bezier(0.2,0,0,1),border-color 0.2s cubic-bezier(0.2,0,0,1),box-shadow 0.2s cubic-bezier(0.2,0,0,1)}body{line-height:1.45}.vista-cab{margin:8px 0 12px;padding:12px 20px;gap:8px 24px}.vista-cab h2{font-size:1.5rem;line-height:1.33;margin:0 0 2px}.vista-cab p{font-size:1rem}th,td{padding:5px 10px}.lever-item-card{padding:8px 12px;margin-bottom:6px}.as-it{padding:10px 12px;margin-bottom:8px}#optSubOferta .o-card,.fa-card,.as-c{padding:14px 16px}@media (max-width:560px){.vista-cab{padding:12px 14px}}.mode-seg button,.btn-sm,.mc-empirical-help,.mc-run-btn{position:relative}.mode-seg button::after{content:'';position:absolute;inset:-4px 0}.btn-sm::after{content:'';position:absolute;inset:-8px 0}.mc-empirical-help::after{content:'';position:absolute;inset:-9px 0}.mc-run-btn::after{content:'';position:absolute;inset:-4px 0}@media (max-width:560px){#dinoBrand{min-width:48px;min-height:48px;justify-content:center;margin-left:-13px}}.triple-display-grid>.display-box{min-width:0}.ev-badge{max-width:100%}.bat-fav-l{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-7px 0;cursor:pointer}.o-note,.sub,.fa-sub,.as-n,.m2-note,.minor,.mc-status{font-size:0.875rem}#dinoMain :is(p,li,.o-note,.as-n,.m2-note,.fa-sub,.mc-status):not(td *):not(th *){max-width:80ch}input[type="checkbox"],input[type="radio"]{border-radius:4px}input[type="checkbox"]:not(:disabled):hover,input[type="radio"]:not(:disabled):hover{box-shadow:0 0 0 8px var(--st-hover)}input[type="checkbox"]:not(:disabled):active,input[type="radio"]:not(:disabled):active{box-shadow:0 0 0 8px var(--st-press)}</style>
+<style id="m3-css">body{--md-surface:color-mix(in srgb,var(--mode-accent) 5%,#090f15);--md-sc-lowest:color-mix(in srgb,var(--mode-accent) 3%,#06090d);--md-sc-low:color-mix(in srgb,var(--mode-accent) 9%,#0d151c);--md-sc:color-mix(in srgb,var(--mode-accent) 12%,#111b24);--md-sc-high:color-mix(in srgb,var(--mode-accent) 15%,#15212b);--md-sc-highest:color-mix(in srgb,var(--mode-accent) 18%,#192630);--md-outline-variant:color-mix(in srgb,var(--mode-accent) 26%,#2b3a48);--bg:var(--md-surface);--surface:var(--md-sc-low);--surface-2:var(--md-sc);--surface-3:var(--md-sc-high);--line:var(--md-outline-variant);--line-soft:color-mix(in srgb,var(--md-outline-variant) 60%,var(--md-sc-low));--float:var(--md-sc-highest);--ctl-line:color-mix(in srgb,var(--mode-accent) 22%,#6b7f93);--float-line:color-mix(in srgb,var(--mode-accent) 24%,#8296ac);background:transparent}:root{--r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:28px;--r-full:999px;--radius:12px;--radius-sm:8px;--elev-1:0 1px 2px rgba(0,0,0,0.45),0 1px 3px 1px rgba(0,0,0,0.25);--elev-3:0 1px 3px rgba(0,0,0,0.5),0 4px 8px 3px rgba(0,0,0,0.3);--elev-4:0 2px 3px rgba(0,0,0,0.5),0 6px 10px 4px rgba(0,0,0,0.3);--st-hover:color-mix(in srgb,currentColor 8%,transparent);--st-focus:color-mix(in srgb,currentColor 12%,transparent);--st-press:color-mix(in srgb,currentColor 12%,transparent)}:root :is(button,summary,.nav-tab-btn,.cat-btn,.dino-info,.fa-id,.ent-id,.btn-sm):not(:disabled):hover{background-image:linear-gradient(var(--st-hover),var(--st-hover))}:root :is(button,summary,.nav-tab-btn,.cat-btn,.dino-info,.fa-id,.ent-id,.btn-sm):not(:disabled):focus-visible{background-image:linear-gradient(var(--st-focus),var(--st-focus))}:root :is(button,summary,.nav-tab-btn,.cat-btn,.dino-info,.fa-id,.ent-id,.btn-sm):not(:disabled):active{background-image:linear-gradient(var(--st-press),var(--st-press))}button:disabled{opacity:0.38}body{line-height:1.5}h2{font-size:1.375rem;line-height:1.27;font-weight:600}h3{font-size:1rem;line-height:1.5;font-weight:600}.vista-cab h2{font-size:1.75rem;line-height:1.29;font-weight:600;letter-spacing:0}:root button,:root summary{font-size:0.875rem;line-height:1.25rem;letter-spacing:0.006em}:root small{font-size:0.75rem}.ev-badge,.badge-pill,.subtotal-badge{font-size:0.75rem;line-height:1rem;letter-spacing:0.04em}html{background:#090f15}#dinoBg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:var(--mode-accent);background:var(--md-surface)}.dino-bg-svg{position:absolute;inset:0;width:100%;height:100%;display:none}body.in-app[data-mode="plan"] #bgPlan,body.in-app[data-mode="asp"] #bgAsp{display:block}body:not(.in-app) #dinoBg{background:#080e16}body.in-app #tacticalBgSvg,body:not(.in-app) .dino-bg-svg:not(#tacticalBgSvg){display:none}body:not(.in-app) #tacticalBgSvg{display:block}#tacticalBgSvg .radar-sweep{transform-origin:720px 465px;animation:dinoRadarSpin 42s linear infinite}@keyframes dinoRadarSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#tacticalBgSvg .radar-sweep{animation:none}}@media print{#dinoBg{display:none}}#dinoBar{background:var(--md-sc);border-bottom:1px solid var(--md-outline-variant);box-shadow:var(--elev-1)}.mode-seg{background:var(--md-sc-lowest);border-color:var(--ctl-line)}.vista-cab{margin:var(--s4) 0 var(--s4);padding:var(--s5) var(--s6);border:1px solid var(--md-outline-variant);border-radius:var(--r-xl);background:linear-gradient(100deg,color-mix(in srgb,var(--mode-accent) 20%,var(--md-sc-low)) 0%,var(--md-sc-low) 75%)}.nav-tab-btn{font-size:0.875rem}.nav-tab-btn:hover{border-radius:var(--r-sm) var(--r-sm) 0 0}:root button{border-radius:var(--r-full)}:root button.btn-sm,:root button.btn-preset{border-radius:var(--r-sm)}:root .ent-seg button,:root .fa-seg button,:root .o-seg button,:root .mode-seg button{border-radius:0}:root .mode-seg button{border-radius:var(--r-full)}:root .nav-tab-btn,:root .a3-t{border-radius:0}:root .catalog-table-wrap button,:root .catalog-table button{border-radius:var(--r-sm)}:root .dino-info,:root .fa-id,:root .ent-id,:root .btn-lever-reset{border-radius:50%}.ent-seg,.fa-seg,.o-seg{border-radius:22px;border-color:var(--ctl-line)}.ent-seg button,.fa-seg button,.o-seg button{background:transparent}.ent-seg button.active::before,.fa-seg button.active::before,.o-seg button.active::before,.ctx-seg .cat-btn.sel::before,.ctx-seg .cat-btn.active::before{content:'\2713';display:inline-block;margin-right:6px;font-weight:800}.ent-seg button.active,.fa-seg button.active,.o-seg button.active{box-shadow:none}.ev-badge{border-radius:var(--r-sm)}:root :is(select,input[type="number"],input[type="text"],input[type="search"]){border-radius:var(--r-xs);background:var(--md-sc-lowest)}:root :is(select,input[type="number"],input[type="text"],input[type="search"]):focus{border-color:var(--mode-accent);box-shadow:0 0 0 1px var(--mode-accent)}.card,.evidence-card,.mc-card,.policy-panel,.context-strip,.as-c,.fa-card,#optSubOferta .o-card,.mas-herr{background:var(--md-sc-low);border-color:var(--md-outline-variant);border-radius:var(--r-md);box-shadow:var(--elev-1)}.display-box,.mc-kpi,.delta-item,.m2-kpi,.obs-col,.lever-item-card,.as-k,.as-it,.as-r,.fa-col,.fa-fbox{background:var(--md-sc);border-color:var(--md-outline-variant)}#dinoToast,#dinoUp{box-shadow:var(--elev-3)}#dinoUp{border-radius:var(--r-lg)}#dinoToast{border-radius:var(--r-xs);background:#dde6ef;color:#0b1118;border:0;box-shadow:var(--elev-3)}.doc-dialog,.plaza-modal-box{border-radius:var(--r-xl);box-shadow:var(--elev-4)}.doc-dialog::backdrop{background:rgba(0,0,0,0.32)}#dinoAyuda{box-shadow:var(--elev-4)}.portal-card{border-radius:var(--r-xl)}.portal-card.plan{background:color-mix(in srgb,#5cc8ff 9%,#0d151c);border-top:0;border-color:color-mix(in srgb,#5cc8ff 30%,#1b2a38)}.portal-card.asp{background:color-mix(in srgb,#a9c96a 9%,#0d151c);border-top:0;border-color:color-mix(in srgb,#a9c96a 30%,#1b2a38)}@media (max-width:560px){.nav-tabs-bar{background:var(--md-sc);border-top:1px solid var(--md-outline-variant);box-shadow:0 -1px 3px rgba(0,0,0,0.4)}.nav-tab-btn{isolation:isolate;font-size:0.75rem;letter-spacing:0.03em}.nav-tab-btn.active::after{content:'';position:absolute;z-index:-1;top:6px;bottom:6px;left:3px;right:3px;height:auto;border-radius:var(--r-lg);background:var(--sel-bg)}.vista-cab{padding:var(--s4);border-radius:var(--r-lg)}}:root{--bar-h:53px}@media (min-width:561px) and (max-width:1019px){:root{--bar-h:97px}#dinoBrand{min-height:52px}.nav-tab-btn{min-height:44px}}@media (min-width:561px) and (max-width:640px){.nav-tab-btn{padding:0 var(--s3)}.nav-tab-btn.active::after{left:var(--s3);right:var(--s3)}}@media (min-width:1020px){#dinoBar{grid-template-columns:auto auto 1fr auto;grid-template-rows:auto;column-gap:var(--s4)}#dinoBrand{min-height:52px}.nav-tabs-bar{grid-area:1 / 3;margin-left:var(--s2);align-self:stretch}.nav-tab-btn{min-height:52px;padding:0 var(--s3)}.nav-tab-btn.active::after{left:var(--s3);right:var(--s3)}#dinoShareBtn .bar-lbl{display:none}}@media (min-width:1020px) and (max-width:1249px){.brand-txt{display:none}.mode-seg button{padding:0 var(--s3)}}.vista-tx{flex-basis:300px}.ctx-menu,details.ctx-menu{position:relative;border:0 !important;background:none !important;padding:0 !important;margin:0 !important;box-shadow:none !important}.ctx-menu>summary::before{content:none !important}#dinoMain .vista-cab #vistaSub{max-width:none}.ctx-menu>summary{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1px solid var(--ctl-line);border-radius:999px;cursor:pointer;list-style:none;color:var(--text);background:transparent}.ctx-menu>summary::-webkit-details-marker{display:none}.ctx-menu>summary::after{content:"\25BE";font-size:12px;margin-left:var(--s1)}.ctx-menu[open]>summary{border-color:var(--mode-accent)}.ctx-menu>summary:hover{border-color:var(--mode-accent)}.ctx-menu .ctx-seg{display:flex;flex-direction:column;flex-wrap:nowrap;position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:240px;padding:var(--s2);gap:var(--s1);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.45);overflow:visible;width:auto}.ctx-menu .ctx-seg .cat-btn{width:100%;justify-content:flex-start;text-align:left;border-radius:8px}@media (max-width:560px){#dinoCtx{width:100%}.ctx-menu{width:100%}.ctx-menu .ctx-seg{left:0;right:0}.ctx-menu>summary{width:100%;justify-content:space-between}.vista-cab p{font-size:0.9375rem;line-height:1.4}#entradaStrip .ent-estado{text-align:left;flex-basis:100%;font-size:0.8125rem;line-height:1.35}#entradaStrip{gap:var(--s2) var(--s3);padding:var(--s3)}#entradaStrip #entModoL{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}:root .dino-info,:root .fa-id,:root .ent-id{color:#d3eeff}:root button,:root summary,:root .nav-tab-btn,:root select,:root input{transition:color 0.2s cubic-bezier(0.2,0,0,1),border-color 0.2s cubic-bezier(0.2,0,0,1),box-shadow 0.2s cubic-bezier(0.2,0,0,1)}body{line-height:1.45}.vista-cab{margin:8px 0 12px;padding:12px 20px;gap:8px 24px}.vista-cab h2{font-size:1.5rem;line-height:1.33;margin:0 0 2px}.vista-cab p{font-size:1rem}th,td{padding:5px 10px}.lever-item-card{padding:8px 12px;margin-bottom:6px}.lever-item-card .l-top{row-gap:2px;margin-bottom:2px}.lever-item-card .l-ctrl{margin-top:3px}@media (min-width:700px){.mc-controls>.mc-ctrl:first-child{grid-column:1 / -1}}.as-it{padding:10px 12px;margin-bottom:8px}#optSubOferta .o-card,.fa-card,.as-c{padding:14px 16px}@media (max-width:560px){.vista-cab{padding:12px 14px}}.mode-seg button,.btn-sm,.mc-empirical-help,.mc-run-btn{position:relative}.mode-seg button::after{content:'';position:absolute;inset:-4px 0}.btn-sm::after{content:'';position:absolute;inset:-8px 0}.mc-empirical-help::after{content:'';position:absolute;inset:-9px 0}.mc-run-btn::after{content:'';position:absolute;inset:-4px 0}@media (max-width:560px){#dinoBrand{min-width:48px;min-height:48px;justify-content:center;margin-left:-13px}}.triple-display-grid>.display-box{min-width:0}.ev-badge{max-width:100%}.bat-fav-l{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-7px 0;cursor:pointer}.o-note,.sub,.fa-sub,.as-n,.m2-note,.minor,.mc-status{font-size:0.875rem}#dinoMain :is(p,li,.o-note,.as-n,.m2-note,.fa-sub,.mc-status):not(td *):not(th *){max-width:80ch}input[type="checkbox"],input[type="radio"]{border-radius:4px}input[type="checkbox"]:not(:disabled):hover,input[type="radio"]:not(:disabled):hover{box-shadow:0 0 0 8px var(--st-hover)}input[type="checkbox"]:not(:disabled):active,input[type="radio"]:not(:disabled):active{box-shadow:0 0 0 8px var(--st-press)}</style>
 </head>
 
 <body>
@@ -135,7 +135,7 @@
     </div>
     <div class="bar-right">
       <button type="button" id="dinoShareBtn" title="Copiar enlace a este escenario" aria-label="Copiar enlace a este escenario"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="bar-lbl">Compartir</span></button>
-      <button type="button" id="dinoAyudaTop" aria-haspopup="dialog" aria-label="Ayuda de esta pantalla"><span class="bar-help-pill" aria-hidden="true">?</span><span class="bar-lbl">Ayuda</span></button>
+      <button type="button" id="dinoAyudaTop" aria-haspopup="dialog" aria-label="Ayuda de esta vista"><span class="bar-help-pill" aria-hidden="true">?</span><span class="bar-lbl">Ayuda</span></button>
     </div>
   </div>
   <nav class="nav-tabs-bar" id="navPlan" aria-label="Vistas del Laboratorio"><button type="button" class="nav-tab-btn active" data-view="plan-fuerza">Plantilla y retorno</button><button type="button" class="nav-tab-btn" data-view="plan-entrada">Edad de ingreso</button><button type="button" class="nav-tab-btn" data-view="plan-opt">Optimización y oferta</button></nav>
@@ -188,9 +188,9 @@
 
     <div class="wrap" id="dinoMain" role="main" tabindex="-1">
         <div class="vista-cab" id="vistaCab"><div class="vista-tx"><h2 id="vistaTit">DINOSAURIO</h2><p id="vistaSub"></p></div>
-<div id="dinoCtx" role="group" aria-label="Escala que se analiza" hidden>
+<div id="dinoCtx" role="group" aria-label="Categoría que se analiza" hidden>
   <div class="ctx-in">
-    <details class="ctx-menu" id="ctxMenu"><summary id="ctxSum"><span class="ctx-l" id="ctxCuerpoL">Escala</span><strong id="ctxCuerpoV">Oficiales</strong></summary>
+    <details class="ctx-menu" id="ctxMenu"><summary id="ctxSum"><span class="ctx-l" id="ctxCuerpoL">Categoría</span><strong id="ctxCuerpoV">Oficiales</strong></summary>
     <div class="ctx-seg" id="catSelector" role="group" aria-labelledby="ctxCuerpoL"><button type="button" class="cat-btn sel" data-cat="oficiales">Oficiales</button><button type="button" class="cat-btn" data-cat="suboficiales">Suboficiales</button><button type="button" class="cat-btn" data-cat="tropa">Tropa y Marinería</button><button type="button" class="cat-btn" data-cat="comunes">Cuerpos Comunes</button></div></details>
     <span class="ctx-hint" id="dinoCtxHint"></span>
   </div>
@@ -230,9 +230,9 @@
       </div>
     </div>
     <div id="labLeversDirectPanel">
-      <section aria-label="Parámetros compartidos" class="policy-panel">
+      <section aria-label="Reglas compartidas" class="policy-panel">
         <h2>Cambios en el peso de los méritos</h2>
-        <p>Demostración paramétrica: perfil de referencia y tres parámetros. No es una rebaremación causal de candidatos.</p>
+        <p>Demostración paramétrica: perfil de referencia y tres reglas. No es una rebaremación causal de candidatos.</p>
         <label class="policy-field">Tope de puntuación de experiencia civil · puntos <strong id="valPolicy0"></strong><input id="polTopeExp" max="35" min="15" oninput="document.getElementById('valPolTopeExp').textContent=this.value; runPolicySimulation();" step="1" type="range" value="25"/></label><label class="policy-field">Multiplicador académico · 1,00× = sin cambio <strong id="valPolicy1"></strong><input id="polFactorAcad" max="1.5" min="0.5" oninput="document.getElementById('valPolFactorAcad').textContent=this.value; runPolicySimulation();" step="0.1" type="range" value="1.0"/></label><label class="policy-field">Multiplicador de servicio · 1,00× = sin cambio <strong id="valPolicy2"></strong><input id="polFactorServ" max="2.0" min="0.0" oninput="document.getElementById('valPolFactorServ').textContent=this.value; runPolicySimulation();" step="0.1" type="range" value="1.0"/></label>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--muted);">
           <label style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;min-width:0;">Vector sensibilidad: <select id="selPolicyCoefMode" onchange="window.setPolicyCoefMode(this.value)" style="padding:3px 6px;font-size:12px;max-width:100%;min-width:0;"><option value="shrunk_group" selected>Bayesiano por grupo (modelo vigente)</option><option value="legacy_ols_ejercitos">Legado OLS Ejércitos fijo</option></select></label><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;" title="En Cuerpos Comunes el coeficiente OLS académico (+0.165±0.279) no es significativo al 95%"><input type="checkbox" id="chkLockNonSigAcad" onchange="window.setLockNonSigAcad(this.checked)"/> Bloquear el factor académico en Cuerpos Comunes (no significativo) </label>
@@ -624,7 +624,7 @@
   <p class="sub">Cambia las variables para evaluar el desplazamiento teórico de la edad media bajo elasticidades econométricas de referencia.</p>
   <div class="filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
     <div class="filter-field">
-      <label>Marco de baremo base</label><select id="polBaseRegla" onchange="runPolicySimulation()"><option selected="" value="2026">2026 (Escala 2026, rango reproducido: −0,05 a)</option><option value="2026_perfil">2026 (contrafactual mecánico del perfil Lab)</option><option value="2025">2023–2025 (Histórico base: 0,00 a)</option></select>
+      <label>Marco de baremo base</label><select id="polBaseRegla" onchange="runPolicySimulation()"><option selected="" value="2026">2026 (Baremo 2026, rango reproducido: −0,05 a)</option><option value="2026_perfil">2026 (contrafactual mecánico del perfil Lab)</option><option value="2025">2023–2025 (Histórico base: 0,00 a)</option></select>
       <p class="note" id="polMarcoNota" style="margin:4px 0 0;font-size:0.75rem;color:var(--muted);line-height:1.4"></p>
     </div>
     <div class="filter-field">
@@ -764,12 +764,12 @@
         <div class="dino-tab-pane" id="tabPaneOraculo" style="display:none;">
 <div class="card">
   <h2>Optimización de mínima intervención (frontera de Pareto)</h2>
-  <p class="sub">Resuelve la optimización cuadrática/lineal de parámetros normativos para alcanzar el objetivo de rejuvenecimiento fijado con la menor distorsión institucional.</p>
+  <p class="sub">Resuelve la optimización cuadrática/lineal de reglas normativas para alcanzar el objetivo de rejuvenecimiento fijado con la menor distorsión institucional.</p>
   <div class="filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
     <div class="filter-field">
-      <label>Objetivo de desplazamiento incremental de parámetros (Δparámetros)</label><select id="optTargetDelta" onchange="runParetoOptimizer()"><option value="-0.10">−0,10 años de reducción (factible con todos los criterios y con solo experiencia)</option><option value="-0.20">−0,20 años de reducción (factible; límite con solo experiencia: ±0,21 años)</option><option value="-0.25">−0,25 años de reducción (factible con L1 y L2; cambio leve)</option><option selected="" value="-0.50">−0,50 años de reducción (factible con L1 y L2; cambio moderado)</option><option value="-0.65">−0,65 años de reducción (factible con L1 y L2; cerca del límite de Ejércitos, ±0,70 años)</option><option value="-1.00">−1,00 años de reducción (infactible en Ejércitos; factible en Comunes, ±1,75 años)</option></select>
+      <label>Objetivo de desplazamiento incremental de las reglas (Δreglas)</label><select id="optTargetDelta" onchange="runParetoOptimizer()"><option value="-0.10">−0,10 años de reducción (factible con todos los criterios y con solo experiencia)</option><option value="-0.20">−0,20 años de reducción (factible; límite con solo experiencia: ±0,21 años)</option><option value="-0.25">−0,25 años de reducción (factible con L1 y L2; cambio leve)</option><option selected="" value="-0.50">−0,50 años de reducción (factible con L1 y L2; cambio moderado)</option><option value="-0.65">−0,65 años de reducción (factible con L1 y L2; cerca del límite de Ejércitos, ±0,70 años)</option><option value="-1.00">−1,00 años de reducción (infactible en Ejércitos; factible en Comunes, ±1,75 años)</option></select>
       <div id="optCapacidadNote" style="font-size:0.75rem;color:var(--muted);margin-top:3px;">
-        <em>Capacidad de los parámetros:</em> rango factible admisible: [−0,700 años, +0,700 años].
+        <em>Capacidad de las reglas:</em> rango factible admisible: [−0,700 años, +0,700 años].
       </div>
     </div>
     <div class="filter-field">
@@ -857,23 +857,23 @@
     <p><strong>Edad del modelo.</strong> Es la edad decimal a la fecha de firma de la Resolución de cada convocatoria (6-10-2023, 23-10-2024 y 16-10-2025), en días entre 365,25. Se identificó por <em>reproducción exacta</em> del vector de residuos (error máximo 0,005, el redondeo de su codificación). La edad legal entera, <code>(año de convocatoria + 1) − año de nacimiento</code>, solo se usa para comprobar la regla de acceso (58 años en oficiales y suboficiales, 55 en tropa); con ella los residuos no se reproducen (error de ≈ 0,5 años).</p>
     <p><strong>Predictor.</strong> Regresión OLS de la edad sobre los cuatro bloques de puntuación (tiempo de servicio, méritos académicos, generales y específicos, con intercepto): una para <em>Ejércitos</em> (n=769; oficiales, suboficiales y tropa juntos) y otra para <em>Cuerpos Comunes</em> (n=354). Los 1.123 residuos son los admitidos únicos de 2023-2025 (373+350+400) en el orden de los listados, conservando la primera aparición de cada solicitante. La «pendiente de experiencia civil» del manual (0,4101 y 0,5062) es el coeficiente de méritos específicos, donde se computa la experiencia.</p>
     <p><strong>Constantes.</strong> <code>base</code> es la edad que predice el modelo para el perfil de referencia de cada grupo; a partir de ella se suman las desviaciones de cada bloque de coeficientes. <code>sigma</code> es la dispersión normal que se usa para el porcentaje de menores de 35 años, el solapamiento de distribuciones y el escalado del shock del Monte Carlo. E<sub>0</sub> = 39,7221 es la edad predicha del perfil de referencia BASE2025 (posición C). <strong>Ninguna de las tres es la media observada</strong> de los admitidos (≈ 45,6 oficiales, 43,0 suboficiales, 42,6 tropa y 44,4 Comunes).</p>
-    <h4>Modo 2 del Monte Carlo: fuerza activa con efecto arrastre</h4>
-    <p>El Modo 1 proyecta la edad del <em>flujo</em> de nuevos ingresos. El Modo 2 proyecta la <em>plantilla completa</em>: parte del stock oficial de cierre de 2025 (ET 1.386 · Armada 452 · Aire 435 · Comunes 716; total 2.989; <span class="ev-badge ev-obs">Observado</span>, fuente secundaria), envejece a cada superviviente +1,0 año por año de calendario y aplica en cada paso dos bajas <strong>por separado</strong>. La primera es la baja por límite legal de edad: 61 años en oficiales y suboficiales y 58 en tropa (art. 19.1 del RD 383/2011, que ajusta el último compromiso a esos límites). Lleva una sensibilidad de ±1 año, porque el texto no aclara si se sale al cumplir o al rebasar. La segunda reúne las demás bajas (fin de compromiso sin renovación, voluntarias…), con una tasa anual <em>h</em> <span class="ev-badge ev-sup">Supuesto</span>. Después incorpora la cohorte de la convocatoria del año anterior (cupo del catálogo BOE por ejército, desfase de un año porque la adquisición de la condición tarda 10-12 meses) con la edad de entrada elegida.</p>
-    <p>La reforma entra como un desplazamiento de esa edad de entrada. <strong>No modifica los coeficientes del predictor.</strong> El panel muestra el rejuvenecimiento neto de la plantilla frente a la inercia, el porcentaje del cambio absorbido, el peso del stock original y la vida media de reemplazo (T½). Muestra también la dispersión de las edades (mediana y percentiles P10, P25, P75 y P90, que se dibujan como bandas del gráfico) y siete validaciones (V1-V7). La V7 es una <em>retrospectiva 2016-2025</em> del ET: con las plazas convocadas reales y la <em>h</em> por defecto, el modelo reproduce las diez existencias observadas con una desviación máxima del 4,3 %.</p>
+    <h4>Monte Carlo de fuerza activa: efecto arrastre</h4>
+    <p>La proyección de flujo da la edad de los <em>nuevos ingresos</em>. La de fuerza activa proyecta la <em>plantilla completa</em>: parte del stock oficial de cierre de 2025 (ET 1.386 · Armada 452 · Aire 435 · Comunes 716; total 2.989; <span class="ev-badge ev-obs">Observado</span>, fuente secundaria), envejece a cada superviviente +1,0 año por año de calendario y aplica en cada paso dos bajas <strong>por separado</strong>. La primera es la baja por límite legal de edad: 61 años en oficiales y suboficiales y 58 en tropa (art. 19.1 del RD 383/2011, que ajusta el último compromiso a esos límites). Lleva una sensibilidad de ±1 año, porque el texto no aclara si se sale al cumplir o al rebasar. La segunda reúne las demás bajas (fin de compromiso sin renovación, voluntarias…), con una tasa anual <em>h</em> <span class="ev-badge ev-sup">Supuesto</span>. Después incorpora la cohorte de la convocatoria del año anterior (cupo del catálogo BOE por ejército, desfase de un año porque la adquisición de la condición tarda 10-12 meses) con la edad de ingreso elegida.</p>
+    <p>La reforma entra como un desplazamiento de esa edad de ingreso. <strong>No modifica los coeficientes del predictor.</strong> El panel muestra el rejuvenecimiento neto de la plantilla frente a la inercia, el porcentaje del cambio absorbido, el peso del stock original y la vida media de reemplazo (T½). Muestra también la dispersión de las edades (mediana y percentiles P10, P25, P75 y P90, que se dibujan como bandas del gráfico) y siete validaciones (V1-V7). La V7 es una <em>retrospectiva 2016-2025</em> del ET: con las plazas convocadas reales y la <em>h</em> por defecto, el modelo reproduce las diez existencias observadas con una desviación máxima del 4,3 %.</p>
     <p>La reforma puede tener un Δ distinto para Tierra, Armada y Aire que para Cuerpos Comunes, porque los coeficientes de Comunes son otros.</p>
     <h4>Años de servicio esperados</h4>
     <p>Para una persona que se incorpora con edad <em>a</em>, límite <em>L</em> y otras bajas anuales <em>h</em>: años esperados = (1 − (1 − h)<sup>n</sup>) / h, con n = ⌊L − a⌋ (n si h = 0). Con h = 10 %, entrar a 43,4 años da 8,33 años de servicio esperados y entrar a 40,9 da 8,78: <strong>rejuvenecer la entrada 2,5 años añade solo ≈ 0,45 años de servicio</strong> porque las otras bajas dominan. Es un resultado ilustrativo que depende de <em>h</em>, no una conclusión.</p>
     <h4>Dual del optimizador</h4>
-    <p>El Pareto QP fija un objetivo de edad y minimiza la distorsión; el dual (pestaña Optimización) fija una cota de intervención sobre los tres parámetros y maximiza el desplazamiento. Usa las sensibilidades vigentes del Laboratorio, por grupo y según su modo de coeficientes.</p>
-    <p>Con los coeficientes contraídos por defecto, el máximo rejuvenecimiento con solo las cotas por parámetro es −0,7003 años en Ejércitos y −1,7463 en Comunes (−1,6501 con el factor académico bloqueado). Con los coeficientes heredados (OLS de Ejércitos) es −0,6703, el límite histórico de la pantalla de Optimización. Con presupuesto L2, el coste del primal para el desplazamiento óptimo coincide con el presupuesto (dualidad exacta).</p>
-    <p>El presupuesto puede expresarse en unidades brutas (puntos y factores del baremo) o normalizadas (fracción del rango de cada parámetro). El resultado se traduce a valores reales de política, redondeados a la rejilla del Laboratorio, con los parámetros que saturan, y puede aplicarse al Laboratorio con un botón. Las sensibilidades son ilustrativas, no efectos causales estimados.</p>
+    <p>El Pareto QP fija un objetivo de edad y minimiza la distorsión; el dual (vista Optimización) fija una cota de intervención sobre las tres reglas y maximiza el desplazamiento. Usa las sensibilidades vigentes del Laboratorio, por grupo y según su modo de coeficientes.</p>
+    <p>Con los coeficientes contraídos por defecto, el máximo rejuvenecimiento con solo las cotas por regla es −0,7003 años en Ejércitos y −1,7463 en Comunes (−1,6501 con el factor académico bloqueado). Con los coeficientes heredados (OLS de Ejércitos) es −0,6703, el límite histórico de la vista de Optimización. Con presupuesto L2, el coste del primal para el desplazamiento óptimo coincide con el presupuesto (dualidad exacta).</p>
+    <p>El presupuesto puede expresarse en unidades brutas (puntos y factores del baremo) o normalizadas (fracción del rango de cada regla). El resultado se traduce a valores reales de política, redondeados a la rejilla del Laboratorio, con los parámetros que saturan, y puede aplicarse al Laboratorio con un botón. Las sensibilidades son ilustrativas, no efectos causales estimados.</p>
     <h4>Batería de escenarios</h4>
-    <p>En la pestaña Optimización, la batería prueba muchas combinaciones a la vez de los tres parámetros del Laboratorio: tope de experiencia civil, multiplicador académico y multiplicador de servicio. También puede explorar el efecto de un solo parámetro. El <strong>rango autorizado</strong> de cada parámetro lo define quien usa la herramienta: DINOSAURIO no decide qué cambios son legales. Para cada escenario calcula, con los coeficientes vigentes del Laboratorio, cuánto cambiaría la edad de entrada (Tierra, Armada y Aire por un lado, Cuerpos Comunes por otro). Con los parámetros del Modo 2, calcula además cuánto se notaría en la edad media de toda la plantilla a los 2, 5 y 10 años.</p>
+    <p>En la vista Optimización, la batería prueba muchas combinaciones a la vez de las tres reglas del Laboratorio: tope de experiencia civil, multiplicador académico y multiplicador de servicio. También puede explorar el efecto de un solo parámetro. El <strong>rango autorizado</strong> de cada regla lo define quien usa la herramienta: DINOSAURIO no decide qué cambios son legales. Para cada escenario calcula, con los coeficientes vigentes del Laboratorio, cuánto cambiaría la edad de ingreso (Tierra, Armada y Aire por un lado, Cuerpos Comunes por otro). Con los supuestos de la fuerza activa, calcula además cuánto se notaría en la edad media de toda la plantilla a los 2, 5 y 10 años.</p>
     <p>Los resultados se ordenan y se pueden marcar como favoritos. Un botón aplica el escenario al Laboratorio. Se guardan en CSV (Excel), en JSON reabrible o en un informe imprimible a PDF, con los supuestos y el aviso de que las sensibilidades son ilustrativas.</p>
     <p><strong>Un escenario con mejor resultado no es una recomendación</strong>: es una comparación dentro del modelo. La columna de años de servicio usa una aproximación continua para poder comparar cambios pequeños.</p>
-    <h4>Ayuda integrada en las seis pestañas</h4>
-    <p>Cada pestaña tiene su propia ayuda, dentro de la herramienta y junto a lo que explica. Al pasar el ratón (o al enfocar con el teclado) por un rótulo aparece un <strong>globo</strong> con una explicación breve en lenguaje llano. Junto a los rótulos principales hay un icono <strong>ⓘ</strong>: al pulsarlo muestra esa misma explicación y, si el rótulo tiene un paso del tutorial, abre el panel de ayuda en ese paso. El botón <strong>«Ayuda»</strong>, al principio de cada pestaña, abre un panel flotante sin salir de la página.</p>
-    <p>El panel explica la tarea de esa pestaña en pasos ilustrados, indica lo que puede y no puede decirse con sus resultados y propone qué hacer si algo no sale. El panel se puede imprimir y los globos se pueden desactivar desde él.</p>
+    <h4>Ayuda integrada en las seis vistas</h4>
+    <p>Cada vista tiene su propia ayuda, dentro de la herramienta y junto a lo que explica. Al pasar el ratón (o al enfocar con el teclado) por un rótulo aparece un <strong>globo</strong> con una explicación breve en lenguaje llano. Junto a los rótulos principales hay un icono <strong>ⓘ</strong>: al pulsarlo muestra esa misma explicación y, si el rótulo tiene un paso del tutorial, abre el panel de ayuda en ese paso. El botón <strong>«Ayuda»</strong>, al principio de cada vista, abre un panel flotante sin salir de la página.</p>
+    <p>El panel explica la tarea de esa vista en pasos ilustrados, indica lo que puede y no puede decirse con sus resultados y propone qué hacer si algo no sale. El panel se puede imprimir y los globos se pueden desactivar desde él.</p>
     <p>Las cifras de los globos y de los pasos se comprueban automáticamente contra lo que muestra o calcula la herramienta, y el mismo contenido genera el manual impreso. En pantallas táctiles no hay «pasar el ratón»: los iconos ⓘ y el panel funcionan, pero los globos de botones y de etiquetas de evidencia no se muestran.</p>
     <h4 id="docGlosario">Glosario de términos</h4>
     <dl class="doc-glosario" style="margin:0 0 12px;display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:6px 14px;"><dt>Baremo</dt><dd style="margin:0">Reparto de puntos por méritos con el que se ordena a quienes solicitan una plaza.</dd><dt>Vacante</dt><dd style="margin:0">Plaza que se ofrece en una convocatoria.</dd><dt>Repesca</dt><dd style="margin:0">Reasignación de plazas que han quedado sin cubrir.</dd><dt>Δ (delta)</dt><dd style="margin:0">Cambio de la edad media, en años. Un valor negativo significa que entran personas más jóvenes.</dd><dt>Coeficiente</dt><dd style="margin:0">Años de edad que el modelo asocia a cada punto de un mérito.</dd><dt>OLS</dt><dd style="margin:0">Mínimos cuadrados ordinarios, el método de regresión con el que se ajustan los coeficientes.</dd><dt>τ (tau)</dt><dd style="margin:0">Peso que fija cuánto se acercan al coeficiente global los coeficientes de los grupos con pocos casos.</dd><dt>Residuo</dt><dd style="margin:0">Diferencia entre la edad observada y la que predice el modelo.</dd><dt>Percentil (P10, P90)</dt><dd style="margin:0">Valor por debajo del cual queda el 10 % (o el 90 %) de los casos.</dd><dt>Bootstrap</dt><dd style="margin:0">Remuestreo con reemplazo de los datos observados para medir cuánto varía un resultado.</dd><dt>Monte Carlo</dt><dd style="margin:0">Simulación repetida con azar para ver la dispersión de los resultados.</dd><dt>Pareto QP</dt><dd style="margin:0">Cálculo del cambio más pequeño de los parámetros que alcanza un objetivo de edad.</dd></dl>
@@ -920,7 +920,7 @@
       <li><strong>Cursos admisibles (20 horas o más):</strong> 0,5 puntos por curso hasta un máximo legal de 4 puntos (8 cursos). Un curso largo no se divide en varios.</li>
       <li><strong>Titulaciones Oficiales:</strong> Doctor (5 pts), Máster oficial / Licenciado (4 pts), Grado (3 pts), Diplomado (2 pts), Técnico Superior FP (1 pt).</li>
     </ul>
-    <h4>Edades legales por escala</h4>
+    <h4>Edades legales por categoría</h4>
     <ul>
       <li><strong>Tropa y Marinería:</strong> 18 a 55 años.</li>
       <li><strong>Suboficiales:</strong> 20 a 58 años.</li>
@@ -928,18 +928,18 @@
     </ul>
     <h4>Exploración fuera de norma y exclusión total</h4>
     <p>El modo de exploración fuera de norma (+25%) es un instrumento de análisis de sensibilidad; ningún valor en dicha zona tiene validez real. Ante escenarios con exclusión legal total (supervivencia 0%), los estimadores estadísticos se devuelven explícitamente como ausentes (NaN).</p>
-    <h4>Supuestos del Modo 2</h4>
+    <h4>Supuestos de la fuerza activa</h4>
     <ul>
       <li><strong>Otras bajas h = 7 % anual</strong> <span class="ev-badge ev-sup">Supuesto</span>: calibrada con la retrospectiva del ET 2016-2025. Con las plazas convocadas reales, h = 6,95 % reproduce el stock de 2025. Con h = 7 % se reproducen las diez existencias observadas, con una desviación máxima del 4,3 % (error cuadrático medio 2,4 %). Contraste: de la misma serie se deriva una tasa media de salidas totales del 9,8 % entre 2017 y 2025 (rango 3,9-15,4 %), de la que una parte corresponde al límite de edad. Depende de la distribución inicial de edades (supuesta). No hay cifra pública directa; el parámetro es ajustable.</li>
       <li><strong>Pérdida entre clasificación y adquisición de la condición de RV = 0 %</strong> <span class="ev-badge ev-sup">Supuesto</span>: los admitidos igualan el cupo de cada ejército, pero no se observa cuántos completan la formación. El 17,52 % heredado de «desiertas» <em>no</em> es una pérdida de altas.</li>
       <li><strong>Edad inicial del stock</strong> <span class="ev-badge ev-est">Estimado</span>: 48,25 años en el ET (reconstruida con la estructura de empleos de la DIPE) y calibración del resto para que el total FAS sea la media oficial (50,2). La distribución por edad es una normal truncada con desviación 6,64 (supuesto).</li>
-      <li><strong>Edad de entrada</strong> <span class="ev-badge ev-obs">Observado</span>: 44,2 años (desviación 8,0), la de los admitidos 2023-2025. Para los cupos posteriores a 2026 se repite el de 2026 (supuesto).</li>
-      <li>Las sensibilidades de política del Laboratorio son ilustrativas y heredadas, no efectos causales estimados. El Δ del Modo 2 es un escenario, no una predicción.</li>
+      <li><strong>Edad de ingreso</strong> <span class="ev-badge ev-obs">Observado</span>: 44,2 años (desviación 8,0), la de los admitidos 2023-2025. Para los cupos posteriores a 2026 se repite el de 2026 (supuesto).</li>
+      <li>Las sensibilidades de política del Laboratorio son ilustrativas y heredadas, no efectos causales estimados. El Δ de la fuerza activa es un escenario, no una predicción.</li>
     </ul>
     <h4>Límites de la validación con la convocatoria 2026</h4>
     <p>La línea base tiene <strong>3 convocatorias</strong> (2023-2025, con el mismo baremo; 4 con 2026): solo hay dos diferencias interanuales, de modo que la variabilidad entre años está muy mal estimada y no se presenta un p-valor. La media de edad de los admitidos osciló entre 43,7 y 45,0 años entre convocatorias (amplitud de 1,3 años con el baremo constante). Con ese mismo baremo, el intervalo bootstrap por personas excluyó el cero en 12 de 27 comparaciones ensayadas, porque no recoge la variación entre años. <strong>No se afirma ratificación por la mera dirección del cambio</strong>: se informa de la magnitud, de su intervalo y de su comparación con esa variación.</p>
-    <p>Sobre quién solicita y quién entra (<span class="ev-badge ev-obs">Observado</span> y <span class="ev-badge ev-rec">Reconstruido</span>), la tarjeta de Optimización y oferta resume los listados oficiales de 2023-2025, clasificados y no clasificados. Incluye recuentos y edades medias, calculadas a la fecha de firma de cada resolución. En 2025, las 400 personas clasificadas tienen una edad media de 44,2 años y las 1.089 no clasificadas, de 41,4. Es una descripción: la diferencia mezcla baremo, tamaño de la oferta y perfil de quien solicita, y no se atribuye al baremo. Las cifras se generan fuera de la aplicación con <code>tools/agregar_listados.py</code>, que solo escribe agregados (sin ningún dato que identifique a personas) y no publica edades de grupos con menos de 5 personas.</p>
-    <p>La herramienta usa una cifra de −0,05 años (unos 18 días) para el efecto de la nueva escala de experiencia. Es un rejuvenecimiento <strong>simulado</strong> de la edad media de los seleccionados: no es un descenso observado en 2026 ni un coeficiente del predictor. Resume un análisis externo (herramienta B3) que aplicó la escala 2026 a las solicitudes históricas de 2023-2025, con las capacidades observadas de cada vacante. Los listados no desglosan experiencia y formación, así que el análisis sorteó entre los tramos compatibles de cada solicitud. Las medianas anuales citadas son −0,034 (2023), −0,074 (2024) y −0,044 (2025), con P5-P95 de −0,23 a +0,10. El rango reproducido es este: con el script original (b3_cotas.py) y un lector propio de los listados salen las tres medianas (−0,0344, −0,0735 y −0,0442), el rango de −0,07 a −0,03 y P5-P95 de −0,23 a +0,10. El −0,05 coincide con la media de las tres (−0,0507), pero el script no lo calcula y no se ha confirmado que esa fuera la regla.</p>
+    <p>Sobre quién solicita y quién entra (<span class="ev-badge ev-obs">Observado</span> y <span class="ev-badge ev-rec">Reconstruido</span>), la vista de Optimización y oferta resume los listados oficiales de 2023-2025, clasificados y no clasificados. Incluye recuentos y edades medias, calculadas a la fecha de firma de cada resolución. En 2025, las 400 personas clasificadas tienen una edad media de 44,2 años y las 1.089 no clasificadas, de 41,4. Es una descripción: la diferencia mezcla baremo, tamaño de la oferta y perfil de quien solicita, y no se atribuye al baremo. Las cifras se generan fuera de la aplicación con <code>tools/agregar_listados.py</code>, que solo escribe agregados (sin ningún dato que identifique a personas) y no publica edades de grupos con menos de 5 personas.</p>
+    <p>La herramienta usa una cifra de −0,05 años (unos 18 días) para el efecto de el nuevo baremo de experiencia. Es un rejuvenecimiento <strong>simulado</strong> de la edad media de los seleccionados: no es un descenso observado en 2026 ni un coeficiente del predictor. Resume un análisis externo (herramienta B3) que aplicó el baremo 2026 a las solicitudes históricas de 2023-2025, con las capacidades observadas de cada vacante. Los listados no desglosan experiencia y formación, así que el análisis sorteó entre los tramos compatibles de cada solicitud. Las medianas anuales citadas son −0,034 (2023), −0,074 (2024) y −0,044 (2025), con P5-P95 de −0,23 a +0,10. El rango reproducido es este: con el script original (b3_cotas.py) y un lector propio de los listados salen las tres medianas (−0,0344, −0,0735 y −0,0442), el rango de −0,07 a −0,03 y P5-P95 de −0,23 a +0,10. El −0,05 coincide con la media de las tres (−0,0507), pero el script no lo calcula y no se ha confirmado que esa fuera la regla.</p>
     <p>Con los listados oficiales, B3 reproduce las tres convocatorias. Un sorteo propio uniforme entre tramos da en 2025 de −0,045 a −0,048, en 2024 de −0,082 a −0,086 y en 2023 −0,096 (con supuestos propios sobre las anomalías de ese año); otros sorteos dan otras cifras. No es un resultado validado: sirve como orden de magnitud, mucho menor que la variación interanual.</p>
     <p>Dos factores confunden el efecto del baremo. El primero es la repesca (14 % → 19 % → 25 % del cupo): sus admitidos son más jóvenes (diferencia bruta de edad media frente a las plazas originales: −2,0 años en Ejércitos y −6,9 en Comunes), pero esa diferencia compara vacantes distintas y no es el efecto de la repesca. El segundo es la oferta de 2026, que es mayor (500 plazas).</p>
   </section>
@@ -2258,7 +2258,7 @@ function __dinoEsc(v) {
     var aS = '';
     if (a.cat !== b.cat) {
       aS =
-        'Aviso: A y B se guardaron con escalas distintas (' +
+        'Aviso: A y B se guardaron con categorías distintas (' +
         a.cat +
         ' vs. ' +
         b.cat +
@@ -2898,7 +2898,7 @@ function __dinoEsc(v) {
     var q = AGE_BOUNDS[K];
     if (isNaN(al) || al < q.min || al > q.max) {
       status.textContent =
-        'La edad objetivo debe estar entre ' + q.min + ' y ' + q.max + ' años (límite legal de la escala ' + K + ').';
+        'La edad objetivo debe estar entre ' + q.min + ' y ' + q.max + ' años (límite legal de la categoría ' + K + ').';
       return;
     }
     var bK = solveOracle(al, q);
@@ -3005,7 +3005,7 @@ function __dinoEsc(v) {
       slot +
       '</h2>' +
       '<table>' +
-      '<tr><th>Categoría de escala</th><td>' +
+      '<tr><th>Categoría</th><td>' +
       Q.cat +
       '</td></tr>' +
       '<tr><th>Escenario</th><td>' +
@@ -4594,9 +4594,6 @@ function __dinoEsc(v) {
       categoria_actualmente_seleccionada: E.getCurrentCategory ? E.getCurrentCategory() : 'oficiales',
       referencia_activa: _W.DINO_LAB_STATE ? _W.DINO_LAB_STATE.refState : null,
     };
-    console.log('DINOSAURIO — estado real del motor de calculo:');
-    if (aN.coeficientes_finales_tras_shrinkage) console.table(aN.coeficientes_finales_tras_shrinkage);
-    console.log(aN);
     return aN;
   };
   _W.RESID_EJERCITOS = RESID_EJERCITOS;
@@ -5255,8 +5252,8 @@ function __dinoEsc(v) {
       gn = { oficiales: 'Oficial', suboficiales: 'Suboficial', tropa: 'Tropa y Marinería' };
     var go = cat === 'comunes' ? a.value === 'Cuerpos Comunes' && c.value === 'ALL' : c.value === gn[cat];
     n.textContent = go
-      ? 'Escala elegida: ' + dQ + '. El listado sigue esa selección; puedes ajustar los filtros del catálogo.'
-      : 'Escala elegida: ' +
+      ? 'Categoría elegida: ' + dQ + '. El listado sigue esa selección; puedes ajustar los filtros del catálogo.'
+      : 'Categoría elegida: ' +
         dQ +
         '. Estás utilizando filtros manuales del catálogo; volver a pulsar una categoría superior los sincroniza.';
   };
@@ -5811,7 +5808,7 @@ function __dinoEsc(v) {
       __dinoEsc(r[6]) +
       '</h2></div>' +
       g0 +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.82rem;margin-bottom:14px;"><div><strong>Escala:</strong> ' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.82rem;margin-bottom:14px;"><div><strong>Categoría:</strong> ' +
       __dinoEsc(r[3]) +
       '</div><div><strong>Número de Plazas:</strong> <strong style="color:var(--accent);">' +
       __dinoEsc(r[4]) +
@@ -5821,7 +5818,7 @@ function __dinoEsc(v) {
       __dinoEsc(r[7]) +
       '</div></div><div style="background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.8rem;line-height:1.5;"><strong style="color:var(--olive-light);display:block;margin-bottom:4px;">Requisitos Obligatorios de Titulación (BOE):</strong>' +
       (__dinoEsc(r[10]) ||
-        'Titulación universitaria o de formación técnica exigida con carácter general para la escala.') +
+        'Titulación universitaria o de formación técnica exigida con carácter general para la categoría.') +
       '</div>' +
       (__dinoEsc(r[8])
         ? '<div style="background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.8rem;line-height:1.5;"><strong style="color:var(--accent);display:block;margin-bottom:4px;">Méritos Específicos - Experiencia Profesional Valorada:</strong>' +
@@ -5839,7 +5836,7 @@ function __dinoEsc(v) {
       (cJ.length > 1
         ? '<div style="background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.76rem;"><strong style="color:var(--warn);display:block;margin-bottom:6px;">Historial de Uso del Código Numérico ' +
           __dinoEsc(r[2]) +
-          ' (2023–2026):</strong><table><thead><tr><th>Año</th><th>Ejército / Escala</th><th>Unidad</th><th>Cometido</th><th>Equivalencia</th></tr></thead><tbody>' +
+          ' (2023–2026):</strong><table><thead><tr><th>Año</th><th>Ejército / Categoría</th><th>Unidad</th><th>Cometido</th><th>Equivalencia</th></tr></thead><tbody>' +
           gY +
           '</tbody></table></div>'
         : '') +
@@ -6265,7 +6262,7 @@ function __dinoEsc(v) {
       ')</div>' +
       g5 +
       g4 +
-      '</div><div style="background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:0.75rem;margin-bottom:12px;"><div><strong>Objetivo (Δparámetros vs ref):</strong> ' +
+      '</div><div style="background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:0.75rem;margin-bottom:12px;"><div><strong>Objetivo (Δreglas vs ref):</strong> ' +
       __dinoNum(A, 2) +
       ' años</div><div><strong>Desplazamiento continuo:</strong> <span style="color:var(--accent);font-weight:700;">' +
       __dinoNum(K.achieved, 4) +
@@ -7617,7 +7614,7 @@ function __dinoEsc(v) {
     f.font = 'bold ' + _rn(12 * z) + 'px sans-serif';
     f.textAlign = 'left';
     f.fillText(
-      'Instantánea ' + l.slot + ' · ' + l.nPaths + ' rutas · Escala: ' + (l.cat || '').toUpperCase(),
+      'Instantánea ' + l.slot + ' · ' + l.nPaths + ' rutas · Categoría: ' + (l.cat || '').toUpperCase(),
       20 * z,
       26 * z,
     );
@@ -8640,7 +8637,7 @@ function __dinoEsc(v) {
       j.id = 'inverseContext';
       j.className = 'policy-panel';
       j.innerHTML =
-        '<h2>Restricciones del escenario</h2><p>Las reglas de edad permanecen en el mismo marco. La receta explora tres parámetros macropolíticos del modelo.</p>';
+        '<h2>Restricciones del escenario</h2><p>Las reglas de edad permanecen en el mismo marco. La receta explora las tres reglas macropolíticas del modelo.</p>';
       av.insertBefore(M, recipe);
       M.appendChild(Y);
       M.appendChild(recipe);
@@ -8731,7 +8728,7 @@ function __dinoEsc(v) {
 
 })();
 </script>
-<script id="dino201-js">
+<script id="mod-dino3_motor_plantilla">
 /* src/nucleo/40_motor_plantilla.js */
 
 (function (root) {
@@ -9834,15 +9831,15 @@ function __dinoEsc(v) {
     return (
       '' +
       '<div class="m2-banner"><span class="ev-badge ev-obs">Observado</span><span class="ev-badge ev-est">Estimado</span><span class="ev-badge ev-sup">Supuesto</span><span class="ev-badge ev-pro">Proyectado</span> ' +
-      '<strong>Fuerza activa total con efecto arrastre.</strong> Proyecta la <em>plantilla completa</em> (stock actual + nuevas incorporaciones), no solo la edad de quien entra. Cada superviviente envejece +1,0 año por año; las bajas por límite legal de edad (61 oficiales/suboficiales y 58 tropa, art. 19.1 del RD 383/2011) y las demás bajas (fin de compromiso, voluntarias…) se calculan y se muestran <strong>por separado</strong>. Consume la reforma como un desplazamiento de la edad de entrada; <strong>no modifica los coeficientes del predictor</strong>.</div>' +
+      '<strong>Fuerza activa total con efecto arrastre.</strong> Proyecta la <em>plantilla completa</em> (stock actual + nuevas incorporaciones), no solo la edad de quien entra. Cada superviviente envejece +1,0 año por año; las bajas por límite legal de edad (61 oficiales/suboficiales y 58 tropa, art. 19.1 del RD 383/2011) y las demás bajas (fin de compromiso, voluntarias…) se calculan y se muestran <strong>por separado</strong>. Consume la reforma como un desplazamiento de la edad de ingreso; <strong>no modifica los coeficientes del predictor</strong>.</div>' +
       '<div class="m2-grid">' +
-      '<div class="m2-field"><label for="m2-preset">Reforma de la edad de entrada (Δ, años) ' +
+      '<div class="m2-field"><label for="m2-preset">Reforma de la edad de ingreso (Δ, años) ' +
       badge('Proyectado') +
       '</label><select id="m2-preset">' +
-      '<option value="lab">Δ de la política actual del Laboratorio (por grupo)</option><option value="max" selected>Máximo con los parámetros del Laboratorio (por grupo)</option><option value="ej">Ejemplo de la propuesta de arrastre (−2,50; fuera del rango de los parámetros)</option><option value="man">Valor manual</option></select></div>' +
+      '<option value="lab">Δ de la política actual del Laboratorio (por grupo)</option><option value="max" selected>Máximo con las reglas del Laboratorio (por grupo)</option><option value="ej">Ejemplo de la propuesta de arrastre (−2,50; fuera del rango de los parámetros)</option><option value="man">Valor manual</option></select></div>' +
       input(
         'm2-delta',
-        'Δ de la edad de entrada · Tierra, Armada y Aire',
+        'Δ de la edad de ingreso · Tierra, Armada y Aire',
         P.delta,
         0.01,
         -10,
@@ -9852,7 +9849,7 @@ function __dinoEsc(v) {
       ) +
       input(
         'm2-deltacc',
-        'Δ de la edad de entrada · Cuerpos Comunes',
+        'Δ de la edad de ingreso · Cuerpos Comunes',
         P.deltaCC,
         0.01,
         -10,
@@ -9872,7 +9869,7 @@ function __dinoEsc(v) {
       ) +
       input(
         'm2-entrada',
-        'Edad media de entrada sin reforma',
+        'Edad media de ingreso sin reforma',
         P.entradaMedia,
         0.1,
         30,
@@ -9880,7 +9877,7 @@ function __dinoEsc(v) {
         'Observado',
         'Media de admitidos 2023-2025 (≈ 44,2)',
       ) +
-      input('m2-sde', 'Desviación típica de la edad de entrada', P.sdEntrada, 0.1, 3, 15, 'Observado') +
+      input('m2-sde', 'Desviación típica de la edad de ingreso', P.sdEntrada, 0.1, 3, 15, 'Observado') +
       input(
         'm2-h',
         'Otras bajas anuales h (%)',
@@ -10349,7 +10346,7 @@ function __dinoEsc(v) {
       mx = maxLab(),
       lb = labDeltas();
     $('m2-preset').options[1].textContent =
-      'Máximo con los parámetros del Laboratorio (Ejércitos ' + fmt(mx.ej, 2) + ' · Comunes ' + fmt(mx.cc, 2) + ')';
+      'Máximo con las reglas del Laboratorio (Ejércitos ' + fmt(mx.ej, 2) + ' · Comunes ' + fmt(mx.cc, 2) + ')';
     $('m2-preset').options[0].textContent =
       'Δ de la política actual del Laboratorio (Ejércitos ' + fmt(lb.ej, 2) + ' · Comunes ' + fmt(lb.cc, 2) + ')';
     if (p === 'lab') {
@@ -10379,7 +10376,7 @@ function __dinoEsc(v) {
     bar.id = 'mc-mode-bar';
     bar.className = 'm2-bar';
     bar.innerHTML =
-      '<button class="m2-modebtn sel" id="btnMcMode1" type="button" aria-pressed="true">Modo 1 · Flujo de nuevo ingreso</button><button class="m2-modebtn" id="btnMcMode2" type="button" aria-pressed="false">Modo 2 · Fuerza activa (stock + flujo)</button>';
+      '<button class="m2-modebtn sel" id="btnMcMode1" type="button" aria-pressed="true">Flujo de nuevo ingreso</button><button class="m2-modebtn" id="btnMcMode2" type="button" aria-pressed="false">Fuerza activa (existencias y flujo)</button>';
     var panel = D.createElement('div');
     panel.id = 'mode2Panel';
     panel.className = 'm2-panel';
@@ -10473,15 +10470,15 @@ function __dinoEsc(v) {
       '<h2>Dual del optimizador: máximo desplazamiento con intervención acotada ' +
       badge('Proyectado') +
       '</h2>' +
-      '<p class="sub">El Pareto QP de arriba fija un objetivo de edad y minimiza la distorsión normativa. Este bloque resuelve el <strong>problema dual</strong>: dada una cota de intervención sobre los tres parámetros del Laboratorio, ¿cuál es el máximo desplazamiento de edad alcanzable y con qué política? Usa las <strong>sensibilidades vigentes del Laboratorio</strong> (por grupo y según su modo de coeficientes) y respeta el bloqueo del factor académico no significativo. Son sensibilidades de política ilustrativas, no efectos causales estimados.</p>' +
+      '<p class="sub">El Pareto QP de arriba fija un objetivo de edad y minimiza la distorsión normativa. Este apartado resuelve el <strong>problema dual</strong>: dada una cota de intervención sobre las tres reglas del Laboratorio, ¿cuál es el máximo desplazamiento de edad alcanzable y con qué política? Usa las <strong>sensibilidades vigentes del Laboratorio</strong> (por grupo y según su modo de coeficientes) y respeta el bloqueo del factor académico no significativo. Son sensibilidades de política ilustrativas, no efectos causales estimados.</p>' +
       '<div class="m2-grid"><div class="m2-field"><label for="dual-grupo">Grupo del modelo</label><select id="dual-grupo"><option value="Ejercitos"' +
       (grupoIni === 'Ejercitos' ? ' selected' : '') +
       '>Ejércitos (oficiales, suboficiales y tropa)</option><option value="Comunes"' +
       (grupoIni === 'Comunes' ? ' selected' : '') +
       '>Cuerpos Comunes</option></select></div>' +
       '<div class="m2-field"><label for="dual-dir">Dirección</label><select id="dual-dir"><option value="-1" selected>Rejuvenecer (ΔEdad &lt; 0)</option><option value="1">Envejecer (ΔEdad &gt; 0)</option></select></div>' +
-      '<div class="m2-field"><label for="dual-norma">Tipo de cota</label><select id="dual-norma"><option value="caja">Solo cotas por parámetro (máximo absoluto)</option><option value="L2" selected>Presupuesto de norma L2 (‖d‖ ≤ B)</option><option value="L1">Presupuesto de norma L1 (Σ|d| ≤ B)</option></select></div>' +
-      '<div class="m2-field"><label for="dual-un">Unidades del presupuesto</label><select id="dual-un"><option value="normalizadas" selected>Normalizadas (fracción del rango de cada parámetro)</option><option value="brutas">Brutas (puntos y factores del baremo)</option></select></div>' +
+      '<div class="m2-field"><label for="dual-norma">Tipo de cota</label><select id="dual-norma"><option value="caja">Solo cotas por regla (máximo absoluto)</option><option value="L2" selected>Presupuesto de norma L2 (‖d‖ ≤ B)</option><option value="L1">Presupuesto de norma L1 (Σ|d| ≤ B)</option></select></div>' +
+      '<div class="m2-field"><label for="dual-un">Unidades del presupuesto</label><select id="dual-un"><option value="normalizadas" selected>Normalizadas (fracción del rango de cada regla)</option><option value="brutas">Brutas (puntos y factores del baremo)</option></select></div>' +
       '<div class="m2-field"><label for="dual-b">Presupuesto B</label><input id="dual-b" type="number" step="0.1" min="0" max="50" value="1"></div></div>' +
       '<div id="dual-ctx" class="m2-note"></div><div id="dual-out"></div>';
     pane.appendChild(card);
@@ -10494,7 +10491,7 @@ function __dinoEsc(v) {
       $('dual-b').disabled = nr === 'caja';
       var ctx = labCtx(grupo);
       $('dual-ctx').innerHTML =
-        'Sensibilidades en uso (años por unidad de parámetro): experiencia <strong>' +
+        'Sensibilidades en uso (años por unidad de regla): experiencia <strong>' +
         fmt(ctx.c[0], 6) +
         '</strong> · factor académico <strong>' +
         fmt(ctx.c[1], 6) +
@@ -10561,13 +10558,13 @@ function __dinoEsc(v) {
             '</strong><small>coste mínimo del primal para ese ΔEdad (dualidad)</small></div>'
           : '') +
         '</div>' +
-        '<div class="m2-tablewrap"><table class="catalog-table m2-tbl"><thead><tr><th>Parámetro</th><th class="num">Referencia</th><th class="num">Óptimo continuo</th><th class="num">Valor aplicable</th><th class="num">Rango del Laboratorio</th><th>Estado</th><th class="num">Aporte a ΔEdad (años)</th></tr></thead><tbody>' +
+        '<div class="m2-tablewrap"><table class="catalog-table m2-tbl"><thead><tr><th>Regla</th><th class="num">Referencia</th><th class="num">Óptimo continuo</th><th class="num">Valor aplicable</th><th class="num">Rango del Laboratorio</th><th>Estado</th><th class="num">Aporte a ΔEdad (años)</th></tr></thead><tbody>' +
         rows +
         '</tbody></table></div>' +
         '<div class="m2-actions"><button class="mode-btn sel" id="dual-apply" type="button">Aplicar estos valores al Laboratorio</button> <span id="dual-applied" class="m2-note"></span></div>' +
-        '<p class="m2-note">Con solo las cotas por parámetro, el máximo es <strong>' +
+        '<p class="m2-note">Con solo las cotas por regla, el máximo es <strong>' +
         fmt(Dl.solveDualMax(ctx.c, ctx.lo, ctx.hi, dir, 'caja').delta, 4) +
-        ' años</strong> para este grupo. El límite histórico de −0,6703 años corresponde al modo de coeficientes heredado (OLS de Ejércitos); con los coeficientes contraídos por defecto es −0,7003 en Ejércitos y −1,7463 en Comunes (−1,6501 con el factor académico bloqueado). Con presupuesto L2, el coste del primal para el desplazamiento óptimo coincide con el presupuesto (dualidad exacta). «Aplicar» mueve los deslizadores del Laboratorio, como si la persona los ajustara; después, el Modo 2 del Monte Carlo puede tomar ese Δ.</p>';
+        ' años</strong> para este grupo. El límite histórico de −0,6703 años corresponde al modo de coeficientes heredado (OLS de Ejércitos); con los coeficientes contraídos por defecto es −0,7003 en Ejércitos y −1,7463 en Comunes (−1,6501 con el factor académico bloqueado). Con presupuesto L2, el coste del primal para el desplazamiento óptimo coincide con el presupuesto (dualidad exacta). «Aplicar» mueve los deslizadores del Laboratorio, como si la persona los ajustara; después, el Monte Carlo de fuerza activa puede tomar ese Δ.</p>';
       W.DINO_DUAL_LAST = { r: r, politica: pr, grupo: grupo };
       var btn = $('dual-apply');
       if (btn)
@@ -10835,11 +10832,11 @@ function __dinoEsc(v) {
     }).join(', ');
     var dir = x.dEj < -1e-9 ? 'bajaría' : x.dEj > 1e-9 ? 'subiría' : 'no cambiaría';
     if (Math.abs(x.dEj) < 1e-9 && Math.abs(x.dCC) < 1e-9)
-      return 'Con ' + pol + ' (sin cambios respecto a la referencia) la edad de entrada no cambia.';
+      return 'Con ' + pol + ' (sin cambios respecto a la referencia) la edad de ingreso no cambia.';
     return (
       'Con ' +
       pol +
-      ', la edad de entrada ' +
+      ', la edad de ingreso ' +
       dir +
       ' ' +
       num(Math.abs(x.dEj), 2) +
@@ -10862,9 +10859,9 @@ function __dinoEsc(v) {
     ['exp', 'Tope de experiencia (puntos)'],
     ['acad', 'Multiplicador académico'],
     ['serv', 'Multiplicador de servicio'],
-    ['dEj', 'Cambio edad de entrada Tierra/Armada/Aire (años)'],
-    ['dCC', 'Cambio edad de entrada Comunes (años)'],
-    ['dPond', 'Cambio edad de entrada ponderado (años)'],
+    ['dEj', 'Cambio edad de ingreso Tierra/Armada/Aire (años)'],
+    ['dCC', 'Cambio edad de ingreso Comunes (años)'],
+    ['dPond', 'Cambio edad de ingreso ponderado (años)'],
     ['r2', 'Rejuvenecimiento de la plantilla a 2 años'],
     ['r5', 'Rejuvenecimiento de la plantilla a 5 años'],
     ['r10', 'Rejuvenecimiento de la plantilla a 10 años'],
@@ -11001,12 +10998,12 @@ function __dinoEsc(v) {
       ' escenarios</small></p>' +
       '<div class="aviso"><strong>Cómo leer este informe.</strong> ' +
       esc(AVISO) +
-      ' Los cambios de edad se expresan en años; un valor negativo es rejuvenecimiento de la edad de entrada. El rejuvenecimiento de la plantilla es la diferencia entre la edad media de toda la plantilla sin reforma y con reforma.</div>' +
+      ' Los cambios de edad se expresan en años; un valor negativo es rejuvenecimiento de la edad de ingreso. El rejuvenecimiento de la plantilla es la diferencia entre la edad media de toda la plantilla sin reforma y con reforma.</div>' +
       '<h2>Supuestos del modelo</h2><ul><li>Otras bajas anuales: ' +
       num(P.h * 100, 1) +
       ' % <em>(Supuesto)</em>. Pérdida entre clasificación y adquisición de la condición: ' +
       num(P.perdida * 100, 1) +
-      ' % <em>(Supuesto)</em>.</li><li>Edad media de entrada sin reforma: ' +
+      ' % <em>(Supuesto)</em>.</li><li>Edad media de ingreso sin reforma: ' +
       num(P.entradaMedia, 1) +
       ' años <em>(Observado)</em>. Reforma desde la convocatoria ' +
       P.reformaConvocatoria +
@@ -11092,7 +11089,7 @@ function __dinoEsc(v) {
         '<strong>' +
         r.total +
         '</strong> escenarios' +
-        (r.truncado ? ' (se calcularán los primeros ' + MAX_ESC + '; reduce los valores por parámetro)' : '');
+        (r.truncado ? ' (se calcularán los primeros ' + MAX_ESC + '; reduce los valores por regla)' : '');
     return r;
   }
   function pintar() {
@@ -11335,14 +11332,14 @@ function __dinoEsc(v) {
     card.className = 'card m2-dual';
     card.innerHTML =
       '<h2>Batería de escenarios: combinaciones de cambios autorizados <span class="ev-badge ev-pro">Proyectado</span></h2>' +
-      '<p class="sub">Prueba muchas combinaciones de los tres parámetros de una vez, o solo un parámetro cada vez, y compara cuánto rejuvenecería la plantilla. Usa los parámetros del <strong>Modo 2</strong> (pestaña Laboratorio, tarjeta de Monte Carlo) y los coeficientes vigentes del Laboratorio. El <strong>rango autorizado</strong> de cada parámetro lo defines tú: la herramienta no decide qué cambios son legales.</p>' +
+      '<p class="sub">Prueba muchas combinaciones de las tres reglas de una vez, o solo una regla cada vez, y compara cuánto rejuvenecería la plantilla. Usa los supuestos de la <strong>fuerza activa</strong> (Laboratorio, apartado de Monte Carlo) y los coeficientes vigentes del Laboratorio. El <strong>rango autorizado</strong> de cada regla lo defines tú: la herramienta no decide qué cambios son legales.</p>' +
       '<div class="m2-grid"><div class="m2-field"><label for="bat-modo">¿Qué quieres hacer?</label><select id="bat-modo"><option value="combi" selected>Probar una batería de combinaciones</option><option value="unico">Explorar el efecto de un solo parámetro</option></select></div>' +
       '<div class="m2-field" id="bat-unico-box" style="display:none"><label for="bat-unico">Parámetro que se barre</label><select id="bat-unico">' +
       LEVERS.map(function (lv, i) {
         return '<option value="' + i + '">' + lv.nombre + '</option>';
       }).join('') +
       '</select></div></div>' +
-      '<div class="m2-tablewrap"><table class="catalog-table m2-tbl"><thead><tr><th>Parámetro</th><th class="num">Mínimo autorizado</th><th class="num">Máximo autorizado</th><th class="num">Nº de valores a probar</th><th class="num">Valor fijo (si no varía)</th></tr></thead><tbody>' +
+      '<div class="m2-tablewrap"><table class="catalog-table m2-tbl"><thead><tr><th>Regla</th><th class="num">Mínimo autorizado</th><th class="num">Máximo autorizado</th><th class="num">Nº de valores a probar</th><th class="num">Valor fijo (si no varía)</th></tr></thead><tbody>' +
       filas +
       '</tbody></table></div>' +
       '<div class="m2-actions"><button class="mode-btn sel" id="bat-calc" type="button">Calcular escenarios</button> <span id="bat-cuenta" class="m2-note"></span></div><div id="bat-out"></div>';
@@ -11381,22 +11378,7 @@ function __dinoEsc(v) {
 </script>
     <div id="printReport"></div>
 
-<script>
-/* src/nucleo/50_retoques.js */
-(function () {
-  'use strict';
-  var D = document,
-    W = window;
-  var s0 = W.switchDinoTab;
-  D.body.setAttribute('data-tab', 'classic');
-  if (typeof s0 === 'function')
-    W.switchDinoTab = function (t) {
-      var r = s0.apply(this, arguments);
-      D.body.setAttribute('data-tab', t);
-      return r;
-    };
-})();
-</script>
+
 
 <div id="dinoToast" role="status" aria-live="polite" hidden></div>
 
@@ -11714,7 +11696,7 @@ window.DINO_DATASET = {
 }
 ,
   /* RANGO REPRODUCIDO (3.15). −0,05 años (unos 18 días) es un resumen de una simulación histórica externa (B3): aplicar la
-     escala de experiencia 2026 a las solicitudes de 2023-2025. Medianas anuales del total, sin redondear: las da b3_cotas.py
+     baremo de experiencia 2026 a las solicitudes de 2023-2025. Medianas anuales del total, sin redondear: las da b3_cotas.py
      ejecutado sobre los listados con un lector propio (dino_data no estaba disponible); coinciden con el rango y con P5/P95.
      El −0,05 coincide con la media de las tres medianas (−0,0507) y con el punto medio del rango redondeado, pero el script no
      lo calcula: la regla original no está confirmada (se introdujo como constante en 3.3). No es un descenso observado ni un
@@ -11730,6 +11712,17 @@ window.DINO_DATASET = {
 
   var W = window;
   var D = document;
+
+  /* Anota en <body> la pestaña activa (antes en 50_retoques.js): los selectores de CSS dependen de data-tab. */
+  var swNucleo = W.switchDinoTab;
+  D.body.setAttribute('data-tab', 'classic');
+  if (typeof swNucleo === 'function') {
+    W.switchDinoTab = function (t) {
+      var r = swNucleo.apply(this, arguments);
+      D.body.setAttribute('data-tab', t);
+      return r;
+    };
+  }
 
   var VALID_CATS = ['oficiales', 'suboficiales', 'tropa', 'comunes'];
   var VALID_MODES = ['plan', 'asp'];
@@ -12044,7 +12037,7 @@ window.DINO_DATASET = {
     }
   }
 
-  /* Cabecera de cada vista: título y para qué sirve (una frase). La escala solo aparece donde cambia la cifra. */
+  /* Cabecera de cada vista: título y para qué sirve (una frase). La categoría solo aparece donde cambia la cifra. */
   var CABECERAS = {
     'plan-fuerza': { t: 'Plantilla y retorno', s: 'Evolución de la plantilla hasta 2040 según baremo, bajas y cupo, y años de servicio útil.', cuerpo: true },
     'plan-entrada': { t: 'Edad de ingreso', s: 'Edad media de quienes entran según las reglas. Mueve una regla y mira cuánto cambia.', cuerpo: true },
@@ -12164,7 +12157,7 @@ window.DINO_DATASET = {
       var n = NOMBRES_GRAFICOS[c.id];
       if (!n) { var h = c.closest('section,.card,.o-card,.fa-card'); var t = h && h.querySelector('h2,h3,h4'); n = t ? 'Gráfico: ' + txt(t) : 'Gráfico'; }
       c.setAttribute('role', 'img');
-      c.setAttribute('aria-label', n + '. Las cifras equivalentes figuran en las tarjetas y tablas de esta sección.');
+      c.setAttribute('aria-label', n + '. Las cifras equivalentes figuran en los apartados y tablas de esta vista.');
     }
   }
   function nombrarTodo() { nombrar(D); nombrarGraficos(D); setTimeout(function () { nombrar(D); nombrarGraficos(D); }, 600); }
@@ -12308,7 +12301,7 @@ window.DINO_DATASET = {
     }
   }
 
-  /* Menú de la escala (3.32): el resumen muestra siempre la escala activa; se cierra al elegir, al pulsar fuera y con Escape. */
+  /* Menú de la categoría (3.32): el resumen muestra siempre la categoría activa; se cierra al elegir, al pulsar fuera y con Escape. */
   function iniciarMenuCuerpo() {
     var m = $('ctxMenu'), sel = $('catSelector'), val = $('ctxCuerpoV'); if (!m || !sel || !val) return;
     function sync() { var b = sel.querySelector('.cat-btn.sel') || sel.querySelector('.cat-btn.active'); if (b) val.textContent = b.textContent; }
@@ -12575,6 +12568,7 @@ function injectCss() {
     '.fa-p details summary{display:flex;align-items:center;cursor:pointer;color:var(--text);font-size:14px;font-weight:600;list-style:none}' +
     '.fa-p details[open]{padding-bottom:12px}.fa-tw{overflow-x:auto;width:100%;margin-top:8px}' +
     '@media(max-width:960px){.fa-g3{grid-template-columns:1fr}}' +
+    '@media(min-width:961px){.fa-head:has(#faBaseSum){flex-wrap:nowrap;align-items:flex-start}.fa-head #faBaseSum{flex:1 1 0;min-width:0;text-align:right}}' +
     '@media(max-width:600px){.fa-card{padding:12px}#m2Canvas3D{height:290px}.fa-seg{flex-wrap:wrap}}';
   D.head.appendChild(el);
 }
@@ -12621,14 +12615,14 @@ function buildMarkup() {
         '<label class="fa-sub">Pérdida entre clasificación y alta como reservista (%)<input type="number" id="faSupPerd" min="0" max="40" step="1" value="0"></label>' +
         '<label class="fa-sub">Límite de edad de salida<select id="faSupL"><option value="-1">1 año antes</option><option value="0" selected>El vigente (61 y 58 años)</option><option value="1">1 año después</option></select></label>' +
         '<label class="fa-sub">Primera convocatoria con la reforma<select id="faSupRef"><option value="2026" selected>2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option></select></label>' +
-        '<label class="fa-sub">Edad media de entrada sin reforma (años)<input type="number" id="faSupEnt" min="38" max="50" step="0.1" value="44.2"></label>' +
+        '<label class="fa-sub">Edad media de ingreso sin reforma (años)<input type="number" id="faSupEnt" min="38" max="50" step="0.1" value="44.2"></label>' +
       '</div><div class="fa-sg"><button type="button" id="faSupReset">Restablecer los valores de partida</button><span class="fa-sub fa-w" id="faSupAviso" role="status" hidden>Supuestos modificados: las cifras ya no son las de partida.</span></div></details>' +
     '<section class="fa-card" id="compVariablesCard" aria-labelledby="faCompTit">' +
       '<div class="fa-head"><div class="fa-sg"><h2 id="faCompTit">Comparador de variables: qué mueve más la plantilla</h2> <span class="ev-badge ev-pro">Proyectado</span>' +
       infoBtn('Cómo se calcula el comparador', 'Ejecuta cuatro simulaciones independientes sobre la plantilla de 2025: una base sin cambios y una por cada variable, sin mezclarlas.', 2) +
       '</div><div class="fa-sub" id="faBaseSum"></div></div>' +
       '<div class="fa-g3">' +
-        '<div class="fa-col"><div class="fa-ct"><span>1. Cambiar el baremo</span><span class="ev-badge ev-sup" id="faEfectoBadge">Supuesto</span>' + infoBtn('Detalle del cambio de baremo', 'Aplica a las nuevas incorporaciones el cambio de edad de entrada que elijas en «Efecto del baremo». Se abre con el tope del modelo, que no es una propuesta. Solo afecta a las nuevas incorporaciones, no al personal ya en plantilla. La magnitud del cambio parte de sensibilidades supuestas, no de un efecto causal medido.', 2) + '</div><label class="fa-sub" for="faEfectoSel">Efecto del baremo</label><select id="faEfectoSel"><option value="tope">Tope del modelo</option><option value="medida">Escala 2026 (rango reproducido)</option><option value="tabla">Tu tabla de experiencia</option><option value="propia">Cifra propia</option></select>' +
+        '<div class="fa-col"><div class="fa-ct"><span>1. Cambiar el baremo</span><span class="ev-badge ev-sup" id="faEfectoBadge">Supuesto</span>' + infoBtn('Detalle del cambio de baremo', 'Aplica a las nuevas incorporaciones el cambio de edad de ingreso que elijas en «Efecto del baremo». Se abre con el tope del modelo, que no es una propuesta. Solo afecta a las nuevas incorporaciones, no al personal ya en plantilla. La magnitud del cambio parte de sensibilidades supuestas, no de un efecto causal medido.', 2) + '</div><label class="fa-sub" for="faEfectoSel">Efecto del baremo</label><select id="faEfectoSel"><option value="tope">Tope del modelo</option><option value="medida">Baremo 2026 (rango reproducido)</option><option value="tabla">Tu tabla de experiencia</option><option value="propia">Cifra propia</option></select>' +
           '<div id="faEfectoPropio" class="fa-prop" hidden><label class="fa-sub">Ejércitos (años)<input type="number" id="faPropEj" step="0.05" min="-3" max="3"></label><label class="fa-sub">Cuerpos Comunes (años)<input type="number" id="faPropCC" step="0.05" min="-3" max="3"></label></div>' +
           '<div class="fa-sub" id="faBarSub"></div><div id="faR1"></div><p class="fa-sub" id="faContraste"></p></div>' +
         '<div class="fa-col dest"><div class="fa-ct"><span>2. Reducir otras bajas anuales</span>' + infoBtn('Qué son otras bajas anuales', 'Incluye fines de compromiso sin renovación y bajas voluntarias. En el modelo reduce la tasa anual h de bajas no debidas a la edad.', 2) + '</div><label class="fa-sub" for="faRetSl"><span id="faRetLbl"></span><input type="range" id="faRetSl" min="1" max="5" step="0.5" value="2"></label><div id="faR2"></div></div>' +
@@ -12653,7 +12647,7 @@ function buildMarkup() {
     '</section>';
 }
 
-var EFECTOS = { tope: 'Tope del modelo', medida: 'Escala 2026 (rango reproducido)', tabla: 'Tu tabla de experiencia', propia: 'Cifra propia' };
+var EFECTOS = { tope: 'Tope del modelo', medida: 'Baremo 2026 (rango reproducido)', tabla: 'Tu tabla de experiencia', propia: 'Cifra propia' };
 function efectoMedido() {
   return (W.DINO_DATASET && W.DINO_DATASET.efectoMedido) || { central: -0.05, min: -0.07, max: -0.03, p5: -0.23, p95: 0.10 };
 }
@@ -12696,7 +12690,7 @@ function rotularMarco(cat) {
   if (op) op.textContent = '2026 (' + m.nombre + ': ' + fmtS(m.valor, 2) + ' a)';
   var nota = $('polMarcoNota');
   if (nota) nota.textContent = (m.elegida === 'tope'
-    ? 'En Plantilla y retorno tienes elegido el tope del modelo. Aquí se usa la cifra de la escala 2026 (rango reproducido), porque estos tres mandos ya mueven las variables que definen el tope y se contaría dos veces.'
+    ? 'En Plantilla y retorno tienes elegido el tope del modelo. Aquí se usa la cifra del baremo 2026 (rango reproducido), porque estos tres mandos ya mueven las variables que definen el tope y se contaría dos veces.'
     : 'Sale del «Efecto del baremo» elegido en Plantilla y retorno.');
 }
 function renderEfecto(P, c) {
@@ -12711,16 +12705,16 @@ function renderEfecto(P, c) {
   var badge = $('faEfectoBadge');
   if (badge) { badge.textContent = 'Supuesto'; badge.className = 'ev-badge ev-sup'; }
   var texto = EFECTOS[clave] + ': entrada ' + fmtS(c.deltaEj, 2) + ' años en Ejércitos y ' + fmtS(c.deltaCC, 2) + ' en Cuerpos Comunes.';
-  if (clave === 'tope') texto += ' Es lo máximo que permiten las tres variables de regla, no una propuesta.';
+  if (clave === 'tope') texto += ' Es lo máximo que permiten las tres reglas, no una propuesta.';
   if (clave === 'medida') texto += ' Es una simulación histórica resumida (unos 18 días), no un descenso observado: las medianas anuales reproducidas van de ' + fmtS(m.min, 2) + ' a ' + fmtS(m.max, 2) + ' años y el ' + fmtS(m.central, 2) + ' coincide con su media, aunque esa regla no está confirmada.';
-  if (clave === 'tabla') texto += ' El reparto de la experiencia es supuesto.' + (c.deltaEj > 0 ? ' Con esta tabla la edad de entrada sube, al revés que la cifra de la escala 2026 (rango reproducido): no son comparables sin más.' : '');
+  if (clave === 'tabla') texto += ' El reparto de la experiencia es supuesto.' + (c.deltaEj > 0 ? ' Con esta tabla la edad de ingreso sube, al revés que la cifra del baremo 2026 (rango reproducido): no son comparables sin más.' : '');
   if ($('faBarSub')) $('faBarSub').textContent = texto;
   var otra = clave === 'medida' ? 'tope' : 'medida', d = deltasDe(otra), el = $('faContraste');
   if (!el) return;
   var alt = compareVariables(P, { ej: st.ej, retDrop: st.retDrop, cupoBoost: st.cupoBoost, deltaEj: d.ej, deltaCC: d.cc, L: currentL(P) }).baremo;
   var cifras = ': edad media a ' + c.horizonte + ' años <strong class="fa-m">' + fmt(alt.edadMedia, 2) + '</strong> (' + fmtS(alt.deltaEdad, 2) + ') · servicio útil <strong class="fa-m">' + fmt(alt.servicioUtil, 2) + '</strong> (' + fmtS(alt.deltaServicio, 2) + ').';
   el.innerHTML = otra === 'medida'
-    ? '<span class="ev-badge ev-sup">Supuesto</span> Con la cifra de la escala 2026 (rango reproducido; ' + fmtS(m.central, 2) + ' años)' + cifras + ' Su intervalo, de ' + fmtS(m.p5, 2) + ' a ' + fmtS(m.p95, 2) + ', incluye el cero.'
+    ? '<span class="ev-badge ev-sup">Supuesto</span> Con la cifra del baremo 2026 (rango reproducido; ' + fmtS(m.central, 2) + ' años)' + cifras + ' Su intervalo, de ' + fmtS(m.p5, 2) + ' a ' + fmtS(m.p95, 2) + ', incluye el cero.'
     : '<span class="ev-badge ev-sup">Supuesto</span> Para comparar, con el tope del modelo' + cifras;
   st.textoEfecto = texto;
   st.textoContraste = el.textContent.replace(/^(Estimado|Supuesto) /, '$1 · ');
@@ -13272,7 +13266,7 @@ function montar() {
   var det = D.createElement('details');
   det.id = 'recetasGuardadas'; det.className = 'o-det';
   det.innerHTML = '<summary style="cursor:pointer;font-size:0.8rem;font-weight:700;min-height:44px;display:flex;align-items:center">Recetas guardadas</summary>' +
-    '<p class="rg-dim">Guarda la receta que ves arriba para recuperarla otro día. Solo se guardan los tres parámetros y la edad que daban; al cargarla se calcula de nuevo, y se avisa si ya no coincide. Se guardan solo en este navegador.</p>' +
+    '<p class="rg-dim">Guarda la receta que ves arriba para recuperarla otro día. Solo se guardan las tres reglas y la edad que daban; al cargarla se calcula de nuevo, y se avisa si ya no coincide. Se guardan solo en este navegador.</p>' +
     '<div class="rg-fila"><input id="recetasNombre" type="text" maxlength="40" placeholder="Nombre de la receta" aria-label="Nombre de la receta"><button class="primary" type="button" id="recetasGuardar">Guardar receta</button></div>' +
     '<p id="recetasMsg" class="rg-dim" role="status"></p><button type="button" id="recetasDeshacer" hidden>Recuperar la receta borrada</button><ul id="recetasLista"></ul>';
   panel.appendChild(det);
@@ -13541,7 +13535,7 @@ function montar() {
     '<p class="fa-sub" id="faEscVacio">Todavía no hay escenarios guardados. Guarda dos o más para verlos lado a lado.</p>' +
     '<div class="fa-tw" id="faEscTabla" tabindex="0" role="region" aria-label="Comparación de escenarios guardados"></div>' +
     '<p class="fa-sub fa-w" id="faEscAviso" role="status"></p>' +
-    '<p class="fa-sub">Los escenarios se guardan solo en este navegador. Lo elegido arriba en ejército, horizonte y escala se aplica a todas las columnas.</p>';
+    '<p class="fa-sub">Los escenarios se guardan solo en este navegador. Lo elegido arriba en ejército, horizonte y categoría se aplica a todas las columnas.</p>';
   antes.parentNode.insertBefore(el, antes.nextSibling);
   [['faEscB', 'baremo'], ['faEscR', 'bajas'], ['faEscC', 'cupo']].forEach(function (x) {
     $(x[0]).onchange = function (ev) { inc[x[1]] = ev.target.checked; render(ultimaComp); };
@@ -14107,7 +14101,7 @@ function renderCurve() {
     }).join('');
   }
   var imp = computeCurveImpact(cur.pts), sum = $('expCurveSummary');
-  if (sum) sum.innerHTML = 'Efecto medio con distribución supuesta de experiencia <span class="ev-badge ev-sup">Supuesto</span>: <strong class="ent-m">' + fmtS(imp.diffBOE, 2) + ' pts</strong> (Ejércitos <strong class="ent-m">' + fmtS(imp.deltaEj, 2) + ' años</strong> · Cuerpos Comunes <strong class="ent-m">' + fmtS(imp.deltaCC, 2) + ' años</strong>). Para la escala 2026 se cita además un efecto mecánico sobre los solicitantes de 2023-2025 de entre <strong class="ent-m">−0,07 y −0,03 años</strong>, con el rango reproducido <span class="ev-badge ev-sup">Supuesto</span>.';
+  if (sum) sum.innerHTML = 'Efecto medio con distribución supuesta de experiencia <span class="ev-badge ev-sup">Supuesto</span>: <strong class="ent-m">' + fmtS(imp.diffBOE, 2) + ' pts</strong> (Ejércitos <strong class="ent-m">' + fmtS(imp.deltaEj, 2) + ' años</strong> · Cuerpos Comunes <strong class="ent-m">' + fmtS(imp.deltaCC, 2) + ' años</strong>). Para el baremo 2026 se cita además un efecto mecánico sobre los solicitantes de 2023-2025 de entre <strong class="ent-m">−0,07 y −0,03 años</strong>, con el rango reproducido <span class="ev-badge ev-sup">Supuesto</span>.';
 }
 
 function applyCurveToFuerzaActiva() {
@@ -14274,7 +14268,7 @@ if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); el
 /* ===== src/modulos/dino3_conclusiones.js ===== */
 /* Subvista «Conclusiones» de Optimización: junta, con la misma regla y su etiqueta de evidencia, lo que mueve la edad
    media de entrada según los datos de 2023-2025. No calcula nada nuevo: lee las cifras que ya tiene la aplicación
-   (listados agregados, efecto de la repesca, escala 2026, tope del modelo, pre-registro B2) y las redacta.
+   (listados agregados, efecto de la repesca, baremo 2026, tope del modelo, pre-registro B2) y las redacta.
    Si cambia una cifra en su origen, cambia aquí; la prueba T81 lo comprueba. */
 (function () {
 'use strict';
@@ -14313,7 +14307,7 @@ function barras(c) {
   Object.keys(c.rep).sort().forEach(function (y) {
     if (c.rep[y]) it.push({ lab: 'Repesca de plazas, ' + y, v: c.rep[y].dif, ev: 'rec', et: 'Reconstruido' });
   });
-  if (c.ef) it.push({ lab: 'Escala 2026, simulada', v: c.ef.central, ev: 'est', et: 'Estimado', nota: 'intervalo ' + fmtS(c.ef.p5, 2) + ' a ' + fmtS(c.ef.p95, 2) });
+  if (c.ef) it.push({ lab: 'Baremo 2026, simulada', v: c.ef.central, ev: 'est', et: 'Estimado', nota: 'intervalo ' + fmtS(c.ef.p5, 2) + ' a ' + fmtS(c.ef.p95, 2) });
   if (c.tope) {
     it.push({ lab: 'Tope del modelo, Ejércitos', v: c.tope.ej, ev: 'sup', et: 'Supuesto', nota: 'máximo teórico' });
     it.push({ lab: 'Tope del modelo, Cuerpos Comunes', v: c.tope.cc, ev: 'sup', et: 'Supuesto', nota: 'máximo teórico' });
@@ -14332,7 +14326,7 @@ function frases(c) {
   var mayores = c.anios.length && c.anios.every(function (y) { return c.brecha[y].dif > 0; });
   if (c.anios.length) r.push(mayores ? 'Las personas clasificadas son mayores que las que solicitan en todos los años analizados ' + OBS + '.' : 'La edad de las clasificadas y la de las solicitantes se comparan en la tabla ' + OBS + '.');
   if (ys.length) r.push('La repesca de plazas rebajó la edad media de las clasificadas en ' + ys.join(' y ') + ' ' + REC + '.');
-  if (c.ef) r.push('La simulación de la escala de 2026 da un efecto que su intervalo no distingue de cero ' + EST + '.');
+  if (c.ef) r.push('La simulación del baremo de 2026 da un efecto que su intervalo no distingue de cero ' + EST + '.');
   if (c.tope) r.push('El tope del modelo es un máximo teórico, no una propuesta ni algo observado ' + SUP + '.');
   return r;
 }
@@ -14349,9 +14343,9 @@ function decir(c) {
   var no = [];
   var sinRec = Object.keys(c.rep).filter(function (y) { return c.rep[y] === null; }).sort();
   if (sinRec.length) no.push(['La repesca explica el descenso de ' + sinRec[0] + ' a ' + (Number(sinRec[0]) + 1) + '.', 'En ' + sinRec.join(' y ') + ' no se puede reconstruir la repesca: las plazas del catálogo no cuadran con las clasificadas.']);
-  if (c.ef) no.push(['La escala de 2026 rejuvenecerá la cohorte.', 'El intervalo de la simulación incluye el cero. Se contrastará con los listados de 2026.']);
+  if (c.ef) no.push(['El baremo de 2026 rejuvenecerá la cohorte.', 'El intervalo de la simulación incluye el cero. Se contrastará con los listados de 2026.']);
   no.push(['El tope del modelo es lo que se conseguirá.', 'Es un máximo teórico con los límites de las variables, no una previsión.']);
-  if (c.ef) no.push(['La cifra de la escala de 2026 es una medida validada.', 'Es el resumen de una simulación; se reprodujo su rango, pero la regla que da el valor central no está confirmada.']);
+  if (c.ef) no.push(['La cifra del baremo de 2026 es una medida validada.', 'Es el resumen de una simulación; se reprodujo su rango, pero la regla que da el valor central no está confirmada.']);
   return no;
 }
 
@@ -14381,16 +14375,16 @@ function render() {
     '<section class="o-card" id="cnResumen"><div class="o-head"><div class="o-g"><h2>Conclusiones con los datos de 2023-2025</h2></div></div>' +
     '<ul class="cn-lista">' + frases(c).map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
     '<p class="o-note">Son cifras de métodos distintos (listados reales, reconstrucción, simulación y máximo del modelo). Se muestran juntas para ordenar su tamaño, no para sumarlas. Cada una sale de los datos de esta aplicación.</p></section>' +
-    '<section class="o-card" id="cnGrafico"><div class="o-head"><div class="o-g"><h3>Cuánto menos edad media de entrada (años)</h3></div></div>' + barras(c) +
+    '<section class="o-card" id="cnGrafico"><div class="o-head"><div class="o-g"><h3>Cuánto menos edad media de ingreso (años)</h3></div></div>' + barras(c) +
     '<p class="o-note">Mismo eje para todas. Relleno liso: reconstruido con datos reales; rayado: simulado; solo contorno: máximo teórico.</p></section>' +
     '<section class="o-card" id="cnLeer"><div class="o-head"><div class="o-g"><h3>Cómo leer cada cifra</h3></div></div><div class="o-tw"><table class="cn-leer"><thead><tr><th>Vía</th><th>Cómo se obtiene</th><th>Lo que no dice</th><th></th></tr></thead><tbody>' +
     '<tr><td>Repesca de plazas ' + REC + '</td><td data-l="Cómo se obtiene">Se comparan las clasificadas reales con las que quedarían si cada vacante tuviera solo las plazas del catálogo.</td><td data-l="Lo que no dice">No mide lo que habría pasado: supone el orden de prelación por vacante y que nadie cambia de petición.</td><td><button type="button" data-ir="oferta:optRepEdadCard">Ver el cálculo</button></td></tr>' +
-    '<tr><td>Escala 2026 ' + EST + '</td><td data-l="Cómo se obtiene">Resumen de una simulación externa (B3) que aplica la escala de 2026 a las solicitudes de 2023-2025.</td><td data-l="Lo que no dice">No es un descenso observado ni un coeficiente del modelo. Su rango está reproducido; la regla del valor central, no confirmada.</td><td><button type="button" data-ir="oferta:optPreregCard">Ver el contraste</button></td></tr>' +
-    '<tr><td>Tope del modelo ' + SUP + '</td><td data-l="Cómo se obtiene">Mayor cambio posible de la edad de entrada con los límites vigentes de las tres variables del baremo.</td><td data-l="Lo que no dice">Es un máximo teórico: no es una propuesta ni un dato observado.</td><td><button type="button" data-ir="reglas:">Ver los límites</button></td></tr>' +
+    '<tr><td>Baremo 2026 ' + EST + '</td><td data-l="Cómo se obtiene">Resumen de una simulación externa (B3) que aplica el baremo de 2026 a las solicitudes de 2023-2025.</td><td data-l="Lo que no dice">No es un descenso observado ni un coeficiente del modelo. Su rango está reproducido; la regla del valor central, no confirmada.</td><td><button type="button" data-ir="oferta:optPreregCard">Ver el contraste</button></td></tr>' +
+    '<tr><td>Tope del modelo ' + SUP + '</td><td data-l="Cómo se obtiene">Mayor cambio posible de la edad de ingreso con los límites vigentes de las tres variables del baremo.</td><td data-l="Lo que no dice">Es un máximo teórico: no es una propuesta ni un dato observado.</td><td><button type="button" data-ir="reglas:">Ver los límites</button></td></tr>' +
     '</tbody></table></div></section>' +
     '<section class="o-card" id="cnBrecha"><div class="o-head"><div class="o-g"><h3>Quién entra frente a quién pide (todas las personas)</h3>' + OBS + REC + '</div></div><p class="o-note o-slide">Desliza la tabla hacia la izquierda para ver todas las columnas.</p>' +
     '<div class="o-tw"><table><thead><tr><th>Año</th><th class="num">Edad media de solicitantes</th><th class="num">Edad media de clasificadas</th><th class="num">Diferencia</th><th class="num">Diferencia sin repesca</th></tr></thead><tbody>' + tablaBrecha(c) + '</tbody></table></div>' +
-    '<p class="o-note">Observado: edades de solicitantes y clasificadas. Reconstruido: la última columna, con los supuestos de la tarjeta de la repesca; 2023 no se puede reconstruir. Es la diferencia que mide el pre-registro B2.</p></section>' +
+    '<p class="o-note">Observado: edades de solicitantes y clasificadas. Reconstruido: la última columna, con los supuestos del apartado de la repesca; 2023 no se puede reconstruir. Es la diferencia que mide el pre-registro B2.</p></section>' +
     '<section class="o-card" id="cnDecir"><div class="o-head"><div class="o-g"><h3>Qué no se puede decir con estos datos</h3></div></div>' +
     '<ul class="cn-lista">' + d.map(function (f) { return '<li>«' + esc(f[0]) + '» ' + esc(f[1]) + '</li>'; }).join('') + '</ul></section>' +
     preCard(c);
@@ -14665,7 +14659,7 @@ function buildPreregCard() {
     '<span class="ev-badge ' + (congelado ? 'ev-obs' : 'ev-sup') + '" id="optPreregEstado">' + (congelado ? 'Congelado el ' + esc(String(d.fecha).split('-').reverse().map(Number).join('-')) : 'Borrador, sin congelar') + '</span></div></div>' +
     '<p class="o-note" style="margin:0 0 10px">Qué se mirará y cómo se decidirá cuando haya listados de 2026, escrito antes de abrirlos. Los listados de 2026 no se cargan en esta aplicación: se procesan fuera y solo se contrastan agregados.</p>' +
     '<p style="margin:0 0 8px">Se predice que la diferencia entre la edad de las clasificadas y la de las solicitantes de 2026 queda dentro del rango de 2023-2025 (' + fmt(B.todos.diferenciaMin, 2) + ' a ' + fmt(B.todos.diferenciaMax, 2) + ' años). ' +
-    'El efecto simulado de la escala de 2026 (≈ ' + fmt(ef.central, 2).replace('-', '−') + ' años; <span class="ev-badge ev-est">Estimado</span> rango reproducido) es más de ' + veces + ' veces menor que ese rango, así que no debería verse.</p>' +
+    'El efecto simulado del baremo de 2026 (≈ ' + fmt(ef.central, 2).replace('-', '−') + ' años; <span class="ev-badge ev-est">Estimado</span> rango reproducido) es más de ' + veces + ' veces menor que ese rango, así que no debería verse.</p>' +
     '<p style="margin:0 0 8px">Se decide así: dentro del rango no se atribuye ningún efecto; por debajo o por encima, se informa «fuera del rango de tres años» y no se atribuye al baremo sin mirar antes la repesca, la edad de las solicitantes y el número de plazas. Sin valores p: con tres años de base el rango es una referencia, no una prueba.</p>' +
     '<p class="o-note o-slide">Desliza la tabla hacia la izquierda para ver todas las columnas.</p>' +
     '<div class="o-tw"><table><thead><tr><th>Diferencia clasificadas − solicitantes (años)</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">Rango</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
@@ -14718,7 +14712,7 @@ function buildRepEdadCard() {
     '<p style="margin:0 0 8px">' + esc(tx.frase) + '</p>' +
     '<p class="o-note o-slide">Desliza la tabla hacia la izquierda para ver todas las columnas.</p>' +
     '<div class="o-tw"><table><thead><tr><th>Año</th><th>Grupo</th><th class="num">Edad con repesca</th><th class="num">Edad sin repesca</th><th class="num">Diferencia (años)</th><th class="num">Plazas reasignadas</th><th class="num">Edad de quienes las ocupan</th></tr></thead><tbody id="optRepEdadBody">' + repEdadFilas(d) + '</tbody></table></div>' +
-    '<p class="o-note" id="optRepEdadNota">' + esc(tx.no.join('. ')) + (tx.no.length ? '. ' : '') + '<span class="ev-badge ev-obs">Observado</span> «Con repesca» es la edad de las clasificadas reales. <span class="ev-badge ev-sup">Supuesto</span> «Sin repesca» reparte las plazas del catálogo por el orden de prelación de cada vacante y deja fuera a quien queda por debajo; nadie cambia de petición ni se ven las filas que el listado no muestra. Es una reconstrucción, no una medida de lo que habría pasado. Para comparar, el efecto simulado de la escala de 2026 es ≈ ' + esc(fmt(ef.central, 2).replace('-', '−')) + ' años (<span class="ev-badge ev-est">Estimado</span> rango reproducido).</p>' +
+    '<p class="o-note" id="optRepEdadNota">' + esc(tx.no.join('. ')) + (tx.no.length ? '. ' : '') + '<span class="ev-badge ev-obs">Observado</span> «Con repesca» es la edad de las clasificadas reales. <span class="ev-badge ev-sup">Supuesto</span> «Sin repesca» reparte las plazas del catálogo por el orden de prelación de cada vacante y deja fuera a quien queda por debajo; nadie cambia de petición ni se ven las filas que el listado no muestra. Es una reconstrucción, no una medida de lo que habría pasado. Para comparar, el efecto simulado del baremo de 2026 es ≈ ' + esc(fmt(ef.central, 2).replace('-', '−')) + ' años (<span class="ev-badge ev-est">Estimado</span> rango reproducido).</p>' +
     '</section>';
 }
 function renderSolicita() {
@@ -14778,7 +14772,7 @@ function renderRecurrentTable() {
       '<td class="num o-m">' + it.totalPl + '</td>' +
       '<td><button type="button" data-opt-ficha="' + esc(it.lastCod) + '" data-opt-yr="' + esc(it.lastYear) + '">Ficha</button></td></tr>';
   }).join('');
-  wrap.innerHTML = '<table><thead><tr><th>Ejército</th><th>Escala</th><th>Cometido y unidad</th><th>Convocatorias</th><th>Códigos</th><th class="num">Plazas (2023-2026)</th><th>Detalle</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+  wrap.innerHTML = '<table><thead><tr><th>Ejército</th><th>Categoría</th><th>Cometido y unidad</th><th>Convocatorias</th><th>Códigos</th><th class="num">Plazas (2023-2026)</th><th>Detalle</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     (tope > 10 ? '<p class="o-note">Mostrando ' + vis + ' de ' + list.length + ' destinos. <button type="button" id="optRecMas">' + (st.recTodas ? 'Mostrar solo 10' : 'Mostrar ' + tope) + '</button>' + (list.length > 40 && st.recTodas ? ' Filtra por ejército para ver el resto.' : '') + '</p>' : '');
   var mas = wrap.querySelector('#optRecMas');
   if (mas) mas.onclick = function () { st.recTodas = !st.recTodas; renderRecurrentTable(); };
@@ -14840,7 +14834,7 @@ function buildOfertaPane() {
       '<div class="o-head"><div class="o-g"><h3>Simulador de segunda vuelta</h3> <span class="ev-badge ev-sup">Supuesto</span></div></div>' +
       '<div class="o-fgrid">' +
         '<label class="o-f">Convocatoria<select id="optSimYear"><option value="2026" selected>2026 (500 plazas)</option><option value="2023-2025">2023-2025 (1.050 plazas)</option><option value="ALL">Serie completa 2023-2026 (1.550)</option></select></label>' +
-        '<label class="o-f">Escala<select id="optSimCat"><option value="ALL" selected>Todas las escalas</option><option value="Oficial">Oficiales</option><option value="Suboficial">Suboficiales</option><option value="Tropa y Marinería">Tropa y Marinería</option></select></label>' +
+        '<label class="o-f">Categoría<select id="optSimCat"><option value="ALL" selected>Todas las categorías</option><option value="Oficial">Oficiales</option><option value="Suboficial">Suboficiales</option><option value="Tropa y Marinería">Tropa y Marinería</option></select></label>' +
         '<label class="o-f">Tasa supuesta de reasignación<select id="optSimRate"><option value="0.20" selected>20,0 % (media real 2023-2025)</option><option value="0.248">24,8 % (máximo 2025)</option><option value="0.1752">17,5 % (referencia secundaria)</option><option value="0.143">14,3 % (mínimo 2023)</option></select></label>' +
         '<label class="o-f">Aceptación en segunda vuelta<select id="optSimAcc"><option value="0.35">35 %</option><option value="0.50" selected>50 %</option><option value="0.70">70 %</option></select></label>' +
         '<label class="o-f">Criterio de llamamiento<select id="optSimOrd"><option value="baremo" selected>Orden de baremo</option><option value="proximidad">Cercanía geográfica</option><option value="edad">Prioridad menor edad (exploratorio)</option></select></label>' +
@@ -14920,7 +14914,7 @@ function addIndex(box) {
   if (items.length < 3) return;
   var nav = D.createElement('nav');
   nav.className = 'dino-idx dino-idx-scroll';
-  nav.setAttribute('aria-label', 'Ir a una tarjeta de esta vista');
+  nav.setAttribute('aria-label', 'Ir a un apartado de esta vista');
   nav.innerHTML = '<span class="dino-idx-t">Ir a</span>' + items.map(function (it) {
     return '<button type="button" data-ir-card="' + it[0] + '"></button>';
   }).join('');
@@ -14935,6 +14929,43 @@ function addIndex(box) {
   box.insertBefore(nav, box.firstChild);
 }
 
+/* Sensibilidad como cuarta subvista de «Optimización y oferta» (antes en dino3_recupera.js): coloca el panel del Observatorio bajo la misma tira de pestañas. */
+var enSens = false;
+function marcar() {
+  var s = $('optSubStrip'); if (!s) return;
+  var act = enSens ? 'sens' : (W.DINO_OPT_OFERTA ? W.DINO_OPT_OFERTA.getSubTab() : 'reglas');
+  s.querySelectorAll('[data-opt-sub]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-opt-sub') === act); });
+}
+function sensibilidad() {
+  var strip = $('optSubStrip'), pane = $('tabPaneObservatory');
+  if (!strip || !pane || strip.querySelector('[data-opt-sub="sens"]')) return;
+  var home = strip.parentNode, mark = D.createComment('optSubStrip'); home.insertBefore(mark, strip);
+  var b = D.createElement('button');
+  b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-opt-sub', 'sens'); b.textContent = 'Sensibilidad';
+  strip.querySelector('.o-seg').appendChild(b);
+  var sw = W.switchDinoTab;
+  W.switchDinoTab = function (t) {
+    if (t !== 'observatory' && strip.parentNode !== home) { home.insertBefore(strip, mark.nextSibling); enSens = false; }
+    var r = sw.apply(this, arguments);
+    marcar();
+    return r;
+  };
+  b.onclick = function () {
+    enSens = true;
+    W.switchDinoTab('observatory');
+    pane.insertBefore(strip, pane.firstChild);
+    marcar();
+    W.dispatchEvent(new Event('resize'));
+  };
+  strip.querySelectorAll('[data-opt-sub="reglas"],[data-opt-sub="oferta"]').forEach(function (x) {
+    x.addEventListener('click', function () {
+      if (!enSens) return;
+      W.switchDinoTab('oraculo');
+      W.DINO_OPT_OFERTA.setSubTab(x.getAttribute('data-opt-sub'));
+    });
+  });
+}
+
 function boot() {
   var pane = $('tabPaneOraculo');
   if (!pane || $('optSubStrip')) return;
@@ -14945,7 +14976,7 @@ function boot() {
   strip.setAttribute('role', 'region');
   strip.setAttribute('aria-label', 'Subvistas de optimización y oferta');
   strip.innerHTML =
-    '<div class="o-seg" role="tablist" aria-label="Secciones de Optimización y oferta">' +
+    '<div class="o-seg" role="tablist" aria-label="Pestañas de Optimización y oferta">' +
       '<button type="button" class="active" role="tab" id="optTabConclusiones" aria-controls="optSubConclusiones" data-opt-sub="conclusiones" aria-selected="true">Conclusiones</button>' +
       '<button type="button" role="tab" id="optTabReglas" aria-controls="optSubReglas" data-opt-sub="reglas" aria-selected="false">Cambios de baremo</button>' +
       '<button type="button" role="tab" id="optTabOferta" aria-controls="optSubOferta" data-opt-sub="oferta" aria-selected="false">Oferta y repesca</button>' +
@@ -14970,6 +15001,8 @@ function boot() {
   polishReglasLabels(subReglas);
   hookApis();
   setSubTab('conclusiones');
+  sensibilidad();
+  if (typeof aislarSupuestos === 'function') aislarSupuestos();
 
   var tries = 0, iv = setInterval(function () {
     tries++;
@@ -15268,7 +15301,7 @@ function mountBaremo() {
   p.innerHTML =
     '<div class="as-g"><div class="as-c"><div class="as-h"><h2>Calcula tu puntuación con el baremo 2026</h2> <span class="ev-badge ev-obs">Apéndice 3</span></div>' +
     '<div class="as-f2">' +
-      '<label class="as-f">Escala<select id="aspEscala"><option value="Oficial">Oficial</option><option value="Suboficial">Suboficial</option><option value="Tropa y Marinería">Tropa y Marinería</option><option value="ALL">Todas</option></select></label>' +
+      '<label class="as-f">Categoría<select id="aspEscala"><option value="Oficial">Oficial</option><option value="Suboficial">Suboficial</option><option value="Tropa y Marinería">Tropa y Marinería</option><option value="ALL">Todas</option></select></label>' +
       '<label class="as-f">Años de experiencia civil afín<input type="number" id="aspExp" min="0" max="35" value="7"></label>' +
       '<label class="as-f">Titulación adicional afín<select id="aspTit"><option value="0">Sin titulación adicional (+0)</option><option value="1">FP Grado Medio (+1)</option><option value="2">FP Grado Superior (+2)</option><option value="3" selected>Grado universitario (+3)</option><option value="4">Máster oficial (+4)</option><option value="5">Doctorado (+5)</option></select></label>' +
       '<label class="as-f">Cursos afines (≥ 20 horas)<input type="number" id="aspCur" min="0" max="15" value="6"></label>' +
@@ -15426,7 +15459,7 @@ var GLOBOS = [
   {"k":"s-serv","buscar":{"sel":"label","texto":"Ponderación servicio previo","en":"tabPaneObservatory"},"texto":"Multiplica el peso del servicio previo (1× = baremo actual). Subirlo sube la edad.","icono":false},
   {"k":"c-anio","buscar":{"sel":"label","texto":"Año BOE","en":"tabPaneCatalog"},"texto":"Convocatoria de la que quieres ver las plazas.","icono":true},
   {"k":"c-ej","buscar":{"sel":"label","texto":"Ejército / Cuerpo","en":"tabPaneCatalog"},"texto":"Ejército o cuerpo al que pertenece la plaza.","icono":false},
-  {"k":"c-cat","buscar":{"sel":"label","texto":"Categoría","en":"tabPaneCatalog"},"texto":"Escala de la plaza: oficial, suboficial o tropa y marinería.","icono":false},
+  {"k":"c-cat","buscar":{"sel":"label","texto":"Categoría","en":"tabPaneCatalog"},"texto":"Categoría de la plaza: oficial, suboficial o tropa y marinería.","icono":false},
   {"k":"c-busca","buscar":{"sel":"label","texto":"Búsqueda en Cometido","en":"tabPaneCatalog"},"texto":"Escribe una palabra del cometido, la unidad o los requisitos.","icono":false},
   {"k":"c-plazas","buscar":{"id":"kpiCatPlazas"},"texto":"Suma de las plazas ofertadas en los registros que cumplen el filtro.","icono":false},
   {"k":"c-registros","buscar":{"id":"kpiCatCodigos"},"texto":"Número de registros año + código que cumplen el filtro. Un mismo código puede repetirse en varios años.","icono":false},
@@ -15623,7 +15656,7 @@ var TIPS = {
   modePlanBtn: { t: 'Laboratorio de plantilla: estudia cómo cambian la edad de ingreso y la plantilla al cambiar el baremo.', s: 0 },
   modeAspBtn: { t: 'Simulador de concurso: calcula tu puntuación, consulta el catálogo y prepara tu borrador.', s: 0 },
   dinoShareBtn: { t: 'Copia un enlace con tus parámetros actuales codificados en la dirección URL.', s: 0 },
-  dinoAyudaTop: { t: 'Abre la ayuda de esta pantalla y el tutorial ilustrado paso a paso.', s: 0 },
+  dinoAyudaTop: { t: 'Abre la ayuda de esta vista y el tutorial ilustrado paso a paso.', s: 0 },
   enterPlanBtn: { t: 'Abre el Laboratorio para analizar edad de ingreso, plantilla completa y años de servicio útil.', s: 1 },
   enterAspBtn: { t: 'Abre el Simulador para calcular tu baremo 2026, consultar el catálogo y montar tu borrador.', s: 1 },
   portalTutorialBtn: { t: 'Abre el tutorial ilustrado paso a paso.', s: 1 },
@@ -15642,10 +15675,10 @@ var TIPS = {
   faBtnPdf: { t: 'Genera el informe ejecutivo A4 en blanco y negro listo para imprimir o guardar en PDF.', s: 5 },
   advancedLabSum: { t: 'Abre la proyección Monte Carlo, el comparador de instantáneas, las pruebas por encima del tope (+25 %) y las herramientas del aspirante.', s: 4 },
   btnApplyCurveFA: { t: 'Elige «Tu tabla de experiencia» como efecto del baremo y abre Plantilla y retorno.', s: 4 },
-  faEfectoSel: { t: 'Cifra de cambio de edad de entrada que usan la columna del baremo, Sensibilidad y el informe PDF.', s: 2 },
-  faPropEj: { t: 'Tu cifra para Ejércitos, en años de edad de entrada. Negativo rejuvenece.', s: 2 },
-  faPropCC: { t: 'Tu cifra para Cuerpos Comunes, en años de edad de entrada. Negativo rejuvenece.', s: 2 },
-  aspEscala: { t: 'Filtra las vacantes de 2026 según la escala a la que optas.', s: 1 },
+  faEfectoSel: { t: 'Cifra de cambio de edad de ingreso que usan la columna del baremo, Sensibilidad y el informe PDF.', s: 2 },
+  faPropEj: { t: 'Tu cifra para Ejércitos, en años de edad de ingreso. Negativo rejuvenece.', s: 2 },
+  faPropCC: { t: 'Tu cifra para Cuerpos Comunes, en años de edad de ingreso. Negativo rejuvenece.', s: 2 },
+  aspEscala: { t: 'Filtra las vacantes de 2026 según la categoría a la que optas.', s: 1 },
   aspExp: { t: 'Años de experiencia civil afín. Con el baremo 2026 el tope de 25 puntos llega al superar 15 años.', s: 1 },
   aspTit: { t: 'Titulación oficial adicional a la exigida para la plaza (Apéndice 3).', s: 1 },
   aspCur: { t: 'Cursos afines de 20 h o más (0,5 puntos por curso; tope de 8 cursos = 4,0 puntos).', s: 1 },
@@ -15783,11 +15816,11 @@ var HELP = {
     ok: ['«Con los supuestos actuales, reducir otras bajas anuales aporta más años útiles por ingreso que tocar solo el baremo.»', '«Las bajas por límite legal de edad (61 y 58 años) y las otras bajas se calculan siempre por separado.»'],
     no: [['«Si cambiamos el baremo hoy, la plantilla rejuvenecerá al año siguiente.»', 'El personal ya activo envejece un año cada año; la reforma tarda años en desplazar la media total.'],
          ['«Las bajas voluntarias serán exactamente del 7 %.»', 'El 7 % es un supuesto calibrado frente a la serie oficial del Ejército de Tierra 2016-2025.']],
-    q: [['¿Cuánto cambio de baremo supone la columna 1?', 'El que elijas en «Efecto del baremo». Se abre con el tope del modelo (−0,70 años de entrada en Ejércitos y −1,75 en Cuerpos Comunes), que es un máximo, no una propuesta. Las otras opciones son la cifra de la escala 2026 (−0,05 años), tu tabla de experiencia o una cifra tuya.'],
-        ['¿Qué significa la línea de la escala 2026 bajo la columna 1?', 'El mismo cálculo con −0,05 años, unos 18 días menos en la edad media de los seleccionados. Sale de un análisis externo que aplicó la escala 2026 a las solicitudes de 2023-2025, con medianas anuales de −0,03, −0,07 y −0,04. Es una simulación, no un descenso observado, y su intervalo, de −0,23 a +0,10, incluye el cero. El método y sus límites están en Documentación.'],
+    q: [['¿Cuánto cambio de baremo supone la columna 1?', 'El que elijas en «Efecto del baremo». Se abre con el tope del modelo (−0,70 años de entrada en Ejércitos y −1,75 en Cuerpos Comunes), que es un máximo, no una propuesta. Las otras opciones son la cifra del baremo 2026 (−0,05 años), tu tabla de experiencia o una cifra tuya.'],
+        ['¿Qué significa la línea del baremo 2026 bajo la columna 1?', 'El mismo cálculo con −0,05 años, unos 18 días menos en la edad media de los seleccionados. Sale de un análisis externo que aplicó el baremo 2026 a las solicitudes de 2023-2025, con medianas anuales de −0,03, −0,07 y −0,04. Es una simulación, no un descenso observado, y su intervalo, de −0,23 a +0,10, incluye el cero. El método y sus límites están en Documentación.'],
         ['¿Por qué cambiar el baremo mueve tan despacio la edad de la plantilla?', 'Por la inercia del personal ya en plantilla (2.989 efectivos en 2025): el baremo solo modifica las nuevas incorporaciones.'],
         ['¿Cómo junto varios cambios a la vez?', 'En «Escenario combinado», bajo las tres columnas: marca baremo, bajas y cupo. Se simulan juntos, así que el resultado no tiene por qué ser la suma de las columnas; la línea de debajo muestra ambas cifras.'],
-        ['¿Qué guarda un escenario?', 'Los cambios marcados con sus cifras, los supuestos y el cupo futuro. No guarda resultados: se recalculan con lo que tengas elegido en ejército, horizonte y escala. Quedan solo en este navegador, no viajan en el enlace compartido y se pierden si borras los datos del navegador.'],
+        ['¿Qué guarda un escenario?', 'Los cambios marcados con sus cifras, los supuestos y el cupo futuro. No guarda resultados: se recalculan con lo que tengas elegido en ejército, horizonte y categoría. Quedan solo en este navegador, no viajan en el enlace compartido y se pierden si borras los datos del navegador.'],
         ['¿Frente a qué se comparan los escenarios?', 'Frente a «sin cambios» con sus mismos supuestos y el cupo de 2026 constante. Con cupo por fases difiere de las columnas de arriba, cuyo «sin cambios» ya incluye las fases.'],
         ['¿Qué representa la franja sombreada en el gráfico 2D?', 'La franja donde está el 80 % central de las edades de la plantilla (percentiles P10 y P90), no un margen de error estadístico.'],
         ['¿Por qué pone «Más de H años» en renovación de la mitad?', 'Porque dentro del horizonte elegido el personal de partida de 2025 sigue pesando más del 50 % del total.']]
@@ -15795,7 +15828,7 @@ var HELP = {
   'plan-entrada': {
     t: 'Ayuda · Edad de ingreso',
     f: ['¿Qué edad estima el modelo para un perfil concreto y qué bloques la mueven?', 'Laboratorio · Edad de ingreso', '3 minutos', 'No es la edad media de una promoción completa ni predice el resultado real de 2026.'],
-    ok: ['«Para este perfil de ejemplo, cada punto de experiencia en el modelo suma unos +0,41 años y cada punto académico resta unos −0,28 años en Ejércitos.»', '«Para la escala 2026 se cita un efecto de −0,07 a −0,03 años con el rango reproducido; el −0,05 central no lo doy por validado.»'],
+    ok: ['«Para este perfil de ejemplo, cada punto de experiencia en el modelo suma unos +0,41 años y cada punto académico resta unos −0,28 años en Ejércitos.»', '«Para el baremo 2026 se cita un efecto de −0,07 a −0,03 años con el rango reproducido; el −0,05 central no lo doy por validado.»'],
     no: [['«La próxima promoción entrará con la edad mostrada aquí.»', 'Esta vista calcula la edad de un perfil individual de ejemplo, no la media de toda la convocatoria.'],
          ['«Mover idiomas o permisos cambia la edad estimada.»', 'Esos 8 méritos suman puntos en el baremo, pero están plegados porque el modelo no les asigna efecto propio sobre la edad.']],
     q: [['Muevo un deslizador y la edad no cambia', 'Has movido uno de los 8 méritos agrupados en «Otros méritos del baremo». Es normal. Prueba con Experiencia civil afín o Formación académica base.'],
@@ -15806,28 +15839,28 @@ var HELP = {
   'plan-opt': {
     t: 'Ayuda · Optimización y oferta',
     f: ['¿Cuál es el límite alcanzable con las reglas actuales y cuánto pesó la repesca?', 'Laboratorio · Optimización y oferta', '4 minutos', 'No prescribe qué reforma es legal ni qué política debe aprobarse.'],
-    ok: ['«Con las tres variables de regla, el descenso máximo estimado es de −0,70 años en Ejércitos y −1,75 en Cuerpos Comunes.»', '«En 2023-2025 se reasignó entre el 14,3 % y el 24,8 % del cupo (20,0 % medio), lo que desplaza la edad bruta por sí solo.»', '«En 2025 hubo 1.489 personas que solicitaron y 400 clasificadas; las clasificadas tenían 44,2 años de media y las no clasificadas 41,4.»', '«Sin repesca, la edad media de las clasificadas de 2025 habría sido 44,7 años, frente a los 44,2 observados.»', '«En 2025 las clasificadas tuvieron 2,0 años más que las solicitantes.»'],
+    ok: ['«Con las tres reglas, el descenso máximo estimado es de −0,70 años en Ejércitos y −1,75 en Cuerpos Comunes.»', '«En 2023-2025 se reasignó entre el 14,3 % y el 24,8 % del cupo (20,0 % medio), lo que desplaza la edad bruta por sí solo.»', '«En 2025 hubo 1.489 personas que solicitaron y 400 clasificadas; las clasificadas tenían 44,2 años de media y las no clasificadas 41,4.»', '«Sin repesca, la edad media de las clasificadas de 2025 habría sido 44,7 años, frente a los 44,2 observados.»', '«En 2025 las clasificadas tuvieron 2,0 años más que las solicitantes.»'],
     no: [['«El mejor escenario de la batería es el recomendable.»', 'Solo es el que más baja la edad en el modelo; no valora coste, legalidad ni efectos operativos.'],
-         ['«Las clasificadas son mayores que las no clasificadas por culpa del baremo.»', 'La tarjeta «Quién solicita y quién entra» solo describe la diferencia; no separa baremo, repesca ni vacantes pedidas.'],
-          ['«Puedo sumar la repesca, la escala de 2026 y el tope del modelo.»', 'Son métodos distintos con datos distintos: la pantalla Conclusiones los ordena por tamaño, no los suma.'],
+         ['«Las clasificadas son mayores que las no clasificadas por culpa del baremo.»', 'El apartado «Quién solicita y quién entra» solo describe la diferencia; no separa baremo, repesca ni vacantes pedidas.'],
+          ['«Puedo sumar la repesca, el baremo de 2026 y el tope del modelo.»', 'Son métodos distintos con datos distintos: la subvista Conclusiones los ordena por tamaño, no los suma.'],
          ['«La repesca explica el descenso de edad de 2023 a 2024.»', 'En 2023 no se puede separar la repesca porque las plazas del catálogo no cuadran con las clasificadas; solo se reconstruyen 2024 y 2025.'],
         ['«La segunda vuelta es un procedimiento oficial en vigor.»', 'El simulador de segunda vuelta es un ejercicio hipotético con tasas supuestas por ti.']],
-    q: [['El objetivo de edad que busco no es factible', 'Solo son alcanzables los objetivos dentro del rango mostrado debajo del selector para la escala activa.'],
+    q: [['El objetivo de edad que busco no es factible', 'Solo son alcanzables los objetivos dentro del rango mostrado debajo del selector para la categoría activa.'],
         ['¿De dónde salen las edades de «Quién solicita y quién entra»?', 'De los listados oficiales (Anexo I clasificados y Anexo II no clasificados) procesados fuera de la aplicación. La aplicación solo guarda recuentos y medias de 5 o más personas; no guarda ningún dato que identifique a personas.'],
-        ['¿Qué muestra la subvista «Conclusiones»?', 'Junta en una pantalla lo que mueve la edad media de entrada con los datos de 2023-2025: la diferencia entre clasificadas y solicitantes, la repesca, la escala de 2026 y el tope del modelo, cada una con su etiqueta de evidencia. No calcula nada nuevo: lee las cifras de las demás pantallas. Son métodos distintos, así que se comparan en tamaño, no se suman.'],
+        ['¿Qué muestra la subvista «Conclusiones»?', 'Junta en una sola vista lo que mueve la edad media de ingreso con los datos de 2023-2025: la diferencia entre clasificadas y solicitantes, la repesca, el baremo de 2026 y el tope del modelo, cada una con su etiqueta de evidencia. No calcula nada nuevo: lee las cifras de las demás vistas. Son métodos distintos, así que se comparan en tamaño, no se suman.'],
         ['¿Qué muestra «Cuánto cambia la edad por la repesca»?', 'La edad de las clasificadas reales frente a la que saldría si cada vacante tuviera solo las plazas del catálogo, sin las reasignadas. Se reconstruye fuera de la aplicación y sirve para ver cuánto del descenso se debe a la repesca. No es una medida: supone el orden de prelación por vacante y que nadie cambia de petición.'],
-        ['¿Qué es la tarjeta «Validación con los datos de 2026»?', 'El criterio con el que se juzgarán los listados de 2026, escrito antes de abrirlos: qué se mide, el rango de 2023-2025 y cuándo se dice «fuera del rango». El texto completo y su huella están en preregistro/PREREGISTRO_B2.md. Solo vale como pre-registro si se congela y se deposita la huella fuera antes de ver los datos de 2026.'],
+        ['¿Qué es el apartado «Validación con los datos de 2026»?', 'El criterio con el que se juzgarán los listados de 2026, escrito antes de abrirlos: qué se mide, el rango de 2023-2025 y cuándo se dice «fuera del rango». El texto completo y su huella están en preregistro/PREREGISTRO_B2.md. Solo vale como pre-registro si se congela y se deposita la huella fuera antes de ver los datos de 2026.'],
         ['¿Qué significa «Código reutilizado» en vacantes recurrentes?', 'Que ese mismo código BOE se usó en otros años para unidades o cometidos distintos. Cítalo siempre junto al año.']]
   },
   'asp-baremo': {
     t: 'Ayuda · Tu puntuación y destinos',
     f: ['¿Cuántos puntos de mérito específico tengo en 2026 y qué vacantes encajan conmigo?', 'Simulador · Tu puntuación y destinos', '3 minutos', 'No comprueba tu documentación oficial ni garantiza plaza frente a otros aspirantes.'],
-    ok: ['«Con mi experiencia, titulación y cursos obtengo X puntos sobre 50 con el baremo 2026 y gano Y puntos frente a 2025.»', '«Estas vacantes de 2026 coinciden con mi escala, área y zona y puedo añadirlas al borrador.»'],
+    ok: ['«Con mi experiencia, titulación y cursos obtengo X puntos sobre 50 con el baremo 2026 y gano Y puntos frente a 2025.»', '«Estas vacantes de 2026 coinciden con mi categoría, área y zona y puedo añadirlas al borrador.»'],
     no: [['«Con esta puntuación tengo plaza asegurada.»', 'La nota de corte depende de los demás solicitantes y de la validación documental oficial.']],
     q: [['Pongo más de 8 cursos y la nota no sube', 'El Apéndice 3 limita los cursos afines a un máximo de 4,0 puntos (8 cursos × 0,5 puntos).'],
         ['No me salen vacantes compatibles', 'Cambia «Área profesional» a Todas o «Zona preferida» a Cualquier destino para ampliar el listado.'],
         ['¿Por qué una vacante sale como «Recomendada»?', 'Es un orden orientativo: palabras del área en el texto de la vacante y reglas sencillas sobre tu experiencia, tu formación y el número de plazas. Cada tarjeta dice cuáles se han aplicado. No estima tu probabilidad de obtenerla ni comprueba que cumplas los requisitos.'],
-        ['¿Qué hace «Probar en el Laboratorio» en una recomendada?', 'Carga tu experiencia, titulación y cursos en Edad de ingreso con la escala de esa vacante (o Cuerpos Comunes si lo es).']]
+        ['¿Qué hace «Probar en el Laboratorio» en una recomendada?', 'Carga tu experiencia, titulación y cursos en Edad de ingreso con la categoría de esa vacante (o Cuerpos Comunes si lo es).']]
   },
   'asp-cat': {
     t: 'Ayuda · Catálogo 2023-2026',
@@ -15908,16 +15941,16 @@ function buildTutorialSteps(mode) {
 
   return [
     {
-      n: 1, v: 'plan-fuerza', t: 'Elige escala, ejército y horizonte',
-      svg: SV.frame('Elegir ámbito y horizonte', 'Esquema de los selectores de escala, ejército y horizonte', 'Plantilla y retorno', '#54c8ff',
-        SV.R(14, 34, 112, 32, '#142234', '#54c8ff', 1.3, 6) + SV.T(24, 48, 'Escala', 8, '#8fa6be') + SV.T(24, 60, 'Oficiales ▾', 10, '#e6eff9', 'start', '700') + SV.cal(1, 126, 36) +
+      n: 1, v: 'plan-fuerza', t: 'Elige categoría, ejército y horizonte',
+      svg: SV.frame('Elegir ámbito y horizonte', 'Esquema de los selectores de categoría, ejército y horizonte', 'Plantilla y retorno', '#54c8ff',
+        SV.R(14, 34, 112, 32, '#142234', '#54c8ff', 1.3, 6) + SV.T(24, 48, 'Categoría', 8, '#8fa6be') + SV.T(24, 60, 'Oficiales ▾', 10, '#e6eff9', 'start', '700') + SV.cal(1, 126, 36) +
         SV.R(138, 34, 118, 32, '#142234', '#2c4054', 1, 6) + SV.T(148, 48, 'Ejército', 8, '#8fa6be') + SV.T(148, 60, 'Fuerzas Armadas', 9.5, '#e6eff9', 'start', '700') +
         SV.R(266, 34, 100, 32, '#142234', '#54c8ff', 1.3, 6) + SV.T(276, 48, 'Horizonte', 8, '#8fa6be') + SV.T(276, 60, hH + ' años ▾', 10, '#54c8ff', 'start', '700') + SV.cal(2, 366, 36) +
         SV.R(14, 80, 352, 42, '#142234', '#2c4054', 1, 7) +
         SV.T(24, 98, 'Plantilla oficial de partida (cierre 2025): 2.989 reservistas', 9.5, '#e6eff9', 'start', '700') +
         SV.T(24, 113, 'Edad media calibrada: 50,2 años · Límites: 61 años (OF/SOF) y 58 (Tropa)', 8.5, '#a9bed4') +
-        SV.bubble(136, 'Cada grupo tiene su modelo:', 'Cambiar de escala ajusta los límites de edad y los pesos.')),
-      cap: '<p>Selecciona la escala arriba (<b>①</b>) y fija ejército y horizonte (actualmente <b>' + hH + ' años</b>, <b>②</b>) en la tira de filtros de <b>Plantilla y retorno</b>.</p>'
+        SV.bubble(136, 'Cada grupo tiene su modelo:', 'Cambiar de categoría ajusta los límites de edad y los pesos.')),
+      cap: '<p>Selecciona la categoría arriba (<b>①</b>) y fija ejército y horizonte (actualmente <b>' + hH + ' años</b>, <b>②</b>) en la tira de filtros de <b>Plantilla y retorno</b>.</p>'
     },
     {
       n: 2, v: 'plan-fuerza', t: 'Compara baremo, bajas anuales y cupo',
@@ -16027,7 +16060,7 @@ function renderDrawer() {
     '<button type="button" class="a3-b1" id="ay3Print">Imprimir</button>' +
     '<button type="button" class="a3-x" id="ay3X" aria-label="Cerrar ayuda">✕</button></div></div>' +
     '<div class="a3-ts" role="tablist">' +
-    '<button type="button" role="tab" id="a3tScreen" aria-controls="ay3Panel" aria-selected="' + (st.tab === 'screen') + '" class="a3-t' + (st.tab === 'screen' ? ' active' : '') + '" data-a3t="screen">Esta pantalla</button>' +
+    '<button type="button" role="tab" id="a3tScreen" aria-controls="ay3Panel" aria-selected="' + (st.tab === 'screen') + '" class="a3-t' + (st.tab === 'screen' ? ' active' : '') + '" data-a3t="screen">Esta vista</button>' +
     '<button type="button" role="tab" id="a3tTutorial" aria-controls="ay3Panel" aria-selected="' + (st.tab === 'tutorial') + '" class="a3-t' + (st.tab === 'tutorial' ? ' active' : '') + '" data-a3t="tutorial">Tutorial guiado</button></div>' +
     '<div class="a3-b" id="ay3Panel" role="tabpanel" aria-labelledby="' + (st.tab === 'tutorial' ? 'a3tTutorial' : 'a3tScreen') + '">' + body + '</div>' + foot;
   p.setAttribute('data-panel', vk);
@@ -16188,7 +16221,7 @@ function buildModo2MatlabScript(runOverride, ejOverride) {
   var now = new Date().toISOString();
 
   var lines = [
-    '%% DINOSAURIO 3.0 - Plantilla y retorno (Modo 2, determinista)',
+    '%% DINOSAURIO 3.0 - Plantilla y retorno (fuerza activa, determinista)',
     '% Generado: ' + now,
     '% Dataset:  ' + dsVer + ' (' + dsLbl + ')',
     '% Ambito:   ' + ejLabel(sel) + ' | Horizonte: ' + P.horizonte + ' anos | Sin toolboxes de pago',
@@ -16422,7 +16455,7 @@ function buildDraftPDFHtml() {
     '<div class="p3-kpis">' +
       '<div class="p3-kpi"><span>Mérito específico 2026</span><b>' + fmt(b.e26.total, 1) + ' / 50</b><small>' + fmtS(b.diff, 1) + ' pts frente a 2025 (' + fmt(b.e25.total, 1) + ')</small></div>' +
       '<div class="p3-kpi"><span>Nota total estimada</span><b>' + fmt(b.tot100, 1) + ' / 100</b><small>Experiencia ' + fmt(b.e26.expPts, 1) + ' · Títulos ' + fmt(b.e26.titulosPts, 1) + ' · Cursos ' + fmt(b.e26.otrosCursosPts, 1) + '</small></div>' +
-      '<div class="p3-kpi"><span>Plazas en el borrador</span><b>' + items.length + ' / 10</b><small>Escala seleccionada: ' + esc(b.escala) + '</small></div>' +
+      '<div class="p3-kpi"><span>Plazas en el borrador</span><b>' + items.length + ' / 10</b><small>Categoría seleccionada: ' + esc(b.escala) + '</small></div>' +
     '</div>'
   ) : '';
 
@@ -16445,7 +16478,7 @@ function buildDraftPDFHtml() {
     '<p class="p3-meta">Fecha: ' + esc(fecha) + ' · Orden de preferencias (límite base 7.1.f: 10 plazas)</p>' +
     kpiHtml +
     '<h2>Plazas seleccionadas por orden de preferencia</h2>' +
-    '<table><thead><tr><th class="num">#</th><th class="num">Código</th><th>Ejército</th><th>Escala</th><th class="num">Plazas</th><th>Cometido y unidad</th><th>Historial 2023-2026</th><th>Control de código</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<table><thead><tr><th class="num">#</th><th class="num">Código</th><th>Ejército</th><th>Categoría</th><th class="num">Plazas</th><th>Cometido y unidad</th><th>Historial 2023-2026</th><th>Control de código</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '</div>';
 }
 
@@ -16486,55 +16519,7 @@ W.generateDraftPDFReport = generateDraftPDFReport;
 if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', injectPrintCss); else injectPrintCss();
 })();
 </script>
-<script id="mod-dino3_recupera">
-/* src/modulos/dino3_recupera.js */
 
-(function () {
-'use strict';
-var W = window, D = document;
-function $(id) { return D.getElementById(id); }
-
-var enSens = false;
-function marcar() {
-  var s = $('optSubStrip'); if (!s) return;
-  var act = enSens ? 'sens' : (W.DINO_OPT_OFERTA ? W.DINO_OPT_OFERTA.getSubTab() : 'reglas');
-  s.querySelectorAll('[data-opt-sub]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-opt-sub') === act); });
-}
-function sensibilidad() {
-  var strip = $('optSubStrip'), pane = $('tabPaneObservatory');
-  if (!strip || !pane || strip.querySelector('[data-opt-sub="sens"]')) return;
-  var home = strip.parentNode, mark = D.createComment('optSubStrip'); home.insertBefore(mark, strip);
-  var b = D.createElement('button');
-  b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-opt-sub', 'sens'); b.textContent = 'Sensibilidad';
-  strip.querySelector('.o-seg').appendChild(b);
-  var sw = W.switchDinoTab;
-  W.switchDinoTab = function (t) {
-    if (t !== 'observatory' && strip.parentNode !== home) { home.insertBefore(strip, mark.nextSibling); enSens = false; }
-    var r = sw.apply(this, arguments);
-    marcar();
-    return r;
-  };
-  b.onclick = function () {
-    enSens = true;
-    W.switchDinoTab('observatory');
-    pane.insertBefore(strip, pane.firstChild);
-    marcar();
-    W.dispatchEvent(new Event('resize'));
-  };
-  strip.querySelectorAll('[data-opt-sub="reglas"],[data-opt-sub="oferta"]').forEach(function (x) {
-    x.addEventListener('click', function () {
-      if (!enSens) return;
-      W.switchDinoTab('oraculo');
-      W.DINO_OPT_OFERTA.setSubTab(x.getAttribute('data-opt-sub'));
-    });
-  });
-}
-
-
-function boot() { sensibilidad(); if (typeof aislarSupuestos === 'function') aislarSupuestos(); }
-if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
-})();
-</script>
 </body>
 
 </html>
