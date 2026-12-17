@@ -12628,6 +12628,7 @@ function buildMarkup() {
       '</div>' +
       '<details class="fa-exp" id="faExp"><summary id="faExpSum">Exportar</summary><div class="fa-exp-m">' +
         '<button type="button" id="faBtnMatlab" data-tip="Descarga un guion reproducible de MATLAB con las matrices de edad, bajas separadas y gráficos.">Exportar a MATLAB (.m)</button>' +
+        '<button type="button" id="faBtnMd" data-tip="Descarga un resumen en Markdown con los parámetros activos y los resultados clave, para pegarlo en un informe o comentarlo con otra herramienta.">Resumen del escenario (Markdown)</button>' +
         '<button type="button" class="fa-pri" id="faBtnPdf" data-tip="Genera el informe ejecutivo imprimible de 1 a 2 páginas en A4.">Informe ejecutivo (PDF)</button>' +
       '</div></details>' +
     '</div>' +
@@ -13056,12 +13057,16 @@ function bindEvents(pane) {
     if (typeof W.exportarModo2AMatlab === 'function') W.exportarModo2AMatlab();
     else if (W.DINO_SHELL && W.DINO_SHELL.showToast) W.DINO_SHELL.showToast('Exportación MATLAB no disponible en este contexto', 2000);
   };
+  $('faBtnMd').onclick = function () {
+    if (typeof W.exportarEscenarioMd === 'function') W.exportarEscenarioMd();
+    else if (W.DINO_SHELL && W.DINO_SHELL.showToast) W.DINO_SHELL.showToast('No se pudo exportar el resumen: falta el módulo de exportación', 2000);
+  };
   $('faBtnPdf').onclick = function () {
     if (typeof W.generateMode2PDFReport === 'function') W.generateMode2PDFReport();
     else if (W.DINO_SHELL && W.DINO_SHELL.showToast) W.DINO_SHELL.showToast('Informe PDF de plantilla no disponible en este contexto', 2000);
   };
 
-  var tipT = null;
+  var tipT = null, tipOff = null;
   function showTip(el) {
     var txt = el && el.getAttribute('data-tip'); if (!txt) return;
     var t = $('dinoTip');
@@ -13073,9 +13078,18 @@ function bindEvents(pane) {
     t.style.top = top + 'px';
   }
   function hideTip() { clearTimeout(tipT); var t = $('dinoTip'); if (t) t.hidden = true; }
-  pane.addEventListener('mouseover', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null; if (!el) return; clearTimeout(tipT); tipT = setTimeout(function () { showTip(el); }, 180); });
-  pane.addEventListener('mouseout', function (e) { if (e.target && e.target.closest && e.target.closest('[data-tip]')) hideTip(); });
-  pane.addEventListener('focusin', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null; if (el) showTip(el); });
+  pane.addEventListener('mouseover', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null; if (!el || el === tipOff) return; clearTimeout(tipT); tipT = setTimeout(function () { showTip(el); }, 450); });
+  pane.addEventListener('mouseout', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+    if (el === tipOff) tipOff = null;
+    hideTip();
+  });
+  pane.addEventListener('focusin', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null; if (el && el !== tipOff) showTip(el); });
+  pane.addEventListener('pointerdown', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    hideTip(); tipOff = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+  });
   pane.addEventListener('focusout', hideTip);
 }
 
@@ -15911,10 +15925,20 @@ function hideTip() {
 function bindTipsAndObserver() {
   if (D._d3Tips) return; D._d3Tips = true;
   function find(n) { return n && n.closest ? n.closest('[data-tip]') : null; }
-  D.addEventListener('mouseover', function (e) { var el = find(e.target); if (!el || el === st.tipEl) return; clearTimeout(st.tipT); st.tipT = setTimeout(function () { showTip(el); }, 180); }, true);
-  D.addEventListener('mouseout', function (e) { var el = find(e.target); if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return; hideTip(); }, true);
-  D.addEventListener('focusin', function (e) { var el = find(e.target); if (el) showTip(el); }, true);
+  var RETRASO_TIP = 450; // ms que espera el globo con el ratón antes de aparecer
+  D.addEventListener('mouseover', function (e) { var el = find(e.target); if (!el || el === st.tipEl || el === st.tipOff) return; clearTimeout(st.tipT); st.tipT = setTimeout(function () { showTip(el); }, RETRASO_TIP); }, true);
+  D.addEventListener('mouseout', function (e) { var el = find(e.target); if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return; if (el === st.tipOff) st.tipOff = null; hideTip(); }, true);
+  D.addEventListener('focusin', function (e) { var el = find(e.target); if (el && el !== st.tipOff) showTip(el); }, true);
   D.addEventListener('focusout', hideTip, true);
+  // Al pulsar un control con el ratón (sobre todo un desplegable) el globo se retira y no vuelve hasta que el puntero salga del elemento
+  D.addEventListener('pointerdown', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    hideTip(); st.tipOff = find(e.target);
+  }, true);
+  // Con teclado, abrir un desplegable también retira el globo
+  D.addEventListener('keydown', function (e) {
+    if (e.target && e.target.tagName === 'SELECT' && /^( |Enter|ArrowDown|ArrowUp|F4)$/.test(e.key)) hideTip();
+  }, true);
   W.addEventListener('scroll', hideTip, true);
   D.addEventListener('touchstart', function (e) {
     if (!W.matchMedia || !W.matchMedia('(hover: none)').matches) return;
@@ -16457,6 +16481,126 @@ function exportarModo2AMatlab(opts) {
   return script;
 }
 
+function mdCell(s) { return String(s == null ? '' : s).replace(/\|/g, '/').replace(/\s+/g, ' ').trim(); }
+function mdTabla(cab, filas) {
+  var l = ['| ' + cab.map(mdCell).join(' | ') + ' |', '| ' + cab.map(function () { return '---'; }).join(' | ') + ' |'];
+  filas.forEach(function (f) { l.push('| ' + f.map(mdCell).join(' | ') + ' |'); });
+  return l.join('\n');
+}
+function fechaLocal(d) {
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+}
+function buildEscenarioMd(opts) {
+  var o = opts || {}, FA = W.DINO_FA_API, ESC = W.DINO_ESC, ENT = W.DINO_ENTRADA, DS = W.DINO_DATASET;
+  if (!FA || !ESC || !DS) return '';
+  var c = FA.getLastComp();
+  if (!c && FA.refresh) { FA.refresh(); c = FA.getLastComp(); }
+  var R = FA.getLastRun(), st = FA.getState(), s = ESC.actual(), ef = FA.getEfecto();
+  if (!c || !R || !s || !ef) return '';
+  var h = c.horizonte, anio0 = R.P && R.P.anioInicio ? R.P.anioInicio : 2025, comb = ESC.calcular(s), L = [];
+  function pers(x) { return Number.isFinite(x) ? Math.round(x).toLocaleString('es-ES') : '-'; }
+  function persS(x) { return Number.isFinite(x) ? (x > 0.5 ? '+' : (x < -0.5 ? '\u2212' : '')) + pers(Math.abs(x)) : '-'; }
+  function inc(k) { return s.inc && s.inc[k] ? 'Incluido' : 'No incluido'; }
+  function supuestosTxt(cond) {
+    var def = FA.supuestosDePartida(), t = [];
+    if (cond.hBase !== def.hBase) t.push('otras bajas ' + fmt(cond.hBase * 100, 1) + ' %');
+    if (cond.perdida !== def.perdida) t.push('p\u00e9rdida antes del alta ' + fmt(cond.perdida * 100, 1) + ' %');
+    if (cond.Ldelta !== def.Ldelta) t.push('l\u00edmite de salida ' + (cond.Ldelta > 0 ? '+1' : '\u22121') + ' a\u00f1o');
+    if (cond.reforma !== def.reforma) t.push('reforma desde ' + cond.reforma);
+    if (cond.entrada !== def.entrada) t.push('entrada sin reforma ' + fmt(cond.entrada, 1) + ' a\u00f1os');
+    return t.length ? t.join(', ') : 'De partida';
+  }
+  L.push('# DINOSAURIO 3.0: resumen del escenario', '');
+  L.push('Generado el ' + fechaLocal(o.fecha || new Date()) + '. Datos: ' + (DS.etiquetaVersion || 'Convocatorias 2023-2026') + ', versi\u00f3n ' + (DS.version || '-') + '.', '');
+  L.push('## Prop\u00f3sito', '');
+  L.push('Este an\u00e1lisis mide cu\u00e1nto puede bajar la edad media de ingreso de los Reservistas Voluntarios sin tocar el corte legal de edad, solo con el baremo, y qu\u00e9 efecto tiene en la plantilla y en los a\u00f1os de servicio \u00fatil de cada ingreso.', '');
+  L.push('## Etiquetas de evidencia', '');
+  L.push('Observado: BOE 2023-2026. Reconstruido: reglas del Ap\u00e9ndice 3. Estimado: regresi\u00f3n jer\u00e1rquica (tau 80, N 1.123). Supuesto: par\u00e1metros de pol\u00edtica y de aceptaci\u00f3n. Proyectado: simulaci\u00f3n de la plantilla a varios a\u00f1os.', '');
+  L.push('## Escenario activo en Plantilla y retorno', '');
+  L.push('Todos los par\u00e1metros de este apartado son Supuesto: los fija quien usa la herramienta.', '');
+  var pf = [
+    ['\u00c1mbito', ejLabel(st.ej)],
+    ['Horizonte', h + ' a\u00f1os (hasta ' + (anio0 + h) + ')'],
+    ['Cupo futuro', st.regimen === 'fases' ? 'Por fases (2032-2038)' : 'Igual que en 2026']
+  ];
+  if (st.regimen === 'fases') {
+    ['Convocatorias 2027-2031', 'Pico de salidas 2032-2038', 'Convocatorias 2039 en adelante'].forEach(function (n, i) {
+      var f = s.cond.fases['f' + (i + 1)];
+      pf.push(['Fase ' + (i + 1) + ', ' + n, 'cupo ' + fmt(f.multCupo, 2) + '\u00d7; reforma al ' + Math.round(f.pctReforma) + ' %']);
+    });
+  }
+  pf.push(['1. Cambiar el baremo', inc('baremo') + '. ' + ef.nombre + ': entrada ' + fmtS(ef.ej, 2) + ' a\u00f1os en Ej\u00e9rcitos y ' + fmtS(ef.cc, 2) + ' en Cuerpos Comunes']);
+  pf.push(['2. Reducir otras bajas anuales', inc('bajas') + '. Del ' + fmt(c.hBase * 100, 1) + ' % al ' + fmt(c.hNew * 100, 1) + ' % al a\u00f1o']);
+  pf.push(['3. Aumentar el cupo anual', inc('cupo') + '. +' + Math.round(c.cupoBoost) + ' % (de ' + c.cupoBaseAnual + ' a ' + c.cupoNewAnual + ' plazas al a\u00f1o)']);
+  pf.push(['Supuestos de partida', supuestosTxt(s.cond)]);
+  L.push(mdTabla(['Par\u00e1metro', 'Valor'], pf), '');
+  var cur = ENT && ENT.getCurve ? ENT.getCurve() : null, pts = cur && cur.pts ? cur.pts : cur;
+  if (pts && ENT.TRAMOS && ENT.PRESETS && ENT.computeCurveImpact) {
+    var imp = ENT.computeCurveImpact(pts), p25 = ENT.PRESETS['2025'].pts, p26 = ENT.PRESETS['2026'].pts;
+    L.push('## Tabla de puntos de la experiencia civil afín en Edad de ingreso', '');
+    L.push(mdTabla(['Tramo de experiencia', 'Baremo 2025', 'Baremo 2026', 'Tabla activa'], ENT.TRAMOS.map(function (t, i) { return [t, p25[i], p26[i], pts[i]]; })), '');
+    function sube(x) { return x > 0 ? 'sube' : 'baja'; }
+    var dE = imp.deltaEj, dC = imp.deltaCC, quieta = Math.abs(dE) < 0.005 && Math.abs(dC) < 0.005;
+    var edadTxt = quieta ? 'la edad media de ingreso no var\u00eda'
+      : (Math.abs(dE) >= 0.005 && Math.abs(dC) >= 0.005 && (dE > 0) === (dC > 0)
+        ? 'la edad media de ingreso ' + sube(dE) + ' ' + fmt(Math.abs(dE), 2) + ' a\u00f1os en Ej\u00e9rcitos y ' + fmt(Math.abs(dC), 2) + ' en Cuerpos Comunes'
+        : 'la edad media de ingreso ' + (Math.abs(dE) < 0.005 ? 'no var\u00eda en Ej\u00e9rcitos' : sube(dE) + ' ' + fmt(Math.abs(dE), 2) + ' a\u00f1os en Ej\u00e9rcitos') + ' y ' + (Math.abs(dC) < 0.005 ? 'no var\u00eda en Cuerpos Comunes' : sube(dC) + ' ' + fmt(Math.abs(dC), 2) + ' a\u00f1os en Cuerpos Comunes'));
+    L.push((Math.abs(imp.diffBOE) < 0.005
+      ? 'La tabla activa coincide con el baremo 2025: no cambia la puntuaci\u00f3n ni la edad de ingreso.'
+      : 'Frente al baremo 2025, un aspirante medio ' + (imp.diffBOE > 0 ? 'suma ' : 'resta ') + fmt(Math.abs(imp.diffBOE), 2) + ' puntos y ' + edadTxt + '.') + ' Supuesto.', '');
+    L.push(ef.clave === 'tabla'
+      ? 'Esta tabla es el efecto del cambio de baremo del escenario.'
+      : 'Esta tabla no entra en el escenario: el efecto del baremo elegido es \u00ab' + ef.nombre + '\u00bb.', '');
+  }
+  var b = comb.base, e = comb.escenario;
+  L.push('## Resultados a ' + h + ' a\u00f1os (Proyectado)', '');
+  L.push('Escenario combinado: aplica juntos los cambios incluidos en la tabla anterior.', '');
+  L.push(mdTabla(['Concepto', 'Sin cambios', 'Con el escenario', 'Diferencia'], [
+    ['Edad media de la plantilla (a\u00f1os)', fmt(b.edadMedia, 2), fmt(e.edadMedia, 2), fmtS(e.deltaEdad, 2)],
+    ['A\u00f1os de servicio \u00fatil por ingreso', fmt(b.servicioUtil, 2), fmt(e.servicioUtil, 2), fmtS(e.deltaServicio, 2)],
+    ['Compromisos completos de 3 a\u00f1os', fmt(b.compromisos3, 2), fmt(e.compromisos3, 2), fmtS(e.compromisos3 - b.compromisos3, 2)],
+    ['Llega al 2.\u00ba empleo (6 a\u00f1os o m\u00e1s, %)', fmt(b.probEmp2 * 100, 1), fmt(e.probEmp2 * 100, 1), fmtS((e.probEmp2 - b.probEmp2) * 100, 1) + ' pp'],
+    ['A\u00f1os hasta renovar la mitad de la plantilla', b.semividaTexto, e.semividaTexto, '-'],
+    ['Plantilla total (personas)', pers(b.stockFinal), pers(e.stockFinal), persS(e.stockFinal - b.stockFinal)]
+  ]), '');
+  var base = 'Sin cambios' + (st.regimen === 'fases' ? ' (con el cupo por fases)' : '');
+  function fila(n, x) { return [n, fmt(x.edadMedia, 2), fmtS(x.deltaEdad, 2), fmt(x.servicioUtil, 2), fmtS(x.deltaServicio, 2)]; }
+  L.push('### Efecto de cada cambio por separado', '');
+  L.push(mdTabla(['Cambio', 'Edad media (a\u00f1os)', 'Diferencia', 'Servicio \u00fatil (a\u00f1os)', 'Diferencia'], [
+    fila(base, c.base), fila('1. Cambiar el baremo', c.baremo), fila('2. Reducir otras bajas anuales', c.bajas), fila('3. Aumentar el cupo anual', c.cupo)
+  ]), '');
+  L.push('Cada fila aplica solo ese cambio a la referencia sin cambios.', '');
+  var m = DS.efectoMedido;
+  if (m) {
+    L.push('## Efecto del baremo 2026 sobre la edad de ingreso', '');
+    L.push('La cifra central es ' + fmtS(m.central, 2) + ' a\u00f1os (rango reproducido, de ' + fmtS(m.min, 2) + ' a ' + fmtS(m.max, 2) + '; intervalo de ' + fmtS(m.p5, 2) + ' a ' + fmtS(m.p95, 2) + '). Es una simulaci\u00f3n hist\u00f3rica resumida, no un descenso observado.', '');
+  }
+  var anios = DS.listados && DS.listados.anios ? DS.listados.anios : {}, plz = {}, reg = {};
+  (W.DINO_CATALOGO_FILAS || []).forEach(function (f) { reg[f[0]] = (reg[f[0]] || 0) + 1; plz[f[0]] = (plz[f[0]] || 0) + (Number(f[4]) || 0); });
+  var ys = Object.keys(reg).sort();
+  if (ys.length) {
+    L.push('## Serie de convocatorias ' + ys[0] + '-' + ys[ys.length - 1] + ' (Observado)', '');
+    L.push(mdTabla(['A\u00f1o', 'Firma', 'Registros del cat\u00e1logo', 'Plazas ofertadas', 'Solicitantes', 'Clasificados', 'Edad media de solicitantes', 'Edad media de clasificados', 'Diferencia'], ys.map(function (y) {
+      var a = anios[y], g = a && a.grupos && a.grupos.todos, sol = g && g.solicitantes ? g.solicitantes.edad : null, cla = g && g.clasificados ? g.clasificados.edad : null;
+      return [y, DS.fechasFirma && DS.fechasFirma[y] ? DS.fechasFirma[y] : '-', reg[y], plz[y], a ? a.personas : '-', a ? a.clasificados : '-', fmt(sol, 2), fmt(cla, 2), Number.isFinite(sol) && Number.isFinite(cla) ? fmtS(cla - sol, 2) : '-'];
+    })), '');
+    L.push('Las edades son medias en a\u00f1os sobre agregados de los listados; este resumen no contiene filas de personas. Los a\u00f1os sin resultados solo tienen el cat\u00e1logo de plazas.', '');
+  }
+  return L.join('\n');
+}
+
+function exportarEscenarioMd(opts) {
+  var o = opts || {}, md = buildEscenarioMd(o);
+  if (!md) return '';
+  if (!o.dryRun) {
+    var nombre = 'DINOSAURIO_3.0_escenario_' + fechaLocal(o.fecha || new Date()) + '.md';
+    downloadText(nombre, md, 'text/markdown;charset=utf-8');
+    toast('Descargado ' + nombre);
+  }
+  return md;
+}
+
 function injectPrintCss() {
   if ($('dino3-print-css')) return;
   var s = D.createElement('style'); s.id = 'dino3-print-css';
@@ -16660,6 +16804,8 @@ function generateDraftPDFReport(opts) {
   return html ? triggerPrintReport(html, !!o.dryRun) : '';
 }
 
+W.buildEscenarioMd = buildEscenarioMd;
+W.exportarEscenarioMd = exportarEscenarioMd;
 W.buildModo2MatlabScript = buildModo2MatlabScript;
 W.exportarModo2AMatlab = exportarModo2AMatlab;
 W.buildMode2PDFHtml = buildMode2PDFHtml;
