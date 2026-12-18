@@ -122,7 +122,7 @@
 <!-- src/pantallas/fondo_portal.html -->
 <!-- Fondo de la pantalla de entrada (el «wired» de las versiones anteriores a 3.19): cuadrícula UTM, flancos cian y verde, radar y brújula.
      Se muestra solo en el portal (body sin .in-app); dentro de cada zona se ve el fondo de fondos.html. -->
-<svg id="tacticalBgSvg" class="dino-bg-svg" aria-hidden="true" focusable="false" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest"><defs><pattern id="utmGrid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#38e1ff" stroke-opacity="0.055" stroke-width="1"/><path d="M36 33v6M33 36h6" fill="none" stroke="#b4e86c" stroke-opacity="0.14" stroke-width="1"/></pattern><filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="haloPlan" cx="22%" cy="46%" r="44%"><stop offset="0%" stop-color="#38e1ff" stop-opacity="0.16"/><stop offset="100%" stop-color="#38e1ff" stop-opacity="0"/></radialGradient><radialGradient id="haloAsp" cx="78%" cy="46%" r="44%"><stop offset="0%" stop-color="#b4e86c" stop-opacity="0.15"/><stop offset="100%" stop-color="#b4e86c" stop-opacity="0"/></radialGradient><radialGradient id="centerVeil" cx="50%" cy="50%" r="54%"><stop offset="0%" stop-color="#080e16" stop-opacity="0.84"/><stop offset="72%" stop-color="#080e16" stop-opacity="0.46"/><stop offset="100%" stop-color="#080e16" stop-opacity="0.08"/></radialGradient><linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38e1ff" stop-opacity="0.16"/><stop offset="100%" stop-color="#38e1ff" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="900" fill="url(#utmGrid)"/><g class="flank-plan"><rect width="1440" height="900" fill="url(#haloPlan)"/><path d="M-40 240 C160 180 280 310 420 260 C540 215 600 130 710 155" fill="none" stroke="#38e1ff" stroke-opacity="0.28" stroke-width="1.3" filter="url(#neonGlow)"/><path d="M-30 620 C150 560 300 690 480 610 C590 560 650 640 720 615" fill="none" stroke="#38e1ff" stroke-opacity="0.2" stroke-width="1"/><circle cx="164" cy="222" r="3" fill="#38e1ff" filter="url(#neonGlow)"/><circle cx="420" cy="260" r="2.5" fill="#38e1ff" fill-opacity="0.7"/><circle cx="244" cy="628" r="2.5" fill="#38e1ff" fill-opacity="0.65"/></g><g class="flank-asp"><rect width="1440" height="900" fill="url(#haloAsp)"/><path d="M1480 250 C1280 190 1160 320 1010 265 C890 220 820 140 730 165" fill="none" stroke="#b4e86c" stroke-opacity="0.28" stroke-width="1.3" filter="url(#neonGlow)"/><path d="M1470 630 C1290 570 1140 700 960 618 C850 568 790 645 720 620" fill="none" stroke="#b4e86c" stroke-opacity="0.2" stroke-width="1"/><circle cx="1276" cy="232" r="3" fill="#b4e86c" filter="url(#neonGlow)"/><circle cx="1010" cy="265" r="2.5" fill="#b4e86c" fill-opacity="0.7"/><circle cx="1196" cy="638" r="2.5" fill="#b4e86c" fill-opacity="0.65"/></g><g fill="none" stroke="#54c8ff" stroke-opacity="0.14" stroke-width="1"><circle cx="720" cy="465" r="218" stroke-dasharray="4 6"/><circle cx="720" cy="465" r="334"/><circle cx="720" cy="465" r="448" stroke-dasharray="2 8"/></g><path d="M518 384 A218 218 0 0 1 656 256" fill="none" stroke="#38e1ff" stroke-opacity="0.45" stroke-width="2" filter="url(#neonGlow)"/><path d="M922 546 A218 218 0 0 1 784 674" fill="none" stroke="#b4e86c" stroke-opacity="0.45" stroke-width="2" filter="url(#neonGlow)"/><g class="radar-sweep"><path d="M720 465 L720 131 A334 334 0 0 1 956 229 Z" fill="url(#sweepGrad)"/></g><rect width="1440" height="900" fill="url(#centerVeil)"/><g fill="none" stroke-width="2" filter="url(#neonGlow)"><path d="M28 60 V28 H60" stroke="#38e1ff" stroke-opacity="0.72"/><path d="M1412 60 V28 H1380" stroke="#b4e86c" stroke-opacity="0.72"/><path d="M28 840 V872 H60" stroke="#38e1ff" stroke-opacity="0.72"/><path d="M1412 840 V872 H1380" stroke="#b4e86c" stroke-opacity="0.72"/></g><g font-family="ui-monospace,Consolas,monospace" font-size="11" letter-spacing="1.4" fill="#8fa6be" fill-opacity="0.7"><text x="720" y="26" text-anchor="middle">N 000°</text><text x="720" y="882" text-anchor="middle">S 180° · SERIE BOE 2023-2026</text><text x="28" y="468" text-anchor="start">W 270°</text><text x="1412" y="468" text-anchor="end">E 090°</text><text x="70" y="34" text-anchor="start" fill="#54c8ff" fill-opacity="0.75">GRID 30T · LABORATORIO</text><text x="1370" y="34" text-anchor="end" fill="#9fb36a" fill-opacity="0.75">RD 383/2011 · CONCURSO</text></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozOTg3OTcyOC1iMGZkLTQyMmUtODM2MC03ODA4NjQ4MjU5OTIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKsUAk7lTRNg8+UBrljk7JIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ZjdjMjZlYS04YjEyLTRhNjAtOWUzZS1iZWE2MzlmNDAxNjlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoblwUt1Cn+MOSPPubMYEtyAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggnKntIPQZy79hiHOaEqv26pMXWtKMeeJWk6PQVoWBeG2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaM5cAi7hjRbLafBESC5N4uEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINTvYtw2ztuUsfu+M2FwpaGHunpIbi+yx49CBTOiJ23xZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRIeZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM5ODc5NzI4LWIwZmQtNDIyZS04MzYwLTc4MDg2NDgyNTk5Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIwOGFiNTEyLWUxNGEtNDRkOC05MjVhLWJkOTFmNGE2NjA5MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCcqe0g9BnLv2GIc5oSq/bqkxda0ox54laTo9BWhYF4baJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg63tVuHkRLyihac8+oAmDojOsA/kGU1SP75lBkEDS5pCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggk6VqeJ6PpO1YwY5Cl4+jBY4h5dapKVG2YBVfRJvRQY90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFpWkyr2KTQCK7+r3aRAkXxQEVOczZ7kdlOJlhI1xf3HRxtfEnxEuTQCuEPHMnw1cXMWxYTHDJb7ghXo07RUkeI=</c2pa:manifest></metadata></svg>
+<svg id="tacticalBgSvg" class="dino-bg-svg" aria-hidden="true" focusable="false" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="utmGrid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#38e1ff" stroke-opacity="0.055" stroke-width="1"/><path d="M36 33v6M33 36h6" fill="none" stroke="#b4e86c" stroke-opacity="0.14" stroke-width="1"/></pattern><filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="haloPlan" cx="22%" cy="46%" r="44%"><stop offset="0%" stop-color="#38e1ff" stop-opacity="0.16"/><stop offset="100%" stop-color="#38e1ff" stop-opacity="0"/></radialGradient><radialGradient id="haloAsp" cx="78%" cy="46%" r="44%"><stop offset="0%" stop-color="#b4e86c" stop-opacity="0.15"/><stop offset="100%" stop-color="#b4e86c" stop-opacity="0"/></radialGradient><radialGradient id="centerVeil" cx="50%" cy="50%" r="54%"><stop offset="0%" stop-color="#080e16" stop-opacity="0.84"/><stop offset="72%" stop-color="#080e16" stop-opacity="0.46"/><stop offset="100%" stop-color="#080e16" stop-opacity="0.08"/></radialGradient><linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38e1ff" stop-opacity="0.16"/><stop offset="100%" stop-color="#38e1ff" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="900" fill="url(#utmGrid)"/><g class="flank-plan"><rect width="1440" height="900" fill="url(#haloPlan)"/><path d="M-40 240 C160 180 280 310 420 260 C540 215 600 130 710 155" fill="none" stroke="#38e1ff" stroke-opacity="0.28" stroke-width="1.3" filter="url(#neonGlow)"/><path d="M-30 620 C150 560 300 690 480 610 C590 560 650 640 720 615" fill="none" stroke="#38e1ff" stroke-opacity="0.2" stroke-width="1"/><circle cx="164" cy="222" r="3" fill="#38e1ff" filter="url(#neonGlow)"/><circle cx="420" cy="260" r="2.5" fill="#38e1ff" fill-opacity="0.7"/><circle cx="244" cy="628" r="2.5" fill="#38e1ff" fill-opacity="0.65"/></g><g class="flank-asp"><rect width="1440" height="900" fill="url(#haloAsp)"/><path d="M1480 250 C1280 190 1160 320 1010 265 C890 220 820 140 730 165" fill="none" stroke="#b4e86c" stroke-opacity="0.28" stroke-width="1.3" filter="url(#neonGlow)"/><path d="M1470 630 C1290 570 1140 700 960 618 C850 568 790 645 720 620" fill="none" stroke="#b4e86c" stroke-opacity="0.2" stroke-width="1"/><circle cx="1276" cy="232" r="3" fill="#b4e86c" filter="url(#neonGlow)"/><circle cx="1010" cy="265" r="2.5" fill="#b4e86c" fill-opacity="0.7"/><circle cx="1196" cy="638" r="2.5" fill="#b4e86c" fill-opacity="0.65"/></g><g fill="none" stroke="#54c8ff" stroke-opacity="0.14" stroke-width="1"><circle cx="720" cy="465" r="218" stroke-dasharray="4 6"/><circle cx="720" cy="465" r="334"/><circle cx="720" cy="465" r="448" stroke-dasharray="2 8"/></g><path d="M518 384 A218 218 0 0 1 656 256" fill="none" stroke="#38e1ff" stroke-opacity="0.45" stroke-width="2" filter="url(#neonGlow)"/><path d="M922 546 A218 218 0 0 1 784 674" fill="none" stroke="#b4e86c" stroke-opacity="0.45" stroke-width="2" filter="url(#neonGlow)"/><g class="radar-sweep"><path d="M720 465 L720 131 A334 334 0 0 1 956 229 Z" fill="url(#sweepGrad)"/></g><rect width="1440" height="900" fill="url(#centerVeil)"/><g fill="none" stroke-width="2" filter="url(#neonGlow)"><path d="M28 60 V28 H60" stroke="#38e1ff" stroke-opacity="0.72"/><path d="M1412 60 V28 H1380" stroke="#b4e86c" stroke-opacity="0.72"/><path d="M28 840 V872 H60" stroke="#38e1ff" stroke-opacity="0.72"/><path d="M1412 840 V872 H1380" stroke="#b4e86c" stroke-opacity="0.72"/></g><g font-family="ui-monospace,Consolas,monospace" font-size="11" letter-spacing="1.4" fill="#8fa6be" fill-opacity="0.7"><text x="720" y="26" text-anchor="middle">N 000°</text><text x="720" y="882" text-anchor="middle">S 180° · SERIE BOE 2023-2026</text><text x="28" y="468" text-anchor="start">W 270°</text><text x="1412" y="468" text-anchor="end">E 090°</text><text x="70" y="34" text-anchor="start" fill="#54c8ff" fill-opacity="0.75">GRID 30T · LABORATORIO</text><text x="1370" y="34" text-anchor="end" fill="#9fb36a" fill-opacity="0.75">RD 383/2011 · CONCURSO</text></g></svg>
 </div>
 <a class="skip-link" href="#dinoMain">Saltar al contenido</a>
 <header id="dinoBar" role="banner" hidden>
@@ -345,7 +345,7 @@
       </details>
       <!-- Nodos de datos que escribe el motor y que no se muestran: no son una pantalla. -->
       <div class="hidden">
-        <span id="kpi-edad-norm"></span><span id="kpi-puntos-hyp"></span><span id="kpi-edad-hyp"></span><span id="_grSpans"></span>
+        <span id="kpi-edad-norm"></span><span id="kpi-puntos-hyp"></span><span id="kpi-edad-hyp"></span>
       </div>
       <details class="merit-detail">
         <summary>Composición de méritos y cálculo</summary>
@@ -961,6 +961,328 @@
         </div>
     </div>
     
+<script id="mod-dino3_dataset">
+/* src/modulos/dino3_dataset.js */
+
+window.DINO_DATASET = {
+  version: "2026.1",
+  etiquetaVersion: "Convocatorias 2023-2026 (1.123 admitidos)",
+  rangoConvocatorias: [2023, 2026],
+  fechasFirma: {
+    2023: "2023-10-06",
+    2024: "2024-10-23",
+    2025: "2025-10-16",
+    2026: "2026-09-25"
+  },
+  modeloEntrada: {
+    tau: 80,
+    nGrupo: { ejercitos: 769, comunes: 354 },
+    coefOLS: {
+      ejercitos: { tserv: 0.1648, macad: -0.2972, mgen: -0.0332, mesp: 0.4101 },
+      comunes:   { tserv: 1.3143, macad:  0.1653, mgen:  0.2164, mesp: 0.5062 }
+    },
+    coefSE: {
+      ejercitos: { tserv: 0.1466, macad: 0.1300, mgen: 0.1061, mesp: 0.0263 },
+      comunes:   { tserv: 0.5258, macad: 0.2794, mgen: 0.1257, mesp: 0.0365 }
+    },
+    baseCat: {
+      ejercitos: { tserv: 0.51, macad: 5.95, mgen: 1.70, mesp: 19.17 },
+      comunes:   { tserv: 0.10, macad: 8.02, mgen: 3.13, mesp: 23.79 }
+    },
+    ageBounds: {
+      oficiales:    { min: 22, max: 58, base: 43.49, sigma: 7.25, modelo: "ejercitos" },
+      suboficiales: { min: 20, max: 58, base: 43.45, sigma: 7.31, modelo: "ejercitos" },
+      tropa:        { min: 18, max: 55, base: 42.76, sigma: 6.89, modelo: "ejercitos" },
+      comunes:      { min: 22, max: 58, base: 43.76, sigma: 7.04, modelo: "comunes" }
+    },
+    basePerfil: {
+      tservicio: 0.53,
+      experiencia: 4,
+      titulacion: 3,
+      cursos: 6,
+      generales: 1.56,
+      academicosbase: 5.41,
+      masterdoc: 0.5,
+      idiomas: 2.5,
+      tic: 1,
+      carnets: 0,
+      moto: 0,
+      adr: 0,
+      deportista: 0,
+      fcse: 2,
+      funcionario: 0
+    },
+    driftEmpirico: { ejercitos: -0.9847, comunes: 0.7369 }
+  },
+  fuerzaActiva: {
+    anioInicio: 2025,
+    edadMediaFAS: 50.2,
+    sdInicial: 6.64,
+    hDefecto: 0.07,
+    entradaMedia: 44.2,
+    sdEntrada: 8.0,
+    limitesEdad: { OF_SOF: 61, MT: 58 },
+    stockInicial: {
+      ET:  { stock: 1386, edadMedia: 48.25, pctTropa: 0.136, ev: { stock: "Observado", edad: "Estimado", tropa: "Observado" } },
+      ARM: { stock:  452, edadMedia: 51.90, pctTropa: 0.198, ev: { stock: "Observado", edad: "Estimado", tropa: "Estimado" } },
+      EA:  { stock:  435, edadMedia: 51.90, pctTropa: 0.198, ev: { stock: "Observado", edad: "Estimado", tropa: "Estimado" } },
+      CC:  { stock:  716, edadMedia: 51.90, pctTropa: 0.000, ev: { stock: "Observado", edad: "Estimado", tropa: "Estimado" } }
+    },
+    cuposRespaldo: {
+      2025: { ET: [189, 50], ARM: [60, 15], EA: [72, 20], CC: [79, 0] },
+      2026: { ET: [250, 65], ARM: [78, 23], EA: [92, 27], CC: [80, 0] }
+    },
+    serieET: {
+      existencias: { 2016: 2235, 2017: 2192, 2018: 2029, 2019: 1742, 2020: 1683, 2021: 1580, 2022: 1500, 2023: 1402, 2024: 1358, 2025: 1388, 2026: 1356 },
+      convocadas:  { 2015: 54, 2016: 44, 2017: 25, 2018: 25, 2019: 50, 2020: 61, 2021: 70, 2022: 100, 2023: 132, 2024: 148, 2025: 189, 2026: 250 }
+    }
+  },
+  repescaObservada: {
+    2023: { plazas: 300, reasignadas: 43, pctCupo: 14.3, sinAdmitido: 35, vacantes: 215 },
+    2024: { plazas: 350, reasignadas: 68, pctCupo: 19.4, sinAdmitido: 56, vacantes: 255 },
+    2025: { plazas: 400, reasignadas: 99, pctCupo: 24.8, sinAdmitido: 82, vacantes: 328 },
+    efectoBrutoEdad: { ejercitos: -2.0, comunes: -6.9 },
+
+    edadMedia: { ejercitos: { original: 44.7, repesca: 42.7 }, comunes: { original: 46.5, repesca: 39.6 } }
+  },
+  bolsaFrontera: null,
+
+  listados: /* src/datos/agregados_listados.json */
+{"anios":{"2023":{"clasificados":373,"fechaReferencia":"2023-10-06","grupos":{"comunes":{"clasificados":{"edad":43.903,"n":167},"noClasificados":{"edad":41.044,"n":419},"solicitantes":{"edad":41.859,"n":586}},"ejercitos":{"clasificados":{"edad":45.817,"n":206},"noClasificados":{"edad":41.013,"n":692},"solicitantes":{"edad":42.115,"n":898}},"todos":{"clasificados":{"edad":44.96,"n":373},"noClasificados":{"edad":41.025,"n":1111},"solicitantes":{"edad":42.014,"n":1484}}},"incidencias":{"clasificadosEnVariasFilas":8,"personasEnAmbosAnexos":18},"noClasificados":1111,"personas":1484,"peticiones":2734,"plazasPorGrupo":{"comunes":{"catalogo":94,"clasificados":167},"ejercitos":{"catalogo":206,"clasificados":206}},"vacantes":{"conClasificados":180,"conSolicitudes":180,"conSolicitudesSinClasificados":0,"ofertadas":215,"sinSolicitudes":35}},"2024":{"clasificados":350,"fechaReferencia":"2024-10-23","grupos":{"comunes":{"clasificados":{"edad":44.504,"n":108},"noClasificados":{"edad":39.223,"n":315},"solicitantes":{"edad":40.572,"n":423}},"ejercitos":{"clasificados":{"edad":43.32,"n":242},"noClasificados":{"edad":41.963,"n":647},"solicitantes":{"edad":42.332,"n":889}},"todos":{"clasificados":{"edad":43.686,"n":350},"noClasificados":{"edad":41.066,"n":962},"solicitantes":{"edad":41.765,"n":1312}}},"incidencias":{"clasificadosEnVariasFilas":0,"personasEnAmbosAnexos":0},"noClasificados":962,"personas":1312,"peticiones":2179,"plazasPorGrupo":{"comunes":{"catalogo":108,"clasificados":108},"ejercitos":{"catalogo":242,"clasificados":242}},"vacantes":{"conClasificados":199,"conSolicitudes":199,"conSolicitudesSinClasificados":0,"ofertadas":255,"sinSolicitudes":56}},"2025":{"clasificados":400,"fechaReferencia":"2025-10-16","grupos":{"comunes":{"clasificados":{"edad":45.404,"n":79},"noClasificados":{"edad":39.683,"n":361},"solicitantes":{"edad":40.71,"n":440}},"ejercitos":{"clasificados":{"edad":43.875,"n":321},"noClasificados":{"edad":42.288,"n":728},"solicitantes":{"edad":42.773,"n":1049}},"todos":{"clasificados":{"edad":44.177,"n":400},"noClasificados":{"edad":41.424,"n":1089},"solicitantes":{"edad":42.164,"n":1489}}},"incidencias":{"clasificadosEnVariasFilas":0,"personasEnAmbosAnexos":0},"noClasificados":1089,"personas":1489,"peticiones":2747,"plazasPorGrupo":{"comunes":{"catalogo":79,"clasificados":79},"ejercitos":{"catalogo":321,"clasificados":321}},"vacantes":{"conClasificados":246,"conSolicitudes":246,"conSolicitudesSinClasificados":0,"ofertadas":328,"sinSolicitudes":82}}},"celdaMinima":5,"edad":"decimal a la fecha de firma de la resolución (días entre 365,25)","reglas":["Una persona es un identificador único del listado; si figura clasificada en varias filas se toma la de menor orden de petición.","Las personas clasificadas cuentan como clasificadas aunque figuren también en el Anexo II.","Grupo: el de la vacante asignada (clasificadas) o el de la primera petición (no clasificadas).","Las celdas con menos de 5 personas no publican su edad."],"version":1}
+,
+  /* Efecto de la repesca sobre la edad de las clasificadas (reconstruido); lo genera tools/efecto_repesca.py. Solo agregados (Regla R5). */
+  efectoRepesca: /* ===== src/datos/efecto_repesca.json ===== */
+{
+ "anios": {
+  "2023": {
+   "clasificados": 373,
+   "fechaReferencia": "2023-10-06",
+   "motivo": "plazas",
+   "plazasCatalogo": 300,
+   "plazasPorGrupo": {
+    "comunes": {
+     "catalogo": 94,
+     "clasificados": 167
+    },
+    "ejercitos": {
+     "catalogo": 206,
+     "clasificados": 206
+    }
+   },
+   "reconstruible": false
+  },
+  "2024": {
+   "clasificados": 350,
+   "fechaReferencia": "2024-10-23",
+   "grupos": {
+    "comunes": {
+     "conRepesca": {
+      "edad": 44.504,
+      "n": 108
+     },
+     "diferencia": -0.861,
+     "repescados": {
+      "edad": 38.212,
+      "n": 13
+     },
+     "sinRepesca": {
+      "edad": 45.365,
+      "n": 95
+     }
+    },
+    "ejercitos": {
+     "conRepesca": {
+      "edad": 43.32,
+      "n": 242
+     },
+     "diferencia": -0.901,
+     "repescados": {
+      "edad": 40.257,
+      "n": 55
+     },
+     "sinRepesca": {
+      "edad": 44.221,
+      "n": 187
+     }
+    },
+    "todos": {
+     "conRepesca": {
+      "edad": 43.686,
+      "n": 350
+     },
+     "diferencia": -0.921,
+     "repescados": {
+      "edad": 39.866,
+      "n": 68
+     },
+     "sinRepesca": {
+      "edad": 44.607,
+      "n": 282
+     }
+    }
+   },
+   "nuevos": 0,
+   "plazasCatalogo": 350,
+   "reconstruible": true,
+   "repesca": 68
+  },
+  "2025": {
+   "clasificados": 400,
+   "fechaReferencia": "2025-10-16",
+   "grupos": {
+    "comunes": {
+     "conRepesca": {
+      "edad": 45.404,
+      "n": 79
+     },
+     "diferencia": -1.129,
+     "repescados": {
+      "edad": 39.102,
+      "n": 12
+     },
+     "sinRepesca": {
+      "edad": 46.533,
+      "n": 67
+     }
+    },
+    "ejercitos": {
+     "conRepesca": {
+      "edad": 43.875,
+      "n": 321
+     },
+     "diferencia": -0.239,
+     "repescados": {
+      "edad": 43.231,
+      "n": 87
+     },
+     "sinRepesca": {
+      "edad": 44.114,
+      "n": 234
+     }
+    },
+    "todos": {
+     "conRepesca": {
+      "edad": 44.177,
+      "n": 400
+     },
+     "diferencia": -0.476,
+     "repescados": {
+      "edad": 42.731,
+      "n": 99
+     },
+     "sinRepesca": {
+      "edad": 44.653,
+      "n": 301
+     }
+    }
+   },
+   "nuevos": 0,
+   "plazasCatalogo": 400,
+   "reconstruible": true,
+   "repesca": 99
+  }
+ },
+ "celdaMinima": 5,
+ "edad": "decimal a la fecha de firma de la resolución (días entre 365,25)",
+ "reglas": [
+  "Con la capacidad observada, la aceptación diferida sobre las filas visibles debe devolver a los clasificados reales.",
+  "Sin repesca: la capacidad de cada vacante es la del catálogo; quien queda fuera ocupaba una plaza reasignada.",
+  "Orden de prelación: nota, específicos, orden de petición, generales, académicos, mayor edad.",
+  "No hay respuesta de comportamiento ni se ven las filas que el listado no muestra.",
+  "Las celdas con menos de 5 personas no publican su edad."
+ ],
+ "version": 1
+}
+,
+  /* Pre-registro B2: criterio de validación 2026 y línea base; lo genera tools/preregistro_b2.py. */
+  preregistroB2: /* src/datos/preregistro_b2.json */
+{
+ "anios": [
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "base": {
+  "comunes": {
+   "clasificadas": [
+    43.903,
+    44.504,
+    45.404
+   ],
+   "clasificadasMax": 45.404,
+   "clasificadasMin": 43.903,
+   "diferencia": [
+    2.044,
+    3.932,
+    4.694
+   ],
+   "diferenciaMax": 4.694,
+   "diferenciaMin": 2.044,
+   "solicitantes": [
+    41.859,
+    40.572,
+    40.71
+   ]
+  },
+  "ejercitos": {
+   "clasificadas": [
+    45.817,
+    43.32,
+    43.875
+   ],
+   "clasificadasMax": 45.817,
+   "clasificadasMin": 43.32,
+   "diferencia": [
+    3.702,
+    0.988,
+    1.102
+   ],
+   "diferenciaMax": 3.702,
+   "diferenciaMin": 0.988,
+   "solicitantes": [
+    42.115,
+    42.332,
+    42.773
+   ]
+  },
+  "todos": {
+   "clasificadas": [
+    44.96,
+    43.686,
+    44.177
+   ],
+   "clasificadasMax": 44.96,
+   "clasificadasMin": 43.686,
+   "diferencia": [
+    2.946,
+    1.921,
+    2.013
+   ],
+   "diferenciaMax": 2.946,
+   "diferenciaMin": 1.921,
+   "solicitantes": [
+    42.014,
+    41.765,
+    42.164
+   ]
+  }
+ },
+ "estado": "congelado",
+ "fecha": "2026-12-04",
+ "fechaFirma2026": "2026-09-25",
+ "huella": "8e9a3533e07e7ebf2568a52033db70dffbdb27e435f0fc950ad3159a7f00dd5f",
+ "version": "B2-1"
+}
+,
+  /* RANGO REPRODUCIDO (3.15). −0,05 años (unos 18 días) es un resumen de una simulación histórica externa (B3): aplicar la
+     baremo de experiencia 2026 a las solicitudes de 2023-2025. Medianas anuales del total, sin redondear: las da b3_cotas.py
+     ejecutado sobre los listados con un lector propio (dino_data no estaba disponible); coinciden con el rango y con P5/P95.
+     El −0,05 coincide con la media de las tres medianas (−0,0507) y con el punto medio del rango redondeado, pero el script no
+     lo calcula: la regla original no está confirmada (se introdujo como constante en 3.3). No es un descenso observado ni un
+     coeficiente del predictor. El nombre «efectoMedido» es histórico. Trazabilidad en CAMBIOS.md (3.7 y 3.15). */
+  efectoMedido: { central: -0.05, min: -0.07, max: -0.03, p5: -0.23, p95: 0.10, medianasAnuales: { 2023: -0.0344, 2024: -0.0735, 2025: -0.0442 } }
+};
+</script>
     <script>
 /* src/nucleo/10_motor_laboratorio.js */
 function __dinoNum(x, d) {
@@ -1068,9 +1390,6 @@ function __dinoEsc(v) {
     _g('_lvG1').outerHTML = L.slice(0, 5).map(rL).join('');
     _g('_lvG2').outerHTML = L.slice(5, 7).map(rL).join('');
     _g('_lvG3').outerHTML = L.slice(7).map(rL).join('');
-    _g('_grSpans').outerHTML = L.map(function (d) {
-      return '<span id="green-' + d[0] + '"></span><span id="red-' + d[0] + '"></span>';
-    }).join('');
     var S = [
       ['c', 'C', ' ref-col', 'Ref. BOE (media 2025)', 'Pulsa "Ref. BOE" para fijar la referencia'],
       ['a', 'A', '', 'Instantánea A', 'Sin guardar todavía'],
@@ -1107,16 +1426,20 @@ function __dinoEsc(v) {
     }).join('');
   })();
 
+  function dsModelo(clave, respaldo) {
+    var d = _W.DINO_DATASET && _W.DINO_DATASET.modeloEntrada;
+    return d && d[clave] ? JSON.parse(JSON.stringify(d[clave])) : respaldo;
+  }
   var TAU_SHRINK = 80;
   var N_GRUPO = { ejercitos: 769, comunes: 354 };
-  var COEF_OLS = {
+  var COEF_OLS = dsModelo('coefOLS', {
     ejercitos: { tserv: 0.1648, macad: -0.2972, mgen: -0.0332, mesp: 0.4101 },
     comunes: { tserv: 1.3143, macad: 0.1653, mgen: 0.2164, mesp: 0.5062 },
-  };
-  var COEF_SE = {
+  });
+  var COEF_SE = dsModelo('coefSE', {
     ejercitos: { tserv: 0.1466, macad: 0.13, mgen: 0.1061, mesp: 0.0263 },
     comunes: { tserv: 0.5258, macad: 0.2794, mgen: 0.1257, mesp: 0.0365 },
-  };
+  });
   var N_TOTAL = N_GRUPO.ejercitos + N_GRUPO.comunes;
   var COEF_GLOBAL = {};
   ['tserv', 'macad', 'mgen', 'mesp'].forEach(function (k) {
@@ -1134,16 +1457,16 @@ function __dinoEsc(v) {
       COEF_MODELOS[aJ][k] = aK * COEF_OLS[aJ][k] + (1 - aK) * COEF_GLOBAL[k];
     });
   });
-  var BASE_CAT_MODELOS = {
+  var BASE_CAT_MODELOS = dsModelo('baseCat', {
     ejercitos: { tserv: 0.51, macad: 5.95, mgen: 1.7, mesp: 19.17 },
     comunes: { tserv: 0.1, macad: 8.02, mgen: 3.13, mesp: 23.79 },
-  };
-  var AGE_BOUNDS = {
+  });
+  var AGE_BOUNDS = dsModelo('ageBounds', {
     oficiales: { min: 22, max: 58, base: 43.49, sigma: 7.25, modelo: 'ejercitos' },
     suboficiales: { min: 20, max: 58, base: 43.45, sigma: 7.31, modelo: 'ejercitos' },
     tropa: { min: 18, max: 55, base: 42.76, sigma: 6.89, modelo: 'ejercitos' },
     comunes: { min: 22, max: 58, base: 43.76, sigma: 7.04, modelo: 'comunes' },
-  };
+  });
   function updateBayesNote() {
     var q = AGE_BOUNDS[K];
     var aK = LAMBDA_GRUPO[q.modelo];
@@ -1284,7 +1607,7 @@ function __dinoEsc(v) {
     { id: 'funcionario', group: 'Bloque 6', normMax: 5 },
   ];
 
-  var BASE2025 = {
+  var BASE2025 = dsModelo('basePerfil', {
     tservicio: 0.53,
     experiencia: 4,
     titulacion: 3,
@@ -1300,7 +1623,7 @@ function __dinoEsc(v) {
     deportista: 0,
     fcse: 2,
     funcionario: 0,
-  };
+  });
   var $d = function (i) {
     return _g(i);
   };
@@ -1761,26 +2084,19 @@ function __dinoEsc(v) {
     var b1 = n * 0.5;
     return c4 ? _mn(b1, 4) : b1;
   }
-  function updateTrackVisual(f) {
-    var J = _g(f.id);
-    var c5 = _g('green-' + f.id);
-    var bp = _g('red-' + f.id);
-    var normMax = parseFloat(J.dataset.normMax);
-    var curMax = parseFloat(J.max);
-    var bq = _mn(100, (normMax / curMax) * 100);
-    c5.style.width = bq + '%';
-    bp.style.left = bq + '%';
-    bp.style.width = 100 - bq + '%';
-    bp.style.display = hypMode ? 'block' : 'none';
-    var ap = parseFloat(J.value);
-    J.classList.toggle('in-red', ap > normMax);
-  }
   function trapzArea(vals) {
     var area = 0;
     for (var i = 0; i < vals.length - 1; i++) {
       area += (vals[i] + vals[i + 1]) / 2;
     }
     return area;
+  }
+
+  function areasBloques(gN, gH) {
+    return {
+      areaNorm: trapzArea(BLOCK_LABELS.map(function (g) { return gN[g] || 0; })),
+      areaHyp: trapzArea(BLOCK_LABELS.map(function (g) { return gH[g] || 0; })),
+    };
   }
 
   function scaleCanvasForHighDPI(G, j) {
@@ -2519,8 +2835,8 @@ function __dinoEsc(v) {
     var aj = 0;
     fields.forEach(function (f) {
       var J = _g(f.id);
-      updateTrackVisual(f);
       var normMax = parseFloat(J.dataset.normMax);
+      J.classList.toggle('in-red', parseFloat(J.value) > normMax);
       var az = aV.sliderValues[f.id];
       var aW = z.rawEff[f.id],
         ptsNorm = z.ptsNorm[f.id],
@@ -2614,22 +2930,6 @@ function __dinoEsc(v) {
     if (DINO_LAB_STATE.status !== 'recipe_applied' && DINO_LAB_STATE.status !== 'recipe_manual_adjusted') {
       DINO_LAB_STATE.status = aj === 0 && _ab(dA) < 1e-6 ? 'reference_fixed' : 'scenario_modified';
     }
-    var bS = $d('labCaseStatusBadge');
-    if (bS) {
-      if (DINO_LAB_STATE.status === 'recipe_applied') {
-        bS.textContent = 'Receta aplicada (óptimo QP)';
-        bS.className = 'status-pill recipe-applied';
-      } else if (DINO_LAB_STATE.status === 'recipe_manual_adjusted') {
-        bS.textContent = 'Receta ajustada manualmente';
-        bS.className = 'status-pill manual-adjusted';
-      } else if (aj > 0 || DINO_LAB_STATE.status === 'scenario_modified') {
-        bS.textContent = 'Escenario modificado (' + aj + (aj === 1 ? ' control)' : ' controles)');
-        bS.className = 'status-pill modified';
-      } else {
-        bS.textContent = 'Referencia base fijada';
-        bS.className = 'status-pill fixed';
-      }
-    }
     _g('kpi-edad-norm').textContent = __dinoNum(edadNorm, 2) + ' años';
     _g('kpi-edad-hyp').textContent = __dinoNum(edadHyp, 2) + ' años';
     updateBayesNote();
@@ -2637,7 +2937,7 @@ function __dinoEsc(v) {
     var pctJoven = normCDF((35 - activeAge) / sigma) * 100;
     var dn = _ab(edadNorm - edadHyp);
     var dp = hypMode ? 2 * normCDF(-dn / (2 * sigma)) * 100 : 100;
-    var aY = drawMainChart(gN, gH, edadNorm, edadHyp, q);
+    var aY = _W.renderLabEffect && _W.renderLabEffect._d3E ? areasBloques(gN, gH) : drawMainChart(gN, gH, edadNorm, edadHyp, q);
     _g('ov-edad-norm').textContent = __dinoNum(edadNorm, 2) + ' años';
     _g('ov-edad-hyp').textContent = __dinoNum(edadHyp, 2) + ' años';
     _g('ov-captacion').textContent = __dinoNum(pctJoven, 1) + '%';
@@ -3585,7 +3885,9 @@ function __dinoEsc(v) {
   var cp = _W.DINO_ENGINE.normCDF;
   var bs = _W.DINO_ENGINE.clamp;
   var scaleCanvasForHighDPI = _W.DINO_ENGINE.scaleCanvasForHighDPI;
-  var DRIFT_EMPIRICO = { ejercitos: -0.9847, comunes: 0.7369 };
+  var DRIFT_EMPIRICO = (function (d) {
+    return d && d.driftEmpirico ? JSON.parse(JSON.stringify(d.driftEmpirico)) : { ejercitos: -0.9847, comunes: 0.7369 };
+  })(_W.DINO_DATASET && _W.DINO_DATASET.modeloEntrada);
   function getCurrentCat() {
     var q = _q('.cat-btn.sel');
     return q && q.dataset && q.dataset.cat ? q.dataset.cat : 'oficiales';
@@ -3605,13 +3907,16 @@ function __dinoEsc(v) {
   }
 
   function simulatePaths(nPaths, horizon, drift, shockSigma, bounds, startAge) {
-    var ad = [];
+    // Matriz plana: la trayectoria p ocupa las posiciones p*(horizon+1) a p*(horizon+1)+horizon (año 0 = edad de partida)
+    var ancho = horizon + 1;
+    var ad = new Float64Array(nPaths * ancho);
     for (var p = 0; p < nPaths; p++) {
-      var aV = [startAge];
+      var base = p * ancho;
       var ao = startAge;
+      ad[base] = startAge;
       for (var year = 1; year <= horizon; year++) {
         if (isNaN(ao)) {
-          aV.push(NaN);
+          ad[base + year] = NaN;
           continue;
         }
         var aW = ao + drift + randShock(bounds.modelo, shockSigma);
@@ -3620,9 +3925,8 @@ function __dinoEsc(v) {
         } else {
           ao = aW;
         }
-        aV.push(ao);
+        ad[base + year] = ao;
       }
-      ad.push(aV);
     }
     return ad;
   }
@@ -3657,16 +3961,22 @@ function __dinoEsc(v) {
     bt[b0] = nPaths;
     densityByYear.push(bt);
     var cq = results[0];
+    var ancho = horizon + 1;
+    var validBuf = new Float64Array(nPaths);
     for (var year = 1; year <= horizon; year++) {
-      var aX = ad.map(function (ap) {
-        return ap[year];
-      });
-      var M = aX.filter(function (v) {
-        return !isNaN(v);
-      });
-      var excludedPct = (100 * (aX.length - M.length)) / aX.length;
+      var nv = 0;
+      for (var pp = 0; pp < nPaths; pp++) {
+        var edadAnio = ad[pp * ancho + year];
+        if (!isNaN(edadAnio)) validBuf[nv++] = edadAnio;
+      }
+      var excludedPct = (100 * (nPaths - nv)) / nPaths;
+      var V = new Array(densBins).fill(0);
+      for (var v = 0; v < nv; v++) {
+        var b = _mn(densBins - 1, _mx(0, _fl((validBuf[v] - densMin) / densStep)));
+        V[b]++;
+      }
       var aF;
-      if (M.length === 0) {
+      if (nv === 0) {
         aF = {
           year: year,
           p10: NaN,
@@ -3679,16 +3989,16 @@ function __dinoEsc(v) {
           noSurvivors: true,
         };
       } else {
-        var Z = M.slice().sort(function (a, b) {
-          return a - b;
-        });
+        // La suma y el recuento se hacen en el orden de las trayectorias; después se ordena el tramo válido con el sort nativo
         var bu = 0,
           bv = 0;
-        for (var k = 0; k < M.length; k++) {
-          bu += M[k];
-          if (M[k] < 35.0) bv++;
+        for (var k = 0; k < nv; k++) {
+          bu += validBuf[k];
+          if (validBuf[k] < 35.0) bv++;
         }
-        var mean = bu / M.length;
+        var mean = bu / nv;
+        var Z = validBuf.subarray(0, nv);
+        Z.sort();
         aF = {
           year: year,
           minVal: Z[0],
@@ -3700,30 +4010,25 @@ function __dinoEsc(v) {
           p75: percentile(Z, 75),
           p90: percentile(Z, 90),
           excludedPct: excludedPct,
-          numero_validos: M.length,
-          pctJovenEmp: (bv / M.length) * 100,
+          numero_validos: nv,
+          pctJovenEmp: (bv / nv) * 100,
         };
         cq = aF;
       }
       results.push(aF);
-      var V = new Array(densBins).fill(0);
-      for (var v = 0; v < M.length; v++) {
-        var b = _mn(densBins - 1, _mx(0, _fl((M[v] - densMin) / densStep)));
-        V[b]++;
-      }
       densityByYear.push(V);
     }
     var meanLine = results.map(function (r) {
       return r.mean;
     });
-    var cr = _mn(30, ad.length);
+    var cr = _mn(30, nPaths);
     var samplePaths = [];
     var bw = {};
     while (samplePaths.length < cr) {
-      var L = _fl(aU() * ad.length);
+      var L = _fl(aU() * nPaths);
       if (!bw[L]) {
         bw[L] = true;
-        samplePaths.push(ad[L]);
+        samplePaths.push(Array.prototype.slice.call(ad.subarray(L * ancho, (L + 1) * ancho)));
       }
     }
     var t1 = performance.now();
@@ -5234,28 +5539,8 @@ function __dinoEsc(v) {
       if (a.value === 'Cuerpos Comunes') a.value = 'ALL';
     }
     _W.DINO_STATE.catalogSyncedCategory = cat;
+    _W.DINO_STATE.catalogSyncN = (_W.DINO_STATE.catalogSyncN || 0) + 1;
     if (_W.applyCatalogFilters) _W.applyCatalogFilters();
-  };
-  _W.updateCatalogScopeNote = function () {
-    var n = _g('catalogScopeNote');
-    if (!n) return;
-    var cat = _W.DINO_ENGINE ? _W.DINO_ENGINE.getCurrentCategory() : 'oficiales',
-      dQ =
-        {
-          oficiales: 'Oficiales',
-          suboficiales: 'Suboficiales',
-          tropa: 'Tropa y Marinería',
-          comunes: 'Cuerpos Comunes',
-        }[cat] || cat;
-    var c = _g('catFiltroCat'),
-      a = _g('catFiltroEjercito'),
-      gn = { oficiales: 'Oficial', suboficiales: 'Suboficial', tropa: 'Tropa y Marinería' };
-    var go = cat === 'comunes' ? a.value === 'Cuerpos Comunes' && c.value === 'ALL' : c.value === gn[cat];
-    n.textContent = go
-      ? 'Categoría elegida: ' + dQ + '. El listado sigue esa selección; puedes ajustar los filtros del catálogo.'
-      : 'Categoría elegida: ' +
-        dQ +
-        '. Estás utilizando filtros manuales del catálogo; volver a pulsar una categoría superior los sincroniza.';
   };
   _W.switchDinoTab = function (au) {
     _W.DINO_STATE.activeTab = au;
@@ -5634,7 +5919,6 @@ function __dinoEsc(v) {
     L('kpiCatSuboficiales', eS.toLocaleString('es-ES'));
     L('kpiCatTropa', eT.toLocaleString('es-ES'));
     renderCatalogTable();
-    if (_W.updateCatalogScopeNote) _W.updateCatalogScopeNote();
   };
   function renderCatalogTable() {
     var as = _g('tbodyCatalog');
@@ -8123,12 +8407,6 @@ function __dinoEsc(v) {
     Q.addEventListener('click', function (e) {
       if (e.target === Q) _W.closeDocModal();
     });
-    var gc = _g('disclaimerLink');
-    if (gc) {
-      gc.onclick = function () {
-        _W.openDocModal('supuestos');
-      };
-    }
   }
   function initDinoV2() {
     hJ();
@@ -8147,6 +8425,7 @@ function __dinoEsc(v) {
     }
     _W.setBaremoRegla('2026');
     initCatalogData();
+    if (_W.runDecoderSolver) _W.runDecoderSolver();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initDinoV2);
@@ -8566,7 +8845,7 @@ function __dinoEsc(v) {
         : bO
           ? 'Restricciones del marco sin cambios'
           : 'Comparando cambio de regla vs referencia (' + aS + ' → ' + (_W.baremoReglaActiva || '2026') + ')';
-    var bQ = ['labCaseStatusBadge', 'labCaseStatusBadge2'];
+    var bQ = ['labCaseStatusBadge2'];
     bQ.forEach(function (id) {
       var el = $(id);
       if (el)
@@ -8742,10 +9021,14 @@ function __dinoEsc(v) {
     { id: 'CC', nombre: 'Cuerpos Comunes', cat: 'Cuerpos Comunes' },
   ];
 
-  var CUPOS_BOE = {
+  function dsFuerza(clave, respaldo) {
+    var d = root.DINO_DATASET && root.DINO_DATASET.fuerzaActiva;
+    return d && d[clave] ? JSON.parse(JSON.stringify(d[clave])) : respaldo;
+  }
+  var CUPOS_BOE = dsFuerza('cuposRespaldo', {
     2025: { ET: [189, 50], ARM: [60, 15], EA: [72, 20], CC: [79, 0] },
     2026: { ET: [250, 65], ARM: [78, 23], EA: [92, 27], CC: [80, 0] },
-  };
+  });
 
   function ncdf(z) {
 
@@ -9467,7 +9750,7 @@ function __dinoEsc(v) {
     });
     return { d: d, delta: dot(c, d), coste: norm1(d), norma: 'L1', saturada: resto > 1e-12 };
   }
-  var SERIE_ET = {
+  var SERIE_ET = dsFuerza('serieET', {
 
     existencias: {
       2016: 2235,
@@ -9496,7 +9779,7 @@ function __dinoEsc(v) {
       2025: 189,
       2026: 250,
     },
-  };
+  });
   function salidasET() {
 
     var out = [],
@@ -11382,328 +11665,6 @@ function __dinoEsc(v) {
 
 <div id="dinoToast" role="status" aria-live="polite" hidden></div>
 
-<script id="mod-dino3_dataset">
-/* src/modulos/dino3_dataset.js */
-
-window.DINO_DATASET = {
-  version: "2026.1",
-  etiquetaVersion: "Convocatorias 2023-2026 (1.123 admitidos)",
-  rangoConvocatorias: [2023, 2026],
-  fechasFirma: {
-    2023: "2023-10-06",
-    2024: "2024-10-23",
-    2025: "2025-10-16",
-    2026: "2026-09-25"
-  },
-  modeloEntrada: {
-    tau: 80,
-    nGrupo: { ejercitos: 769, comunes: 354 },
-    coefOLS: {
-      ejercitos: { tserv: 0.1648, macad: -0.2972, mgen: -0.0332, mesp: 0.4101 },
-      comunes:   { tserv: 1.3143, macad:  0.1653, mgen:  0.2164, mesp: 0.5062 }
-    },
-    coefSE: {
-      ejercitos: { tserv: 0.1466, macad: 0.1300, mgen: 0.1061, mesp: 0.0263 },
-      comunes:   { tserv: 0.5258, macad: 0.2794, mgen: 0.1257, mesp: 0.0365 }
-    },
-    baseCat: {
-      ejercitos: { tserv: 0.51, macad: 5.95, mgen: 1.70, mesp: 19.17 },
-      comunes:   { tserv: 0.10, macad: 8.02, mgen: 3.13, mesp: 23.79 }
-    },
-    ageBounds: {
-      oficiales:    { min: 22, max: 58, base: 43.49, sigma: 7.25, modelo: "ejercitos" },
-      suboficiales: { min: 20, max: 58, base: 43.45, sigma: 7.31, modelo: "ejercitos" },
-      tropa:        { min: 18, max: 55, base: 42.76, sigma: 6.89, modelo: "ejercitos" },
-      comunes:      { min: 22, max: 58, base: 43.76, sigma: 7.04, modelo: "comunes" }
-    },
-    basePerfil: {
-      tservicio: 0.53,
-      experiencia: 4,
-      titulacion: 3,
-      cursos: 6,
-      generales: 1.56,
-      academicosbase: 5.41,
-      masterdoc: 0.5,
-      idiomas: 2.5,
-      tic: 1,
-      carnets: 0,
-      moto: 0,
-      adr: 0,
-      deportista: 0,
-      fcse: 2,
-      funcionario: 0
-    },
-    driftEmpirico: { ejercitos: -0.9847, comunes: 0.7369 }
-  },
-  fuerzaActiva: {
-    anioInicio: 2025,
-    edadMediaFAS: 50.2,
-    sdInicial: 6.64,
-    hDefecto: 0.07,
-    entradaMedia: 44.2,
-    sdEntrada: 8.0,
-    limitesEdad: { OF_SOF: 61, MT: 58 },
-    stockInicial: {
-      ET:  { stock: 1386, edadMedia: 48.25, pctTropa: 0.136, ev: { stock: "Observado", edad: "Estimado", tropa: "Observado" } },
-      ARM: { stock:  452, edadMedia: 51.90, pctTropa: 0.198, ev: { stock: "Observado", edad: "Estimado", tropa: "Estimado" } },
-      EA:  { stock:  435, edadMedia: 51.90, pctTropa: 0.198, ev: { stock: "Observado", edad: "Estimado", tropa: "Estimado" } },
-      CC:  { stock:  716, edadMedia: 51.90, pctTropa: 0.000, ev: { stock: "Observado", edad: "Estimado", tropa: "Estimado" } }
-    },
-    cuposRespaldo: {
-      2025: { ET: [189, 50], ARM: [60, 15], EA: [72, 20], CC: [79, 0] },
-      2026: { ET: [250, 65], ARM: [78, 23], EA: [92, 27], CC: [80, 0] }
-    },
-    serieET: {
-      existencias: { 2016: 2235, 2017: 2192, 2018: 2029, 2019: 1742, 2020: 1683, 2021: 1580, 2022: 1500, 2023: 1402, 2024: 1358, 2025: 1388, 2026: 1356 },
-      convocadas:  { 2015: 54, 2016: 44, 2017: 25, 2018: 25, 2019: 50, 2020: 61, 2021: 70, 2022: 100, 2023: 132, 2024: 148, 2025: 189, 2026: 250 }
-    }
-  },
-  repescaObservada: {
-    2023: { plazas: 300, reasignadas: 43, pctCupo: 14.3, sinAdmitido: 35, vacantes: 215 },
-    2024: { plazas: 350, reasignadas: 68, pctCupo: 19.4, sinAdmitido: 56, vacantes: 255 },
-    2025: { plazas: 400, reasignadas: 99, pctCupo: 24.8, sinAdmitido: 82, vacantes: 328 },
-    efectoBrutoEdad: { ejercitos: -2.0, comunes: -6.9 },
-
-    edadMedia: { ejercitos: { original: 44.7, repesca: 42.7 }, comunes: { original: 46.5, repesca: 39.6 } }
-  },
-  bolsaFrontera: null,
-
-  listados: /* src/datos/agregados_listados.json */
-{"anios":{"2023":{"clasificados":373,"fechaReferencia":"2023-10-06","grupos":{"comunes":{"clasificados":{"edad":43.903,"n":167},"noClasificados":{"edad":41.044,"n":419},"solicitantes":{"edad":41.859,"n":586}},"ejercitos":{"clasificados":{"edad":45.817,"n":206},"noClasificados":{"edad":41.013,"n":692},"solicitantes":{"edad":42.115,"n":898}},"todos":{"clasificados":{"edad":44.96,"n":373},"noClasificados":{"edad":41.025,"n":1111},"solicitantes":{"edad":42.014,"n":1484}}},"incidencias":{"clasificadosEnVariasFilas":8,"personasEnAmbosAnexos":18},"noClasificados":1111,"personas":1484,"peticiones":2734,"plazasPorGrupo":{"comunes":{"catalogo":94,"clasificados":167},"ejercitos":{"catalogo":206,"clasificados":206}},"vacantes":{"conClasificados":180,"conSolicitudes":180,"conSolicitudesSinClasificados":0,"ofertadas":215,"sinSolicitudes":35}},"2024":{"clasificados":350,"fechaReferencia":"2024-10-23","grupos":{"comunes":{"clasificados":{"edad":44.504,"n":108},"noClasificados":{"edad":39.223,"n":315},"solicitantes":{"edad":40.572,"n":423}},"ejercitos":{"clasificados":{"edad":43.32,"n":242},"noClasificados":{"edad":41.963,"n":647},"solicitantes":{"edad":42.332,"n":889}},"todos":{"clasificados":{"edad":43.686,"n":350},"noClasificados":{"edad":41.066,"n":962},"solicitantes":{"edad":41.765,"n":1312}}},"incidencias":{"clasificadosEnVariasFilas":0,"personasEnAmbosAnexos":0},"noClasificados":962,"personas":1312,"peticiones":2179,"plazasPorGrupo":{"comunes":{"catalogo":108,"clasificados":108},"ejercitos":{"catalogo":242,"clasificados":242}},"vacantes":{"conClasificados":199,"conSolicitudes":199,"conSolicitudesSinClasificados":0,"ofertadas":255,"sinSolicitudes":56}},"2025":{"clasificados":400,"fechaReferencia":"2025-10-16","grupos":{"comunes":{"clasificados":{"edad":45.404,"n":79},"noClasificados":{"edad":39.683,"n":361},"solicitantes":{"edad":40.71,"n":440}},"ejercitos":{"clasificados":{"edad":43.875,"n":321},"noClasificados":{"edad":42.288,"n":728},"solicitantes":{"edad":42.773,"n":1049}},"todos":{"clasificados":{"edad":44.177,"n":400},"noClasificados":{"edad":41.424,"n":1089},"solicitantes":{"edad":42.164,"n":1489}}},"incidencias":{"clasificadosEnVariasFilas":0,"personasEnAmbosAnexos":0},"noClasificados":1089,"personas":1489,"peticiones":2747,"plazasPorGrupo":{"comunes":{"catalogo":79,"clasificados":79},"ejercitos":{"catalogo":321,"clasificados":321}},"vacantes":{"conClasificados":246,"conSolicitudes":246,"conSolicitudesSinClasificados":0,"ofertadas":328,"sinSolicitudes":82}}},"celdaMinima":5,"edad":"decimal a la fecha de firma de la resolución (días entre 365,25)","reglas":["Una persona es un identificador único del listado; si figura clasificada en varias filas se toma la de menor orden de petición.","Las personas clasificadas cuentan como clasificadas aunque figuren también en el Anexo II.","Grupo: el de la vacante asignada (clasificadas) o el de la primera petición (no clasificadas).","Las celdas con menos de 5 personas no publican su edad."],"version":1}
-,
-  /* Efecto de la repesca sobre la edad de las clasificadas (reconstruido); lo genera tools/efecto_repesca.py. Solo agregados (Regla R5). */
-  efectoRepesca: /* ===== src/datos/efecto_repesca.json ===== */
-{
- "anios": {
-  "2023": {
-   "clasificados": 373,
-   "fechaReferencia": "2023-10-06",
-   "motivo": "plazas",
-   "plazasCatalogo": 300,
-   "plazasPorGrupo": {
-    "comunes": {
-     "catalogo": 94,
-     "clasificados": 167
-    },
-    "ejercitos": {
-     "catalogo": 206,
-     "clasificados": 206
-    }
-   },
-   "reconstruible": false
-  },
-  "2024": {
-   "clasificados": 350,
-   "fechaReferencia": "2024-10-23",
-   "grupos": {
-    "comunes": {
-     "conRepesca": {
-      "edad": 44.504,
-      "n": 108
-     },
-     "diferencia": -0.861,
-     "repescados": {
-      "edad": 38.212,
-      "n": 13
-     },
-     "sinRepesca": {
-      "edad": 45.365,
-      "n": 95
-     }
-    },
-    "ejercitos": {
-     "conRepesca": {
-      "edad": 43.32,
-      "n": 242
-     },
-     "diferencia": -0.901,
-     "repescados": {
-      "edad": 40.257,
-      "n": 55
-     },
-     "sinRepesca": {
-      "edad": 44.221,
-      "n": 187
-     }
-    },
-    "todos": {
-     "conRepesca": {
-      "edad": 43.686,
-      "n": 350
-     },
-     "diferencia": -0.921,
-     "repescados": {
-      "edad": 39.866,
-      "n": 68
-     },
-     "sinRepesca": {
-      "edad": 44.607,
-      "n": 282
-     }
-    }
-   },
-   "nuevos": 0,
-   "plazasCatalogo": 350,
-   "reconstruible": true,
-   "repesca": 68
-  },
-  "2025": {
-   "clasificados": 400,
-   "fechaReferencia": "2025-10-16",
-   "grupos": {
-    "comunes": {
-     "conRepesca": {
-      "edad": 45.404,
-      "n": 79
-     },
-     "diferencia": -1.129,
-     "repescados": {
-      "edad": 39.102,
-      "n": 12
-     },
-     "sinRepesca": {
-      "edad": 46.533,
-      "n": 67
-     }
-    },
-    "ejercitos": {
-     "conRepesca": {
-      "edad": 43.875,
-      "n": 321
-     },
-     "diferencia": -0.239,
-     "repescados": {
-      "edad": 43.231,
-      "n": 87
-     },
-     "sinRepesca": {
-      "edad": 44.114,
-      "n": 234
-     }
-    },
-    "todos": {
-     "conRepesca": {
-      "edad": 44.177,
-      "n": 400
-     },
-     "diferencia": -0.476,
-     "repescados": {
-      "edad": 42.731,
-      "n": 99
-     },
-     "sinRepesca": {
-      "edad": 44.653,
-      "n": 301
-     }
-    }
-   },
-   "nuevos": 0,
-   "plazasCatalogo": 400,
-   "reconstruible": true,
-   "repesca": 99
-  }
- },
- "celdaMinima": 5,
- "edad": "decimal a la fecha de firma de la resolución (días entre 365,25)",
- "reglas": [
-  "Con la capacidad observada, la aceptación diferida sobre las filas visibles debe devolver a los clasificados reales.",
-  "Sin repesca: la capacidad de cada vacante es la del catálogo; quien queda fuera ocupaba una plaza reasignada.",
-  "Orden de prelación: nota, específicos, orden de petición, generales, académicos, mayor edad.",
-  "No hay respuesta de comportamiento ni se ven las filas que el listado no muestra.",
-  "Las celdas con menos de 5 personas no publican su edad."
- ],
- "version": 1
-}
-,
-  /* Pre-registro B2: criterio de validación 2026 y línea base; lo genera tools/preregistro_b2.py. */
-  preregistroB2: /* src/datos/preregistro_b2.json */
-{
- "anios": [
-  "2023",
-  "2024",
-  "2025"
- ],
- "base": {
-  "comunes": {
-   "clasificadas": [
-    43.903,
-    44.504,
-    45.404
-   ],
-   "clasificadasMax": 45.404,
-   "clasificadasMin": 43.903,
-   "diferencia": [
-    2.044,
-    3.932,
-    4.694
-   ],
-   "diferenciaMax": 4.694,
-   "diferenciaMin": 2.044,
-   "solicitantes": [
-    41.859,
-    40.572,
-    40.71
-   ]
-  },
-  "ejercitos": {
-   "clasificadas": [
-    45.817,
-    43.32,
-    43.875
-   ],
-   "clasificadasMax": 45.817,
-   "clasificadasMin": 43.32,
-   "diferencia": [
-    3.702,
-    0.988,
-    1.102
-   ],
-   "diferenciaMax": 3.702,
-   "diferenciaMin": 0.988,
-   "solicitantes": [
-    42.115,
-    42.332,
-    42.773
-   ]
-  },
-  "todos": {
-   "clasificadas": [
-    44.96,
-    43.686,
-    44.177
-   ],
-   "clasificadasMax": 44.96,
-   "clasificadasMin": 43.686,
-   "diferencia": [
-    2.946,
-    1.921,
-    2.013
-   ],
-   "diferenciaMax": 2.946,
-   "diferenciaMin": 1.921,
-   "solicitantes": [
-    42.014,
-    41.765,
-    42.164
-   ]
-  }
- },
- "estado": "congelado",
- "fecha": "2026-12-04",
- "fechaFirma2026": "2026-09-25",
- "huella": "8e9a3533e07e7ebf2568a52033db70dffbdb27e435f0fc950ad3159a7f00dd5f",
- "version": "B2-1"
-}
-,
-  /* RANGO REPRODUCIDO (3.15). −0,05 años (unos 18 días) es un resumen de una simulación histórica externa (B3): aplicar la
-     baremo de experiencia 2026 a las solicitudes de 2023-2025. Medianas anuales del total, sin redondear: las da b3_cotas.py
-     ejecutado sobre los listados con un lector propio (dino_data no estaba disponible); coinciden con el rango y con P5/P95.
-     El −0,05 coincide con la media de las tres medianas (−0,0507) y con el punto medio del rango redondeado, pero el script no
-     lo calcula: la regla original no está confirmada (se introdujo como constante en 3.3). No es un descenso observado ni un
-     coeficiente del predictor. El nombre «efectoMedido» es histórico. Trazabilidad en CAMBIOS.md (3.7 y 3.15). */
-  efectoMedido: { central: -0.05, min: -0.07, max: -0.03, p5: -0.23, p95: 0.10, medianasAnuales: { 2023: -0.0344, 2024: -0.0735, 2025: -0.0442 } }
-};
-</script>
 <script id="mod-dino3_shell">
 /* src/modulos/dino3_shell.js */
 
@@ -12025,7 +11986,6 @@ window.DINO_DATASET = {
     hideDraftPane();
     if (viewId === 'plan-fuerza') {
       if (typeof W.switchDinoTab === 'function') W.switchDinoTab('classic');
-      if (typeof W.DINO_MC_SET_MODE === 'function') W.DINO_MC_SET_MODE(2);
     } else if (viewId === 'plan-entrada') {
       if (typeof W.switchDinoTab === 'function') W.switchDinoTab('classic');
       if (typeof W.DINO_MC_SET_MODE === 'function') W.DINO_MC_SET_MODE(1);
@@ -12316,7 +12276,6 @@ window.DINO_DATASET = {
     enlazarValidacion();
     enlazarPestanasTeclado();
     bindEvents();
-    if (typeof wrapAuditTests === 'function') wrapAuditTests();
     var decoded = decodeState(W.location ? W.location.hash : '');
     var ruta = decoded ? null : parseRuta(W.location ? W.location.hash : '');
     if (decoded) {
@@ -13069,32 +13028,6 @@ function bindEvents(pane) {
     if (typeof W.generateMode2PDFReport === 'function') W.generateMode2PDFReport();
     else if (W.DINO_SHELL && W.DINO_SHELL.showToast) W.DINO_SHELL.showToast('Informe PDF de plantilla no disponible en este contexto', 2000);
   };
-
-  var tipT = null, tipOff = null;
-  function showTip(el) {
-    var txt = el && el.getAttribute('data-tip'); if (!txt) return;
-    var t = $('dinoTip');
-    if (!t) { t = D.createElement('div'); t.id = 'dinoTip'; t.setAttribute('role', 'tooltip'); D.body.appendChild(t); }
-    t.textContent = txt; t.hidden = false;
-    var r = el.getBoundingClientRect(), gw = t.offsetWidth || 280, gh = t.offsetHeight || 48;
-    var top = r.bottom + 8; if (top + gh > W.innerHeight - 8 && r.top - gh - 8 > 8) top = r.top - gh - 8;
-    t.style.left = Math.max(8, Math.min(r.left, W.innerWidth - gw - 8)) + 'px';
-    t.style.top = top + 'px';
-  }
-  function hideTip() { clearTimeout(tipT); var t = $('dinoTip'); if (t) t.hidden = true; }
-  pane.addEventListener('mouseover', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null; if (!el || el === tipOff) return; clearTimeout(tipT); tipT = setTimeout(function () { showTip(el); }, 450); });
-  pane.addEventListener('mouseout', function (e) {
-    var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
-    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
-    if (el === tipOff) tipOff = null;
-    hideTip();
-  });
-  pane.addEventListener('focusin', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null; if (el && el !== tipOff) showTip(el); });
-  pane.addEventListener('pointerdown', function (e) {
-    if (e.pointerType && e.pointerType !== 'mouse') return;
-    hideTip(); tipOff = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
-  });
-  pane.addEventListener('focusout', hideTip);
 }
 
 function isActive() {
@@ -14288,7 +14221,7 @@ function hook() {
   if (typeof oR === 'function' && !oR._d3E) {
     W.renderLabEffect = function (s, c, h) {
       var r = oR.apply(this, arguments);
-      drawContribBars(s, c); updateNonCausalSum(s); updateLeverBadges(c); syncStrip(); scrubArea($('tabPaneClassic'));
+      drawContribBars(s, c); updateNonCausalSum(s); updateLeverBadges(c); syncStrip();
       return r;
     };
     W.renderLabEffect._d3E = true;
@@ -14575,12 +14508,12 @@ function polishReglasLabels(root) {
   if (!root) return;
   patchBatteryModeF16();
   patchDecoderF15(root);
-  var crit = $('paretoCritSelect');
+  var crit = $('optCriterioDist');
   if (crit) {
     Array.prototype.forEach.call(crit.options, function (opt) {
       if (opt.value === 'l2') opt.textContent = 'Repartir el ajuste entre las tres variables';
       else if (opt.value === 'l1') opt.textContent = 'Cambiar el menor número posible de variables';
-      else if (opt.value === 'solo_exp') opt.textContent = 'Ajustar solo el tope de experiencia civil';
+      else if (opt.value === 'solo_exp') opt.textContent = 'Ajustar solo el tope de experiencia civil (rango máximo: ±0,21 años)';
     });
   }
   root.querySelectorAll('h2,h3').forEach(function (h) {
@@ -15071,7 +15004,6 @@ function boot() {
   hookApis();
   setSubTab('conclusiones');
   sensibilidad();
-  if (typeof aislarSupuestos === 'function') aislarSupuestos();
 
   var tries = 0, iv = setInterval(function () {
     tries++;
@@ -15091,7 +15023,7 @@ if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); el
 (function () {
 'use strict';
 var W = window, D = document, DRAFT_KEY = 'dino3_sim_v1', LEGACY_KEY = 'dino_draft_v3', DRAFT_MAX = 10;
-var inAudit = false, catDef26 = false, confirmClr = false, confirmRst = false, draftCodes = [], perfilGuardado = null, PERFIL_BASE = null;
+var inAudit = false, catDef26 = false, catSyncVisto = -1, confirmClr = false, confirmRst = false, draftCodes = [], perfilGuardado = null, PERFIL_BASE = null;
 
 var AREAS = {
   ALL: [],
@@ -15558,7 +15490,15 @@ function syncViews() {
   if (active && s.view === 'asp-baremo') { bp.style.display = 'block'; renderBaremo(); }
   else bp.style.display = 'none';
   if (active && s.view === 'asp-cat') {
-    if (!catDef26) { var ys = findCatYearSel(); if (ys && ys.value !== '2026') { ys.value = '2026'; if (W.applyCatalogFilters) W.applyCatalogFilters(); } catDef26 = true; }
+    var sincN = (W.DINO_STATE && W.DINO_STATE.catalogSyncN) || 0;
+    if (!catDef26 || sincN !== catSyncVisto) {
+      var ys = findCatYearSel(), fc = $('catFiltroCat'), fe = $('catFiltroEjercito');
+      if (ys) ys.value = '2026';
+      if (fc) fc.value = 'ALL';
+      if (fe) fe.value = 'ALL';
+      if (W.applyCatalogFilters) W.applyCatalogFilters();
+      catDef26 = true; catSyncVisto = sincN;
+    }
     syncCatBtns();
   }
   if (active && s.view === 'asp-draft') renderDraft();
