@@ -235,7 +235,7 @@
         <p>Demostración paramétrica: perfil de referencia y tres reglas. No es una rebaremación causal de candidatos.</p>
         <label class="policy-field">Tope de puntuación de experiencia civil · puntos <strong id="valPolicy0"></strong><input id="polTopeExp" max="35" min="15" oninput="document.getElementById('valPolTopeExp').textContent=this.value; runPolicySimulation();" step="1" type="range" value="25"/></label><label class="policy-field">Multiplicador académico · 1,00× = sin cambio <strong id="valPolicy1"></strong><input id="polFactorAcad" max="1.5" min="0.5" oninput="document.getElementById('valPolFactorAcad').textContent=this.value; runPolicySimulation();" step="0.1" type="range" value="1.0"/></label><label class="policy-field">Multiplicador de servicio · 1,00× = sin cambio <strong id="valPolicy2"></strong><input id="polFactorServ" max="2.0" min="0.0" oninput="document.getElementById('valPolFactorServ').textContent=this.value; runPolicySimulation();" step="0.1" type="range" value="1.0"/></label>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--muted);">
-          <label style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;min-width:0;">Vector sensibilidad: <select id="selPolicyCoefMode" onchange="window.setPolicyCoefMode(this.value)" style="padding:3px 6px;font-size:12px;max-width:100%;min-width:0;"><option value="shrunk_group" selected>Bayesiano por grupo (modelo vigente)</option><option value="legacy_ols_ejercitos">Legado OLS Ejércitos fijo</option></select></label><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;" title="En Cuerpos Comunes el coeficiente OLS académico (+0.165±0.279) no es significativo al 95%"><input type="checkbox" id="chkLockNonSigAcad" onchange="window.setLockNonSigAcad(this.checked)"/> Bloquear el factor académico en Cuerpos Comunes (no significativo) </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;min-width:0;">Vector sensibilidad: <select id="selPolicyCoefMode" onchange="window.setPolicyCoefMode(this.value)" style="padding:3px 6px;font-size:12px;max-width:100%;min-width:0;"><option value="shrunk_group" selected>Bayesiano por grupo (modelo vigente)</option><option value="legacy_ols_ejercitos">Legado OLS Ejércitos fijo</option></select></label><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;" title="En Cuerpos Comunes el coeficiente OLS académico (+0,165±0,279) no es significativo al 95%"><input type="checkbox" id="chkLockNonSigAcad" onchange="window.setLockNonSigAcad(this.checked)"/> Bloquear el factor académico en Cuerpos Comunes (no significativo) </label>
         </div>
         <p class="minor" id="policyRangeInfoNote">Mantiene coeficientes bayesianos por grupo (Ejércitos vs Cuerpos Comunes). Valores de tope &gt;25 pts son escenarios hipotéticos fuera de BOE.</p>
       </section>
@@ -300,7 +300,7 @@
             Edad de referencia (E₀)
           </div>
           <div class="big-number dim" id="dispAgeRef">
-            39.0 a
+            39,0 a
           </div>
           <div style="font-size:0.75rem;color:var(--dim);margin-top:2px;">
             Regla vigente
@@ -311,7 +311,7 @@
             Edad del escenario (Eₛ)
           </div>
           <div class="big-number cyan" id="dispAgeScen">
-            39.0 a
+            39,0 a
           </div>
           <div style="font-size:0.75rem;color:var(--cyan);margin-top:2px;">
             Parámetros activos
@@ -331,7 +331,7 @@
       </div>
       <canvas aria-label="Comparación de edad de referencia y escenario" height="160" id="chartAgeEffect" role="img" width="780"></canvas>
       <div class="bayes-note" style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span><strong>Puntos activos en edad (7 ítems):</strong><strong id="kpi-puntos-causales" style="color:var(--cyan);">16.0</strong> pts · <strong>Descriptivos (8 ítems):</strong><span id="kpi-puntos-descriptivos">5.5</span> pts · <span style="opacity:.85;">Total simple: <span id="kpi-puntos-norm">21.5</span> pts</span></span><span id="clampStatusNote" style="color:var(--lime);font-weight:700;">Dominio interior (sin recorte clamp)</span>
+        <span><strong>Puntos activos en edad (7 ítems):</strong><strong id="kpi-puntos-causales" style="color:var(--cyan);">16,0</strong> pts · <strong>Descriptivos (8 ítems):</strong><span id="kpi-puntos-descriptivos">5,5</span> pts · <span style="opacity:.85;">Total simple: <span id="kpi-puntos-norm">21,5</span> pts</span></span><span id="clampStatusNote" style="color:var(--lime);font-weight:700;">Dominio interior (sin recorte clamp)</span>
       </div>
       <details class="fold-panel" style="margin:8px 0;">
         <summary>Diagnóstico de calibración, contracción bayesiana (λ) y límites del modelo</summary>
@@ -567,7 +567,7 @@
                 </div>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
-                <span>Puntos perdidos: <strong id="halfLifeLoss" style="color:var(--danger);">0.0 pts</strong></span><button class="btn-sm" id="btnSimReal" type="button">Simulación real 2025</button>
+                <span>Puntos perdidos: <strong id="halfLifeLoss" style="color:var(--danger);">0,0 pts</strong></span><button class="btn-sm" id="btnSimReal" type="button">Simulación real 2025</button>
               </div>
               <div id="simRealBox" style="display:none;margin-top:6px;">
                 <canvas height="120" id="chartSimReal" width="300"></canvas>
@@ -631,10 +631,10 @@
       <label>Tope experiencia civil: <span id="valPolTopeExp" style="color:var(--accent);font-weight:700;">25</span> pts</label><input id="obsSliderTopeExp" type="range" min="15" max="35" step="1" value="25" oninput="window.syncPolicyFromObservatory()"/>
     </div>
     <div class="filter-field">
-      <label>Ponderación méritos académicos: <span id="valPolFactorAcad" style="color:var(--accent);font-weight:700;">1.0</span>x</label><input id="obsSliderFactorAcad" type="range" min="0.5" max="1.5" step="0.1" value="1.0" oninput="window.syncPolicyFromObservatory()"/>
+      <label>Ponderación méritos académicos: <span id="valPolFactorAcad" style="color:var(--accent);font-weight:700;">1,0</span>x</label><input id="obsSliderFactorAcad" type="range" min="0.5" max="1.5" step="0.1" value="1.0" oninput="window.syncPolicyFromObservatory()"/>
     </div>
     <div class="filter-field">
-      <label>Ponderación servicio previo: <span id="valPolFactorServ" style="color:var(--accent);font-weight:700;">1.0</span>x</label><input id="obsSliderFactorServ" type="range" min="0.0" max="2.0" step="0.1" value="1.0" oninput="window.syncPolicyFromObservatory()"/>
+      <label>Ponderación servicio previo: <span id="valPolFactorServ" style="color:var(--accent);font-weight:700;">1,0</span>x</label><input id="obsSliderFactorServ" type="range" min="0.0" max="2.0" step="0.1" value="1.0" oninput="window.syncPolicyFromObservatory()"/>
     </div>
   </div>
   <div class="obs-grid-3col">
@@ -850,7 +850,7 @@
     <h4>Motor Monte Carlo estocástico (15 años)</h4>
     <p>Proyección dinámica temporal: <code>Edad<sub>t+1</sub> = Edad<sub>t</sub> + deriva + (shock / σ<sub>grupo</sub>)·σ<sub>shock</sub></code>. El shock remuestrea con reemplazo (bootstrap real) residuos empíricos de la regresión (769 en Ejércitos, 354 en Comunes), preservando su asimetría observada. Con 15.000 iteraciones la desviación de P10/P90 entre ejecuciones es de solo ±0,04 años. Las rutas que rebasan las cotas legales son absorbidas definitivamente (NaN permanente).</p>
     <h4>Optimizador cuadrático de mínima perturbación (Pareto QP)</h4>
-    <p>Resuelve el problema cuadrático exacto: <code>min ½ Σ d<sub>i</sub>²</code> sujeto a <code>c<sup>T</sup>d = Δ<sub>target</sub></code> bajo límites de caja: Experiencia [−10, +10], Factor Académico [−0.5, +0.5], Factor Servicio [−1.0, +1.0]. Enumeración analítica exhaustiva de los 27 estados posibles. Objetivos con Δ &lt; −0,6703 a se declaran formalmente inalcanzables con discrepancia &gt;10<sup>−4</sup>.</p>
+    <p>Resuelve el problema cuadrático exacto: <code>min ½ Σ d<sub>i</sub>²</code> sujeto a <code>c<sup>T</sup>d = Δ<sub>target</sub></code> bajo límites de caja: Experiencia [−10, +10], Factor Académico [−0,5, +0,5], Factor Servicio [−1,0, +1,0]. Enumeración analítica exhaustiva de los 27 estados posibles. Objetivos con Δ &lt; −0,6703 a se declaran formalmente inalcanzables con discrepancia &gt;10<sup>−4</sup>.</p>
     <h4>Métricas de área y distorsión de igualdad</h4>
     <p>El área bajo la curva es una integral trapezoidal sobre los 6 bloques (unidad: pts·bloque). El ajuste <em>Proporcional</em> preserva la estructura relativa entre apartados; el modo <em>Uniforme</em> suma/resta deltas absolutos iguales, calculándose la <em>Distorsión de igualdad</em> como la diferencia porcentual entre méritos &lt;4 pts y ≥4 pts tras el ajuste.</p>
     <h4>Auditoría de calibración: edad, residuos y constantes</h4>
@@ -1472,7 +1472,7 @@ function __dinoEsc(v) {
     var aK = LAMBDA_GRUPO[q.modelo];
     var el = _g('bayesLambda');
     if (el) {
-      el.textContent = 'λ=' + aK.toFixed(3) + ' (' + q.modelo + ', n=' + N_GRUPO[q.modelo] + ', τ=' + TAU_SHRINK + ')';
+      el.textContent = 'λ=' + __dinoNum(aK, 3) + ' (' + q.modelo + ', n=' + N_GRUPO[q.modelo] + ', τ=' + TAU_SHRINK + ')';
     }
     updateCalibNote(q);
   }
@@ -1497,15 +1497,15 @@ function __dinoEsc(v) {
     el.style.display = 'block';
     el.innerHTML =
       '⚠ La calibración necesita revisión: la suma de los valores "media muestra 2025" de Experiencia+Titulación+Cursos (' +
-      bP.toFixed(2) +
+      __dinoNum(bP, 2) +
       ' pts) no coincide con la constante de calibración del modelo para Mérito Específico (' +
-      X.mesp.toFixed(2) +
+      __dinoNum(X.mesp, 2) +
       ' pts). ' +
       'Con los sliders en su posición de arranque esto desplaza la edad calculada en ' +
       (bd >= 0 ? '+' : '') +
-      bd.toFixed(2) +
+      __dinoNum(bd, 2) +
       ' años respecto a la edad base anunciada (' +
-      q.base.toFixed(2) +
+      __dinoNum(q.base, 2) +
       ' años). No se ha alterado ningún valor por defecto para no inventar cifras de muestra; revisar cuál de las dos fuentes es la correcta.';
   }
   var REAL_CAT = {
@@ -2156,7 +2156,7 @@ function __dinoEsc(v) {
       j.lineTo(w - ad, yy);
       j.stroke();
       j.textAlign = 'right';
-      j.fillText(((ag * g) / 4).toFixed(0), P - 6, yy + 3);
+      j.fillText(__dinoNum(((ag * g) / 4), 0), P - 6, yy + 3);
     }
     function drawSurface(vals, c6, b9) {
       j.beginPath();
@@ -2212,9 +2212,9 @@ function __dinoEsc(v) {
     j.fillStyle = '#9aa085';
     j.font = '9.5px Segoe UI';
     j.textAlign = 'left';
-    var br = 'Edad estimada: ' + edadNorm.toFixed(1) + ' años (norma)';
+    var br = 'Edad estimada: ' + __dinoNum(edadNorm, 1) + ' años (norma)';
     if (hypMode) {
-      br += '  |  ' + edadHyp.toFixed(1) + ' años (+25%)';
+      br += '  |  ' + __dinoNum(edadHyp, 1) + ' años (+25%)';
     }
     br += '   ·   Rango legal: ' + q.min + '-' + q.max + ' años';
     j.fillText(br, P, h - 8);
@@ -2284,9 +2284,9 @@ function __dinoEsc(v) {
     _g('eq-uniforme-age').textContent = __dinoNum(bx.activeAge, 2) + ' años';
     _g('eq-prop-age').textContent = __dinoNum(by.activeAge, 2) + ' años';
     _g('eq-uniforme-distort').textContent =
-      'ΔDistorsión: ' + bx.distortion.toFixed(2) + '% (Base: ' + bx.structuralInequality.toFixed(0) + '%)';
+      'ΔDistorsión: ' + __dinoNum(bx.distortion, 2) + '% (Base: ' + __dinoNum(bx.structuralInequality, 0) + '%)';
     _g('eq-prop-distort').textContent =
-      'ΔDistorsión: ' + by.distortion.toFixed(2) + '% (Base: ' + by.structuralInequality.toFixed(0) + '%)';
+      'ΔDistorsión: ' + __dinoNum(by.distortion, 2) + '% (Base: ' + __dinoNum(by.structuralInequality, 0) + '%)';
     _g('eq-col-uniforme').classList.toggle('active', equityMode === 'uniforme');
     _g('eq-col-prop').classList.toggle('active', equityMode === 'proporcional');
   }
@@ -2523,7 +2523,7 @@ function __dinoEsc(v) {
     function aR(v, bB, de) {
       var aD = v > 0 ? '+' : '';
       var cls = (de ? v < 0 : v > 0) ? 'pos' : v === 0 ? '' : 'neg';
-      return { text: aD + v.toFixed(1) + bB, cls: cls };
+      return { text: aD + __dinoNum(v, 1) + bB, cls: cls };
     }
     var cf = aR(b.area - a.area, ' pts·bloque', false);
     var cg = aR(b.pts - a.pts, ' pts', false);
@@ -2566,7 +2566,7 @@ function __dinoEsc(v) {
         '%;"></div></div>' +
         '<span class="dpb-val">' +
         aD +
-        d.toFixed(1) +
+        __dinoNum(d, 1) +
         '</span></div>'
       );
     }).join('');
@@ -2620,7 +2620,7 @@ function __dinoEsc(v) {
         bD +
         '%;"></div></div>' +
         '<span class="spb-val">' +
-        bE[i].toFixed(2) +
+        __dinoNum(bE[i], 2) +
         ' años/pto</span></div>'
       );
     }).join('');
@@ -2643,42 +2643,42 @@ function __dinoEsc(v) {
     aa.push('');
     aa.push(
       'Instantánea A: ' +
-        a.pts.toFixed(1) +
+        __dinoNum(a.pts, 1) +
         ' pts | Edad ' +
-        a.age.toFixed(1) +
+        __dinoNum(a.age, 1) +
         ' años | Área ' +
-        a.area.toFixed(1) +
+        __dinoNum(a.area, 1) +
         ' pts·bloque | Captación joven ' +
-        a.cap.toFixed(1) +
+        __dinoNum(a.cap, 1) +
         '%',
     );
     aa.push(
       'Instantánea B: ' +
-        b.pts.toFixed(1) +
+        __dinoNum(b.pts, 1) +
         ' pts | Edad ' +
-        b.age.toFixed(1) +
+        __dinoNum(b.age, 1) +
         ' años | Área ' +
-        b.area.toFixed(1) +
+        __dinoNum(b.area, 1) +
         ' pts·bloque | Captación joven ' +
-        b.cap.toFixed(1) +
+        __dinoNum(b.cap, 1) +
         '%',
     );
     aa.push('');
     aa.push(
       'Delta A→B: Área ' +
-        (b.area - a.area).toFixed(1) +
+        __dinoNum((b.area - a.area), 1) +
         ' | Puntos ' +
-        (b.pts - a.pts).toFixed(1) +
+        __dinoNum((b.pts - a.pts), 1) +
         ' | Edad ' +
-        (b.age - a.age).toFixed(1) +
+        __dinoNum((b.age - a.age), 1) +
         ' años | Captación ' +
-        (b.cap - a.cap).toFixed(1) +
+        __dinoNum((b.cap - a.cap), 1) +
         '%',
     );
     aa.push('');
     aa.push('Desglose por bloque (B - A):');
     BLOCK_LABELS.forEach(function (T, i) {
-      aa.push('  ' + T + ': ' + (b.vals[i] - a.vals[i] >= 0 ? '+' : '') + (b.vals[i] - a.vals[i]).toFixed(1) + ' pts');
+      aa.push('  ' + T + ': ' + (b.vals[i] - a.vals[i] >= 0 ? '+' : '') + __dinoNum((b.vals[i] - a.vals[i]), 1) + ' pts');
     });
     aa.push('');
     aa.push('Nota: ' + _g('deltaNote').textContent);
@@ -2718,9 +2718,9 @@ function __dinoEsc(v) {
     var fGrado = decayFactor(anosGrado, H);
     var fCFGS = decayFactor(anosCFGS, H);
     var fMaster = decayFactor(anosMaster, H);
-    _g('val-anosGrado').textContent = anosGrado + ' años · ' + (fGrado * 100).toFixed(0) + '%';
-    _g('val-anosCFGS').textContent = anosCFGS + ' años · ' + (fCFGS * 100).toFixed(0) + '%';
-    _g('val-anosMaster').textContent = anosMaster + ' años · ' + (fMaster * 100).toFixed(0) + '%';
+    _g('val-anosGrado').textContent = anosGrado + ' años · ' + __dinoNum((fGrado * 100), 0) + '%';
+    _g('val-anosCFGS').textContent = anosCFGS + ' años · ' + __dinoNum((fCFGS * 100), 0) + '%';
+    _g('val-anosMaster').textContent = anosMaster + ' años · ' + __dinoNum((fMaster * 100), 0) + '%';
     var av = _g('halfLifeWarn');
     if (isFinite(H) && H <= 5 && (anosGrado > 0 || anosCFGS > 0)) {
       av.classList.remove('hidden');
@@ -2790,7 +2790,7 @@ function __dinoEsc(v) {
       j.fillStyle = '#e7e8df';
       j.font = '9px Segoe UI';
       j.textAlign = 'center';
-      j.fillText(aU.toFixed(0) + '%', x0 + aF / 2, _mx(y0 - 5, 10));
+      j.fillText(__dinoNum(aU, 0) + '%', x0 + aF / 2, _mx(y0 - 5, 10));
       j.fillStyle = '#c8b878';
       j.font = '8.5px Segoe UI';
       j.fillText(c.label, x0 + aF / 2, h - ae + 14);
@@ -3205,7 +3205,7 @@ function __dinoEsc(v) {
     if (!bK) {
       status.textContent =
         'Objetivo inalcanzable con los límites actuales de los sliders (activa el modo fuera de norma para ampliar el rango, o elige una edad más cercana a la base ' +
-        q.base.toFixed(1) +
+        __dinoNum(q.base, 1) +
         ' años).';
       return;
     }
@@ -3222,15 +3222,15 @@ function __dinoEsc(v) {
     var dz =
       a0 <= 1e-4
         ? 'Solución exacta en rejilla (residuo ≤10⁻⁴)'
-        : 'Aproximación discreta en rejilla (paso 0,01 · residuo ' + a0.toFixed(4) + ' a)';
+        : 'Aproximación discreta en rejilla (paso 0,01 · residuo ' + __dinoNum(a0, 4) + ' a)';
     status.textContent =
       dz +
       ': edad resultante ' +
-      cD.toFixed(3) +
+      __dinoNum(cD, 3) +
       ' años (objetivo ' +
-      al.toFixed(2) +
+      __dinoNum(al, 2) +
       ' a), ' +
-      bK.totalPts.toFixed(2) +
+      __dinoNum(bK.totalPts, 2) +
       ' puntos causales.';
   });
 
@@ -3267,7 +3267,7 @@ function __dinoEsc(v) {
       j.fillStyle = '#555';
       j.font = '8px Georgia';
       j.textAlign = 'right';
-      j.fillText(((ag * g) / 2).toFixed(0), P - 4, yy + 3);
+      j.fillText(__dinoNum(((ag * g) / 2), 0), P - 4, yy + 3);
     }
     j.beginPath();
     j.moveTo(N(0), O + M);
@@ -3296,7 +3296,7 @@ function __dinoEsc(v) {
   function buildSnapshotReportBlock(slot, Q) {
     var dB = drawReportChart(Q.vals, 460, 170);
     var au = BLOCK_LABELS.map(function (T, i) {
-      return '<tr><td>' + T + '</td><td>' + Q.vals[i].toFixed(1) + ' pts</td></tr>';
+      return '<tr><td>' + T + '</td><td>' + __dinoNum(Q.vals[i], 1) + ' pts</td></tr>';
     }).join('');
     return (
       '' +
@@ -3312,13 +3312,13 @@ function __dinoEsc(v) {
       (Q.hyp ? 'Exploración fuera de norma (+25% sobre el máximo BOE)' : 'Norma vigente (BOE)') +
       '</td></tr>' +
       '<tr><th>Puntos totales</th><td>' +
-      Q.pts.toFixed(1) +
+      __dinoNum(Q.pts, 1) +
       ' pts</td></tr>' +
       '<tr><th>Edad estimada</th><td>' +
-      Q.age.toFixed(2) +
+      __dinoNum(Q.age, 2) +
       ' años</td></tr>' +
       '<tr><th>Área integrada (bloques)</th><td>' +
-      Q.area.toFixed(1) +
+      __dinoNum(Q.area, 1) +
       ' pts·bloque</td></tr>' +
       '</table>' +
       '<table><tr><th colspan="2">Desglose por bloque</th></tr>' +
@@ -3388,7 +3388,7 @@ function __dinoEsc(v) {
   _W.recalcSim = updateAll;
   _W.getDinoCurrentMerits = getFieldValues;
   function reportMCNum(v, d) {
-    return typeof v === 'number' && _if(v) ? v.toFixed(d === undefined ? 3 : d) : '—';
+    return typeof v === 'number' && _if(v) ? __dinoNum(v, d === undefined ? 3 : d) : '—';
   }
   function reportMCEscape(v) {
     return String(v === undefined || v === null ? '—' : v)
@@ -3459,7 +3459,7 @@ function __dinoEsc(v) {
       cx.lineTo(W - cE, yy);
       cx.stroke();
       cx.textAlign = 'right';
-      cx.fillText(ap.toFixed(1), left - 10, yy + 5);
+      cx.fillText(__dinoNum(ap, 1), left - 10, yy + 5);
     }
     cx.textAlign = 'center';
     for (var i = 0; i <= a6; i++) {
@@ -3637,17 +3637,17 @@ function __dinoEsc(v) {
             '<tr><td>' +
             f.id +
             '</td><td>' +
-            r0.toFixed(2) +
+            __dinoNum(r0, 2) +
             '</td><td>' +
-            cO.toFixed(2) +
+            __dinoNum(cO, 2) +
             ' pts</td><td>' +
-            cL.toFixed(2) +
+            __dinoNum(cL, 2) +
             '</td><td>' +
-            cM.toFixed(2) +
+            __dinoNum(cM, 2) +
             '</td><td>' +
-            cN.toFixed(2) +
+            __dinoNum(cN, 2) +
             ' pts</td><td>' +
-            (_ab(d) < 1e-4 ? '0.00' : (d > 0 ? '+' : '') + d.toFixed(2)) +
+            (_ab(d) < 1e-4 ? '0,00' : (d > 0 ? '+' : '') + __dinoNum(d, 2)) +
             '</td><td>' +
             (E.REAL_CAT[f.id] ? 'Causal (' + E.REAL_CAT[f.id] + ')' : 'Descriptivo [Supuesto]') +
             '</td></tr>'
@@ -3690,23 +3690,23 @@ function __dinoEsc(v) {
           ' (' +
           b.cat +
           ')</th><th>Diferencia (Δ)</th></tr><tr><td>Puntos causales / totales</td><td>' +
-          (a.ptsCausales !== undefined ? a.ptsCausales.toFixed(1) : a.pts.toFixed(1)) +
+          (a.ptsCausales !== undefined ? __dinoNum(a.ptsCausales, 1) : __dinoNum(a.pts, 1)) +
           ' / ' +
-          a.pts.toFixed(1) +
+          __dinoNum(a.pts, 1) +
           '</td><td>' +
-          (b.ptsCausales !== undefined ? b.ptsCausales.toFixed(1) : b.pts.toFixed(1)) +
+          (b.ptsCausales !== undefined ? __dinoNum(b.ptsCausales, 1) : __dinoNum(b.pts, 1)) +
           ' / ' +
-          b.pts.toFixed(1) +
+          __dinoNum(b.pts, 1) +
           '</td><td>' +
           (b.pts - a.pts >= 0 ? '+' : '') +
-          (b.pts - a.pts).toFixed(1) +
+          __dinoNum((b.pts - a.pts), 1) +
           ' pts</td></tr><tr><td>Edad estimada [Estimado]</td><td>' +
-          a.age.toFixed(2) +
+          __dinoNum(a.age, 2) +
           ' a</td><td>' +
-          b.age.toFixed(2) +
+          __dinoNum(b.age, 2) +
           ' a</td><td>' +
           (b.age - a.age >= 0 ? '+' : '') +
-          (b.age - a.age).toFixed(2) +
+          __dinoNum((b.age - a.age), 2) +
           ' años</td></tr></table>';
       }
     }
@@ -3724,44 +3724,44 @@ function __dinoEsc(v) {
       '</strong> · Estado de dominio: <strong>' +
       (cP === 'interior' ? 'Interior (sin recorte)' : 'Recorte CLAMP ' + cP.toUpperCase()) +
       '</strong></p><p class="pdf-sub"><strong>Etiquetas de Evidencia:</strong> [Observado: BOE 2023–2026] · [Reconstruido: reglas Apéndice 3] · [Estimado: regresión jerárquica τ=80, N=1.123] · [Supuesto: parámetros de política/aceptación] · [Proyectado: Monte Carlo bootstrap residual]</p><div class="pdf-kpis"><div class="pdf-kpi">Referencia Activa (E₀) [Estimado]<b>' +
-      _W.DINO_LAB_STATE.refAge.toFixed(2) +
+      __dinoNum(_W.DINO_LAB_STATE.refAge, 2) +
       ' años</b><small>Perfil base de comparación</small></div><div class="pdf-kpi">Escenario Activo (Eₛ) [' +
       (hypMode ? 'Supuesto +25%' : 'Estimado') +
       ']<b>' +
-      age.toFixed(2) +
+      __dinoNum(age, 2) +
       ' años</b><small>Lineal no acotada: ' +
-      dI.toFixed(2) +
+      __dinoNum(dI, 2) +
       ' a</small></div><div class="pdf-kpi">Desplazamiento (Δ = Eₛ − E₀)<b>' +
       (cQ > 0 ? '+' : '') +
-      cQ.toFixed(2) +
+      __dinoNum(cQ, 2) +
       ' años</b><small>Causales: ' +
-      (hypMode ? S.causalHyp : S.causalNorm).toFixed(2) +
+      __dinoNum((hypMode ? S.causalHyp : S.causalNorm), 2) +
       ' pts | Descr.: ' +
-      (hypMode ? S.descrHyp : S.descrNorm).toFixed(2) +
+      __dinoNum((hypMode ? S.descrHyp : S.descrNorm), 2) +
       ' pts</small></div></div><h2>1. Configuración de Perfil (Control Bruto vs. Valor Efectivo Consumido)</h2><table><thead><tr><th>Apartado</th><th>BASE2025</th><th>Ref. Activa (E₀)</th><th>Control Escen. (Slider)</th><th>Bruto Ajustado</th><th>Efectivo Escen.</th><th>Δ vs Ref. Activa</th><th>Evidencia y Rol en Edad</th></tr></thead><tbody>' +
       au +
       '</tbody></table><h2>2. Parámetros de Intervención Indirecta [Supuesto / Estimado]</h2><table><thead><tr><th>Parámetro</th><th>Valor Activo</th><th>Sensibilidad Grupo (' +
       cat +
       ')</th><th>Clasificación Normativa</th></tr></thead><tbody><tr><td>Tope experiencia civil</td><td>' +
-      Y[0].toFixed(1) +
+      __dinoNum(Y[0], 1) +
       ' puntos</td><td>' +
       (aB[0] >= 0 ? '+' : '') +
-      aB[0].toFixed(4) +
+      __dinoNum(aB[0], 4) +
       ' a/pto</td><td>' +
       (Y[0] > 25 ? 'Hipotético fuera de BOE (>25 pts)' : 'Dentro de techo BOE (≤25 pts)') +
       '</td></tr><tr><td>Multiplicador académico</td><td>' +
-      Y[1].toFixed(2) +
+      __dinoNum(Y[1], 2) +
       '×</td><td>' +
       (aB[1] >= 0 ? '+' : '') +
-      aB[1].toFixed(4) +
+      __dinoNum(aB[1], 4) +
       ' a/unid.</td><td>Escenario paramétrico</td></tr><tr><td>Multiplicador servicio</td><td>' +
-      Y[2].toFixed(2) +
+      __dinoNum(Y[2], 2) +
       '×</td><td>' +
       (aB[2] >= 0 ? '+' : '') +
-      aB[2].toFixed(4) +
+      __dinoNum(aB[2], 4) +
       ' a/unid.</td><td>Escenario paramétrico</td></tr><tr><td><strong>Efecto neto de política (Δpolítica)</strong></td><td colspan="3"><strong>' +
       (S.policyDelta >= 0 ? '+' : '') +
-      S.policyDelta.toFixed(4) +
+      __dinoNum(S.policyDelta, 4) +
       ' años</strong></td></tr></tbody></table>' +
       ba +
       dJ +
@@ -4119,7 +4119,7 @@ function __dinoEsc(v) {
       f.lineTo(w - aZ, yy);
       f.stroke();
       f.textAlign = 'right';
-      f.fillText((ai + (g / 4) * (aG - ai)).toFixed(1), aq - 6, yy + 3);
+      f.fillText(__dinoNum((ai + (g / 4) * (aG - ai)), 1), aq - 6, yy + 3);
     }
     f.textAlign = 'center';
     for (var i = 0; i <= horizon; i++) {
@@ -4262,7 +4262,7 @@ function __dinoEsc(v) {
     f.setLineDash([]);
   }
   function fmtAge(v) {
-    return v.toFixed(1) + ' años';
+    return __dinoNum(v, 1) + ' años';
   }
 
   function updateKPIs(l) {
@@ -4298,16 +4298,16 @@ function __dinoEsc(v) {
         a4.textContent = '0.0%';
       } else {
         a2.textContent =
-          fmtAge(n.mean) + (n.excludedPct > 0.05 ? ' (' + n.excludedPct.toFixed(1) + '% excluidos)' : '');
+          fmtAge(n.mean) + (n.excludedPct > 0.05 ? ' (' + __dinoNum(n.excludedPct, 1) + '% excluidos)' : '');
         a3.textContent =
-          (isFinite(n.p10) ? n.p10.toFixed(1) : '—') + ' · ' + (isFinite(n.p90) ? n.p90.toFixed(1) : '—');
+          (isFinite(n.p10) ? __dinoNum(n.p10, 1) : '—') + ' · ' + (isFinite(n.p90) ? __dinoNum(n.p90, 1) : '—');
         var a5 =
           typeof n.pctJovenEmp === 'number' && isFinite(n.pctJovenEmp)
             ? n.pctJovenEmp
             : pctJovenFromMean(n.mean, j.bounds.sigma);
-        a4.textContent = a5.toFixed(1) + '%';
+        a4.textContent = __dinoNum(a5, 1) + '%';
       }
-      bL.textContent = j.runtimeMs.toFixed(0) + ' ms · ' + j.nPaths + ' rutas';
+      bL.textContent = __dinoNum(j.runtimeMs, 0) + ' ms · ' + j.nPaths + ' rutas';
     } else {
       var cB = l.map(function (j) {
         var n = j.results[j.results.length - 1];
@@ -4335,10 +4335,10 @@ function __dinoEsc(v) {
           typeof n.pctJovenEmp === 'number' && isFinite(n.pctJovenEmp)
             ? n.pctJovenEmp
             : pctJovenFromMean(n.mean, j.bounds.sigma);
-        return j.slot + ': ' + a5.toFixed(1) + '%';
+        return j.slot + ': ' + __dinoNum(a5, 1) + '%';
       });
       a4.textContent = cD.join(' · ');
-      bL.textContent = a6.toFixed(0) + ' ms · ' + cC + ' rutas';
+      bL.textContent = __dinoNum(a6, 0) + ' ms · ' + cC + ' rutas';
     }
   }
   function cE(ae) {
@@ -4466,7 +4466,7 @@ function __dinoEsc(v) {
             var cat = s.cat || getCurrentCat();
             var bounds = AGE_BOUNDS_MC[cat] || AGE_BOUNDS_MC.oficiales;
             var d = a8 ? (DRIFT_EMPIRICO[bounds.modelo] != null ? DRIFT_EMPIRICO[bounds.modelo] : 0) : bO;
-            return s.slot + ':' + cat + ' (deriva ' + (d >= 0 ? '+' : '') + d.toFixed(2) + '/año)';
+            return s.slot + ':' + cat + ' (deriva ' + (d >= 0 ? '+' : '') + __dinoNum(d, 2) + '/año)';
           })
           .join(', ');
         var a6 = l.reduce(function (a, p) {
@@ -4480,7 +4480,7 @@ function __dinoEsc(v) {
           '), ' +
           aE +
           ' iteraciones cada uno (' +
-          a6.toFixed(0) +
+          __dinoNum(a6, 0) +
           ' ms).' +
           (a8 ? ' Deriva empírica 2023-2025 activa (n=373/350/400, ver aviso: solo 3 puntos anuales).' : '');
         af.disabled = false;
@@ -4504,7 +4504,7 @@ function __dinoEsc(v) {
     var label = _g('val-' + id);
     function upd() {
       var v = parseFloat(bR.value);
-      label.textContent = (bQ !== undefined ? v.toFixed(bQ) : v) + ' ' + cK;
+      label.textContent = (bQ !== undefined ? __dinoNum(v, bQ) : v) + ' ' + cK;
     }
     bR.addEventListener('input', upd);
     upd();
@@ -4781,15 +4781,15 @@ function __dinoEsc(v) {
       if (r.type === 'base' || r.type === 'final') {
         f.fillText(
           (r.type === 'base' ? 'suelo/techo ' : '') +
-            (r.unclamped && _ab(r.unclamped - r.end) > 1e-3 ? 'lineal ' + r.unclamped.toFixed(2) + ' → ' : '') +
-            r.end.toFixed(2) +
+            (r.unclamped && _ab(r.unclamped - r.end) > 1e-3 ? 'lineal ' + __dinoNum(r.unclamped, 2) + ' → ' : '') +
+            __dinoNum(r.end, 2) +
             ' años',
           Y,
           ag + 24,
         );
       } else if (r.isPolicy) {
         f.fillText(
-          'tope ' + r.pol[0] + ' · acad ' + r.pol[1].toFixed(1) + '× · serv ' + r.pol[2].toFixed(1) + '×',
+          'tope ' + r.pol[0] + ' · acad ' + __dinoNum(r.pol[1], 1) + '× · serv ' + __dinoNum(r.pol[2], 1) + '×',
           Y,
           ag + 24,
         );
@@ -4797,14 +4797,14 @@ function __dinoEsc(v) {
         var cU = r.sig ? ' *' : ' (ns)';
         f.fillText(
           'pts ' +
-            r.ptsNow.toFixed(1) +
+            __dinoNum(r.ptsNow, 1) +
             ' (base ' +
-            r.ptsBase.toFixed(1) +
+            __dinoNum(r.ptsBase, 1) +
             ') · coef ' +
             (r.coef >= 0 ? '+' : '') +
-            r.coef.toFixed(3) +
+            __dinoNum(r.coef, 3) +
             '±' +
-            r.se.toFixed(3) +
+            __dinoNum(r.se, 3) +
             cU,
           Y,
           ag + 24,
@@ -4815,8 +4815,8 @@ function __dinoEsc(v) {
       f.fillStyle = r.type === 'up' ? '#f0997b' : r.type === 'down' ? '#85b7eb' : '#c8b878';
       var cV =
         r.type === 'base' || r.type === 'final'
-          ? r.end.toFixed(2) + ' años'
-          : (r.contrib >= 0 ? '+' : '') + r.contrib.toFixed(2) + ' años';
+          ? __dinoNum(r.end, 2) + ' años'
+          : (r.contrib >= 0 ? '+' : '') + __dinoNum(r.contrib, 2) + ' años';
       f.fillText(cV, _mx(x0, x1) + 10, ag + 14);
     });
     var aw = be + X.length * am + 20;
@@ -4841,9 +4841,9 @@ function __dinoEsc(v) {
       snap.cat +
       (snap.hyp ? ' (escenario +25%)' : ' (norma vigente)') +
       ' · edad base ' +
-      bounds.base.toFixed(2) +
+      __dinoNum(bounds.base, 2) +
       ' años → edad estimada ' +
-      bb.toFixed(2) +
+      __dinoNum(bb, 2) +
       ' años. Cálculo exacto del modelo, no una simulación.';
   }
   function cW() {
@@ -5217,7 +5217,7 @@ function __dinoEsc(v) {
           f.fillStyle = '#ffffff';
           f.font = '9px Segoe UI';
           f.textAlign = 'center';
-          var c0 = U.id === '3d_skew' ? F.zVal.toFixed(2) : _rn(F.zVal) + U.unit;
+          var c0 = U.id === '3d_skew' ? __dinoNum(F.zVal, 2) : _rn(F.zVal) + U.unit;
           f.fillText(c0, F.pt.x, F.pt.y - 7);
         }
       });
@@ -5726,8 +5726,8 @@ function __dinoEsc(v) {
       if (el) el.textContent = text;
     };
     L('valPolTopeExp', String(aZ));
-    L('valPolFactorAcad', a2.toFixed(1));
-    L('valPolFactorServ', a3.toFixed(1));
+    L('valPolFactorAcad', __dinoNum(a2, 1));
+    L('valPolFactorServ', __dinoNum(a3, 1));
     var oE = _g('obsSliderTopeExp'),
       oA = _g('obsSliderFactorAcad'),
       oS = _g('obsSliderFactorServ');
@@ -6587,12 +6587,12 @@ function __dinoEsc(v) {
     if (cU) {
       cU.value = a2;
       var aB = _g('valPolFactorAcad');
-      if (aB) aB.textContent = parseFloat(cU.value).toFixed(1);
+      if (aB) aB.textContent = __dinoNum(parseFloat(cU.value), 1);
     }
     if (cV) {
       cV.value = a3;
       var aB = _g('valPolFactorServ');
-      if (aB) aB.textContent = parseFloat(cV.value).toFixed(1);
+      if (aB) aB.textContent = __dinoNum(parseFloat(cV.value), 1);
     }
     if (_W.invalidatePendingRecipe) _W.invalidatePendingRecipe();
     if (_W.updateAll) _W.updateAll();
@@ -6686,13 +6686,13 @@ function __dinoEsc(v) {
     f.fillStyle = '#8a9478';
     f.font = '9px monospace';
     f.textAlign = 'center';
-    f.fillText((bC * cW * 0.33).toFixed(2) + 'a', F + ad * 0.33, I + N + 14);
-    f.fillText((bC * cW * 0.66).toFixed(2) + 'a', F + ad * 0.66, I + N + 14);
-    f.fillText('Lím (' + (bC * bX).toFixed(2) + 'a)', ax(bC * bX), I + N + 14);
+    f.fillText(__dinoNum((bC * cW * 0.33), 2) + 'a', F + ad * 0.33, I + N + 14);
+    f.fillText(__dinoNum((bC * cW * 0.66), 2) + 'a', F + ad * 0.66, I + N + 14);
+    f.fillText('Lím (' + __dinoNum((bC * bX), 2) + 'a)', ax(bC * bX), I + N + 14);
     f.textAlign = 'right';
     f.fillText('0', F - 6, I + N);
-    f.fillText((a9 * 0.5).toFixed(1), F - 6, aM(a9 * 0.5));
-    f.fillText(a9.toFixed(1), F - 6, aM(a9));
+    f.fillText(__dinoNum((a9 * 0.5), 1), F - 6, aM(a9 * 0.5));
+    f.fillText(__dinoNum(a9, 1), F - 6, aM(a9));
   }
 
   _W.runDecoderSolver = function () {
@@ -6988,9 +6988,9 @@ function __dinoEsc(v) {
     var fo = fl(ab);
     var hh = c2.length ? fl(c2) : '0 sol.';
     var ba = [];
-    if (c4 > 0) ba.push('Experiencia laboral acreditada en ' + fo + ' (&ge; ' + c4.toFixed(0) + ' pts)');
-    if (c5 > 0) ba.push('Puntos por titulaciones oficiales &ge; ' + c5.toFixed(0) + ' pts');
-    if (bF > 0) ba.push('Al menos ' + bF + ' curso(s) de &ge;20h (&ge; ' + (bF * 0.5).toFixed(1) + ' pts)');
+    if (c4 > 0) ba.push('Experiencia laboral acreditada en ' + fo + ' (&ge; ' + __dinoNum(c4, 0) + ' pts)');
+    if (c5 > 0) ba.push('Puntos por titulaciones oficiales &ge; ' + __dinoNum(c5, 0) + ' pts');
+    if (bF > 0) ba.push('Al menos ' + bF + ' curso(s) de &ge;20h (&ge; ' + __dinoNum((bF * 0.5), 1) + ' pts)');
     if (!ba.length)
       ba.push(
         'Ningún sub-apartado individual es indispensable en solitario dentro de este dominio (compensación entre experiencia y formación).',
@@ -7021,21 +7021,21 @@ function __dinoEsc(v) {
       '</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;background:var(--panel);padding:8px;border-radius:6px;border:1px solid var(--border);"><div><strong>Años Experiencia Acotados:</strong> ' +
       fo +
       ' · [' +
-      c4.toFixed(1) +
+      __dinoNum(c4, 1) +
       ', ' +
-      hf.toFixed(1) +
+      __dinoNum(hf, 1) +
       '] pts</div><div><strong>Puntos Títulos Acotados:</strong> [' +
-      c5.toFixed(1) +
+      __dinoNum(c5, 1) +
       ', ' +
-      hg.toFixed(1) +
+      __dinoNum(hg, 1) +
       '] pts</div><div><strong>Cursos (&ge;20h) Acotados:</strong> [' +
       bF +
       ', ' +
       fn +
       '] cursos ([' +
-      (bF * 0.5).toFixed(1) +
+      __dinoNum((bF * 0.5), 1) +
       ', ' +
-      (fn * 0.5).toFixed(1) +
+      __dinoNum((fn * 0.5), 1) +
       '] pts)</div></div><div style="font-size:0.75rem;color:var(--muted);margin-top:6px;"><em>Aviso de alcance:</em> Esta inferencia opera sobre el dominio algebraico agregado de puntos del Apéndice 3; no verifica la admisibilidad documental de combinaciones de títulos para una plaza específica ni mide probabilidad empírica.</div></div>';
     var a7 = '';
     ab.slice(0, 30).forEach(function (aE, idx) {
@@ -7043,21 +7043,21 @@ function __dinoEsc(v) {
         '<div class="comb-card" style="background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:0.75rem;font-weight:700;color:var(--accent);">Opción ' +
         (idx + 1) +
         ' &middot; ' +
-        aE.totalDeclarado.toFixed(1) +
+        __dinoNum(aE.totalDeclarado, 1) +
         ' pts</span><span style="font-size:0.75rem;color:var(--khaki);">' +
         (aE.evalRes.saturadoTotal ? 'Saturación en techo legal (50 pts)' : 'Suma exacta') +
         '</span></div><div style="font-size:0.75rem;color:var(--text);line-height:1.4;"><div>&bull; <strong>Experiencia laboral:</strong> ' +
         aE.exp.desc +
         ' &rarr; <span style="color:var(--khaki);">' +
-        aE.exp.pts.toFixed(1) +
+        __dinoNum(aE.exp.pts, 1) +
         ' pts</span></div><div>&bull; <strong>Formación reglada (títulos):</strong> ' +
         aE.titulos.desc +
         ' &rarr; <span style="color:var(--khaki);">' +
-        aE.titulos.pts.toFixed(1) +
+        __dinoNum(aE.titulos.pts, 1) +
         ' pts</span></div><div>&bull; <strong>Cursos admisibles (&ge;20h):</strong> ' +
         aE.numCursos +
-        ' curso(s) (&times;0.5) &rarr; <span style="color:var(--khaki);">' +
-        aE.otrosPts.toFixed(1) +
+        ' curso(s) (&times;0,5) &rarr; <span style="color:var(--khaki);">' +
+        __dinoNum(aE.otrosPts, 1) +
         ' pts</span></div></div></div>';
     });
     b2.innerHTML = a7;
@@ -7908,9 +7908,9 @@ function __dinoEsc(v) {
         'Vista 3D &middot; Instantánea <strong>' +
         l.slot +
         '</strong> &middot; Rotación: Azimut ' +
-        (yaw * 57.3).toFixed(0) +
+        __dinoNum((yaw * 57.3), 0) +
         '° | Elevación ' +
-        (pitch * 57.3).toFixed(0) +
+        __dinoNum((pitch * 57.3), 0) +
         '°';
     }
   };
@@ -8226,11 +8226,11 @@ function __dinoEsc(v) {
           '):</strong> <span style="color:' +
           (bL ? 'var(--danger)' : 'var(--lime)') +
           ';font-weight:700;">' +
-          cg.toFixed(1) +
+          __dinoNum(cg, 1) +
           '%</span> vs <span style="color:' +
           (cf ? 'var(--danger)' : 'var(--lime)') +
           ';font-weight:700;">' +
-          ch.toFixed(1) +
+          __dinoNum(ch, 1) +
           '%</span>';
       if (Y)
         Y.textContent =
@@ -8240,11 +8240,11 @@ function __dinoEsc(v) {
           '). Supervivencia: ' +
           aU +
           ' ' +
-          cg.toFixed(1) +
+          __dinoNum(cg, 1) +
           '% vs ' +
           aV +
           ' ' +
-          ch.toFixed(1) +
+          __dinoNum(ch, 1) +
           '%.';
       f.fillStyle = '#8a9478';
       f.font = _rn(13 * z) + 'px sans-serif';
@@ -8255,11 +8255,11 @@ function __dinoEsc(v) {
           ' (Supervivencia ' +
           aU +
           ': ' +
-          cg.toFixed(1) +
+          __dinoNum(cg, 1) +
           '% · ' +
           aV +
           ': ' +
-          ch.toFixed(1) +
+          __dinoNum(ch, 1) +
           '%).',
         w / 2,
         h / 2,
@@ -8289,20 +8289,20 @@ function __dinoEsc(v) {
         '–' +
         af +
         'a]:</strong> &middot; <strong>Solapamiento Weitzman (OVL):</strong> <span style="color:var(--cyan);font-weight:700;">' +
-        (dE * 100).toFixed(1) +
+        __dinoNum((dE * 100), 1) +
         '%</span> &middot; <strong>Distancia Variación Total (½‖Δf‖₁):</strong> <span style="color:var(--warn);font-weight:700;">' +
-        (f7 * 100).toFixed(1) +
+        __dinoNum((f7 * 100), 1) +
         '%</span> (∫|Δf|=' +
-        dF.toFixed(3) +
+        __dinoNum(dF, 3) +
         ') &middot; <strong>ΔMedia:</strong> <strong style="color:' +
         (dG <= 0 ? 'var(--lime)' : 'var(--danger)') +
         ';">' +
         (dG >= 0 ? '+' : '') +
-        dG.toFixed(2) +
+        __dinoNum(dG, 2) +
         ' a</strong> &middot; <strong>Supervivencia:</strong> <span style="color:var(--lime);">' +
-        cg.toFixed(1) +
+        __dinoNum(cg, 1) +
         '% vs ' +
-        ch.toFixed(1) +
+        __dinoNum(ch, 1) +
         '%</span>';
     }
     var F = 70 * z,
@@ -8350,9 +8350,9 @@ function __dinoEsc(v) {
         ' | Barras verdes: ' +
         dq +
         '. OVL=' +
-        (dE * 100).toFixed(1) +
+        __dinoNum((dE * 100), 1) +
         '% · TV=' +
-        (f7 * 100).toFixed(1) +
+        __dinoNum((f7 * 100), 1) +
         '%.';
     }
   }
@@ -8628,17 +8628,17 @@ function __dinoEsc(v) {
         '<p class="error">Objetivo no alcanzable en el dominio actual (' +
         cat +
         ').</p><p>El escenario activo permite edades acotadas entre <strong>' +
-        R.toFixed(3) +
+        __dinoNum(R, 3) +
         '</strong> y <strong>' +
-        T.toFixed(3) +
+        __dinoNum(T, 3) +
         ' años</strong> (lineal sin recorte: ' +
-        ar.toFixed(3) +
+        __dinoNum(ar, 3) +
         ' a ' +
-        as.toFixed(3) +
+        __dinoNum(as, 3) +
         ' a; rango de política vs ref.: [' +
-        G.minT.toFixed(3) +
+        __dinoNum(G.minT, 3) +
         'a, +' +
-        G.maxT.toFixed(3) +
+        __dinoNum(G.maxT, 3) +
         'a]), sujeto a límites legales [' +
         c.min +
         ', ' +
@@ -8665,9 +8665,9 @@ function __dinoEsc(v) {
         '<p class="error">Objetivo no alcanzable en el dominio actual (' +
         cat +
         ').</p><p>El escenario activo permite entre <strong>' +
-        R.toFixed(3) +
+        __dinoNum(R, 3) +
         '</strong> y <strong>' +
-        T.toFixed(3) +
+        __dinoNum(T, 3) +
         ' años</strong>.</p><button type="button" onclick="discardLabRecipe()">Volver a explorar</button>';
       return;
     }
@@ -8694,7 +8694,7 @@ function __dinoEsc(v) {
       '<p class="pill">' +
       (ac <= 0.0001
         ? 'Exacto dentro de tolerancia (≤10⁻⁴)'
-        : 'Aproximación discreta en rejilla (residuo: ' + ac.toFixed(4) + ' a)') +
+        : 'Aproximación discreta en rejilla (residuo: ' + __dinoNum(ac, 4) + ' a)') +
       '</p>' +
       bK +
       bL +
@@ -8704,22 +8704,22 @@ function __dinoEsc(v) {
         '<tr><td>' +
         bJ[i] +
         '</td><td>' +
-        l[i] +
+        String(l[i]).replace('.', ',') +
         '</td><td>' +
-        now[i] +
+        String(now[i]).replace('.', ',') +
         '</td><td><strong>' +
-        v +
+        String(v).replace('.', ',') +
         '</strong></td></tr>';
     });
     h +=
       '</tbody></table><p>Objetivo: <strong>' +
-      desired.toFixed(4) +
+      __dinoNum(desired, 4) +
       ' años</strong> · Continuo QP: ' +
-      bI.toFixed(4) +
+      __dinoNum(bI, 4) +
       ' a · Discreto en rejilla: <strong>' +
-      aM.toFixed(4) +
+      __dinoNum(aM, 4) +
       ' a</strong> (residuo efectivo ' +
-      ac.toFixed(6) +
+      __dinoNum(ac, 6) +
       ' a).</p><button class="primary" type="button" onclick="applyLabRecipe()">Aplicar receta</button><button type="button" onclick="discardLabRecipe()">Descartar</button><p id="recipePostMsg" role="status"></p>';
     L.innerHTML = h;
   };
@@ -8769,9 +8769,9 @@ function __dinoEsc(v) {
       'Receta aplicada sobre el escenario activo (' +
       (y <= 1e-4 ? 'exacta en tolerancia' : 'aproximación discreta') +
       '): ' +
-      age.toFixed(4) +
+      __dinoNum(age, 4) +
       ' años. Residuo efectivo frente a objetivo: ' +
-      y.toFixed(4) +
+      __dinoNum(y, 4) +
       ' años.';
     $('btnUndoRecipe').hidden = false;
     $('btnUndoRecipe').style.display = 'inline-block';
@@ -8819,14 +8819,14 @@ function __dinoEsc(v) {
         '): c = [' +
         u
           .map(function (x) {
-            return (x >= 0 ? '+' : '') + x.toFixed(4);
+            return (x >= 0 ? '+' : '') + __dinoNum(x, 4);
           })
           .join(', ') +
         '] &middot; Alcance máx. desde centro: <strong>&plusmn;' +
-        bP.toFixed(3) +
+        __dinoNum(bP, 3) +
         ' años</strong>.' +
         (S().lockNonSigAcad
-          ? ' <span style="color:var(--cyan);">[Acad. bloqueado en ' + au[1].toFixed(1) + '×]</span>'
+          ? ' <span style="color:var(--cyan);">[Acad. bloqueado en ' + __dinoNum(au[1], 1) + '×]</span>'
           : '') +
         (au[0] > 25
           ? ' <span style="color:var(--warn);font-weight:700;">[Tope &gt;25 pts: Escenario hipotético fuera de BOE]</span>'
