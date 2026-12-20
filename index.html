@@ -369,7 +369,7 @@
   <div class="mas-body">
     <label class="ent-sw" for="hypToggle"><input type="checkbox" id="hypToggle"/><span>Probar por encima del tope vigente:</span> <strong id="hypBadgeLabel">+25% fuera de norma</strong></label>
     <div class="mc-card" id="monteCarloCard">
-      <h2>Proyección hasta 15 años · Motor MonteCarlo (bootstrap de residuos reales) <span class="mc-pill">iteraciones ajustables</span></h2>
+      <h2>Proyección hasta 15 años · Motor Monte Carlo (bootstrap de residuos reales) <span class="mc-pill">iteraciones ajustables</span></h2>
       <div class="empty-state" id="mcEmptyState">
         <h3>Examina la incertidumbre del caso</h3>
         <p id="mcEmptyText">Guarda el caso actual como escenario y después ejecuta Monte Carlo.</p>
@@ -455,7 +455,7 @@
           </div>
         </div>
         <div id="mcThetaGroup" style="display:none;background:rgba(0,0,0,0.25);border:1px solid var(--border,#3a4833);border-radius:6px;padding:6px 12px;margin-bottom:8px;align-items:center;gap:10px;">
-          <label for="mcTargetTheta" style="font-size:0.75rem;color:var(--khaki,#d6d58e);font-weight:600;">Edad objetivo (θ en años):</label><input id="mcTargetTheta" max="65" min="18" step="0.5" style="width:70px;padding:3px 6px;border-radius:4px;background:#151a12;border:1px solid var(--border,#3a4833);color:#fff;font-size:0.8rem;" type="number" value="45"/><span style="font-size:0.75rem;color:var(--muted,#94a3b8);">Probabilidad entre rutas válidas dentro del modelo P(Edad ≤ θ)</span>
+          <label for="mcTargetTheta" style="font-size:0.75rem;color:var(--khaki,#d6d58e);font-weight:600;">Edad objetivo (θ en años):</label><input id="mcTargetTheta" max="58" min="18" step="0.5" style="width:70px;padding:3px 6px;border-radius:4px;background:#151a12;border:1px solid var(--border,#3a4833);color:#fff;font-size:0.8rem;" type="number" value="45"/><span style="font-size:0.75rem;color:var(--muted,#94a3b8);">Probabilidad entre rutas válidas dentro del modelo P(Edad ≤ θ)</span>
         </div>
         <canvas height="380" id="chartMonteCarlo" width="900"></canvas>
         <div class="mc-legend" id="mcLegend2D">
@@ -465,7 +465,7 @@
           <div>
             <span><span class="swatch" style="background:#a3e635;"></span>Instantánea A</span><span><span class="swatch" style="background:#f59e0b;"></span>Instantánea B</span><span><span class="swatch" style="background:#38bdf8;"></span>Referencia BOE (C)</span><span style="color:var(--muted);margin-left:10px;font-size:0.75rem;">♆ Arrastra el lienzo para girar la vista 3D</span>
           </div>
-          <button class="btn-doc-header" onclick="window.resetMC3DAngle()" style="padding:3px 8px;font-size:0.75rem;" type="button">↺ Restablecer vista 3D</button>
+          <span class="mc3d-ctl" style="display:inline-flex;flex-wrap:wrap;gap:6px;"><button class="btn-doc-header" id="mc3dIzq" onclick="window.rotateMC3D(-15,0)" style="padding:3px 8px;font-size:0.75rem;" type="button" aria-label="Girar la vista 3D 15 grados a la izquierda">◀ −15°</button><button class="btn-doc-header" id="mc3dDer" onclick="window.rotateMC3D(15,0)" style="padding:3px 8px;font-size:0.75rem;" type="button" aria-label="Girar la vista 3D 15 grados a la derecha">▶ +15°</button><button class="btn-doc-header" id="mc3dSube" onclick="window.rotateMC3D(0,10)" style="padding:3px 8px;font-size:0.75rem;" type="button" aria-label="Elevar la vista 3D">▲ Elevar</button><button class="btn-doc-header" id="mc3dBaja" onclick="window.rotateMC3D(0,-10)" style="padding:3px 8px;font-size:0.75rem;" type="button" aria-label="Bajar la vista 3D">▼ Bajar</button><button class="btn-doc-header" onclick="window.resetMC3DAngle()" style="padding:3px 8px;font-size:0.75rem;" type="button">↺ Restablecer vista 3D</button></span>
         </div>
         <div class="mc-multi-legend" id="mcMultiLegend">
         </div>
@@ -552,7 +552,7 @@
             <summary style="cursor:pointer;font-size:0.75rem;font-weight:700;color:var(--dim);">Herramientas avanzadas del aspirante (Vida media, Equidad, Simulador real)</summary>
             <div class="card hyp-only sec-card" id="halfLifeCard">
               <div style="font-size:0.75rem;font-weight:700;color:var(--danger);margin-bottom:6px;">
-                Decaimiento temporal académico (vida media)
+                Decaimiento temporal académico (vida media; hipótesis exploratoria)
               </div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
                 <span class="ref-lbl" style="width:130px;">Decaimiento:</span><input id="halfLife" max="5" min="0" step="1" style="flex:1;" type="range" value="0"/><span id="val-halfLife" style="font-size:0.75rem;font-weight:700;width:70px;text-align:right;">0</span>
@@ -813,7 +813,7 @@
   </div>
 </div>
 </div>
-        <div class="dino-tab-pane" id="paneAspDraft" style="display:none;"><div class="card draft-placeholder-card"><h2>Tu borrador de solicitud (0/10)</h2><p>Aquí podrás ordenar hasta 10 plazas preferentes de la convocatoria de 2026 y preparar tu lista para imprimir.</p><button type="button" class="primary" id="btnDraftToCat">Ir al Catálogo 2023-2026</button></div></div>
+        <div class="dino-tab-pane" id="paneAspDraft" style="display:none;"><div class="card draft-placeholder-card"><h2>Tu borrador de solicitud (0/10)</h2><p>Aquí podrás ordenar hasta 10 plazas preferentes de la convocatoria de 2026 y preparar tu lista para imprimir.</p><button type="button" class="primary" id="btnDraftToCat">Ir al Catálogo de 2026</button></div></div>
     </div>
     <dialog aria-labelledby="docModalTitle" class="doc-dialog" id="docModal">
 <div class="doc-dialog-header">
@@ -829,7 +829,7 @@
 <div class="doc-dialog-body" id="docDialogBody">
   <section class="doc-section" id="docSecMetodo">
     <h3>1. Método de cálculo y motores analíticos</h3>
-    <p>Modelo compartido de DINOSAURIO 3.0: edad sin recorte = regresión del perfil + 0,020505·(topeExp−25) − 0,53496·(factorAcad−1) + 0,19776·(factorServicio−1). Se aplican después los límites del modelo. Las sensibilidades de política son supuestos ilustrativos heredados, no efectos causales estimados. La receta y los resultados usan esta misma función.</p>
+    <p>Modelo compartido de DINOSAURIO 3.0: edad sin recorte = regresión del perfil + cExp·(topeExp−25) + cAcad·(factorAcad−1) + cServ·(factorServicio−1). Con los coeficientes contraídos por defecto, (cExp, cAcad, cServ) vale (0,020648, −0,510232, 0,238733) en Ejércitos y (0,024703, 0,192457, 1,403045) en Comunes; con los heredados (OLS de Ejércitos), (0,020505, −0,53496, 0,19776). Se aplican después los límites del modelo. Las sensibilidades de política son supuestos ilustrativos heredados, no efectos causales estimados. La receta y los resultados usan esta misma función.</p>
     <h4>Modelo jerárquico bayesiano y contracción (τ=80)</h4>
     <p>Estima la edad esperada a partir de méritos declarados mediante regresión jerárquica con coeficientes por apartado y por categoría de vacante (Oficial/Suboficial/Tropa en <em>Ejércitos</em>, y <em>Cuerpos Comunes</em> aparte). El coeficiente final de cada grupo es una media ponderada entre su propio coeficiente OLS y el coeficiente global agregado:</p>
     <p style="text-align:center;font-family:monospace;background:rgba(0,0,0,0.25);padding:6px;border-radius:4px;"> β<sub>grupo</sub> = λ·β<sub>grupo,OLS</sub> + (1 − λ)·β<sub>global</sub>  con  λ = n<sub>grupo</sub> / (n<sub>grupo</sub> + τ)  (τ = 80) </p>
@@ -852,9 +852,9 @@
     </table>
     <p>La contracción bayesiana desplaza la magnitud final de los coeficientes del modelo, pero no altera la significancia original del modelo OLS.</p>
     <h4>Motor Monte Carlo estocástico (15 años)</h4>
-    <p>Proyección dinámica temporal: <code>Edad<sub>t+1</sub> = Edad<sub>t</sub> + deriva + (shock / σ<sub>grupo</sub>)·σ<sub>shock</sub></code>. El shock remuestrea con reemplazo (bootstrap real) residuos empíricos de la regresión, preservando su asimetría observada. Con 15.000 iteraciones la desviación de P10/P90 entre ejecuciones es de solo ±0,04 años. Las rutas que rebasan las cotas legales son absorbidas definitivamente (NaN permanente).</p>
+    <p>Proyección dinámica temporal: <code>Edad<sub>t+1</sub> = Edad<sub>t</sub> + deriva + (shock / σ<sub>grupo</sub>)·σ<sub>shock</sub></code>. El shock remuestrea con reemplazo (bootstrap real) residuos empíricos de la regresión, preservando su asimetría observada. La semilla es fija: repetir la simulación con los mismos datos da el mismo resultado. Entre 50.000 y 150.000 iteraciones, el P10 y el P90 del año 10 varían menos de 0,02 años (medido con el perfil de referencia de Oficiales). Las rutas que rebasan las cotas legales son absorbidas definitivamente (NaN permanente).</p>
     <h4>Optimizador cuadrático de mínima perturbación (Pareto QP)</h4>
-    <p>Resuelve el problema cuadrático exacto: <code>min ½ Σ d<sub>i</sub>²</code> sujeto a <code>c<sup>T</sup>d = Δ<sub>target</sub></code> bajo límites de caja: Experiencia [−10, +10], Factor Académico [−0,5, +0,5], Factor Servicio [−1,0, +1,0]. Enumeración analítica exhaustiva de los 27 estados posibles. Objetivos con Δ &lt; −0,6703 a se declaran formalmente inalcanzables con discrepancia &gt;10<sup>−4</sup>.</p>
+    <p>Resuelve el problema cuadrático exacto: <code>min ½ Σ d<sub>i</sub>²</code> sujeto a <code>c<sup>T</sup>d = Δ<sub>target</sub></code> bajo límites de caja: Experiencia [−10, +10], Factor Académico [−0,5, +0,5], Factor Servicio [−1,0, +1,0]. Enumeración analítica exhaustiva de los 27 estados posibles. Los objetivos por debajo del máximo rejuvenecimiento del grupo (−0,7003 años en Ejércitos y −1,7463 en Comunes con los coeficientes por defecto) se declaran formalmente inalcanzables con discrepancia &gt;10<sup>−4</sup>.</p>
     <h4>Métricas de área y distorsión de igualdad</h4>
     <p>El área bajo la curva es una integral trapezoidal sobre los 6 bloques (unidad: pts·bloque). El ajuste <em>Proporcional</em> preserva la estructura relativa entre apartados; el modo <em>Uniforme</em> suma/resta deltas absolutos iguales, calculándose la <em>Distorsión de igualdad</em> como la diferencia porcentual entre méritos &lt;4 pts y ≥4 pts tras el ajuste.</p>
     <h4>Auditoría de calibración: edad, residuos y constantes</h4>
@@ -866,7 +866,7 @@
     <p>La reforma entra como un desplazamiento de esa edad de ingreso. <strong>No modifica los coeficientes del predictor.</strong> El panel muestra el rejuvenecimiento neto de la plantilla frente a la inercia, el porcentaje del cambio absorbido, el peso del stock original y la vida media de reemplazo (T½). Muestra también la dispersión de las edades (mediana y percentiles P10, P25, P75 y P90, que se dibujan como bandas del gráfico) y siete validaciones (V1-V7). La V7 es una <em>retrospectiva 2016-2025</em> del ET: con las plazas convocadas reales y la <em>h</em> por defecto, el modelo reproduce las diez existencias observadas con una desviación máxima del 4,3 %.</p>
     <p>La reforma puede tener un Δ distinto para Tierra, Armada y Aire que para Cuerpos Comunes, porque los coeficientes de Comunes son otros.</p>
     <h4>Años de servicio esperados</h4>
-    <p>Para una persona que se incorpora con edad <em>a</em>, límite <em>L</em> y otras bajas anuales <em>h</em>: años esperados = (1 − (1 − h)<sup>n</sup>) / h, con n = ⌊L − a⌋ (n si h = 0). Con h = 10 %, entrar a 43,4 años da 8,33 años de servicio esperados y entrar a 40,9 da 8,78: <strong>rejuvenecer la entrada 2,5 años añade solo ≈ 0,45 años de servicio</strong> porque las otras bajas dominan. Es un resultado ilustrativo que depende de <em>h</em>, no una conclusión.</p>
+    <p>Para una persona que se incorpora con edad <em>a</em>, límite <em>L</em> y otras bajas anuales <em>h</em>: años esperados = (1 − (1 − h)<sup>n</sup>) / h, con n = ⌊L − a⌋ (n si h = 0). Con L = 61 y h = 7 % (el valor calibrado), entrar a 43,4 años da 10,13 años de servicio esperados y entrar a 40,9 da 10,94: <strong>rejuvenecer la entrada 2,5 años añade solo ≈ 0,81 años de servicio</strong> porque las otras bajas dominan. Con h = 10 % serían 8,33 y 8,78, una ganancia de ≈ 0,45 años. Es un resultado ilustrativo que depende de <em>h</em>, no una conclusión.</p>
     <h4>Dual del optimizador</h4>
     <p>El Pareto QP fija un objetivo de edad y minimiza la distorsión; el dual (vista Optimización) fija una cota de intervención sobre las tres reglas y maximiza el desplazamiento. Usa las sensibilidades vigentes del Laboratorio, por grupo y según su modo de coeficientes.</p>
     <p>Con los coeficientes contraídos por defecto, el máximo rejuvenecimiento con solo las cotas por regla es −0,7003 años en Ejércitos y −1,7463 en Comunes (−1,6501 con el factor académico bloqueado). Con los coeficientes heredados (OLS de Ejércitos) es −0,6703, el límite histórico de la vista de Optimización. Con presupuesto L2, el coste del primal para el desplazamiento óptimo coincide con el presupuesto (dualidad exacta).</p>
@@ -896,7 +896,7 @@
       <li>BOE-A-2022-17188 (Convocatoria 2022).</li>
       <li><strong>BOE-A-2023-21320 (2023):</strong> 300 plazas ofertadas.</li>
       <li><strong>BOE-A-2024-22160 (2024):</strong> 350 plazas ofertadas.</li>
-      <li><strong>BOE 2025 (2025):</strong> 400 plazas ofertadas.</li>
+      <li><strong>BOE-A-2025-21242 (2025):</strong> 400 plazas ofertadas.</li>
       <li><strong>BOE-A-2026-20614 (2026):</strong> 500 plazas ofertadas (distribuidas en 440 códigos/registros de vacante).</li>
     </ul>
     <h4>Méritos que el BOE no desglosa</h4>
@@ -4374,7 +4374,7 @@ function __dinoEsc(v) {
       label.textContent = 'Sin instantáneas seleccionadas';
       af.disabled = true;
       J.className = 'mc-status';
-      J.textContent = 'Marca al menos un snapshot (A, B o Ref. BOE) guardado arriba para poder simular.';
+      J.textContent = 'Guarda una instantánea (A, B o referencia BOE) arriba para poder simular.';
       return;
     }
     var at = [],
@@ -4401,7 +4401,7 @@ function __dinoEsc(v) {
     J.textContent =
       'Listo para simular ' +
       at.length +
-      ' snapshot(s) con ' +
+      (at.length === 1 ? ' instantánea con ' : ' instantáneas con ') +
       _g('mcIterations').value +
       ' iteraciones: ' +
       at.join(', ') +
@@ -4436,7 +4436,7 @@ function __dinoEsc(v) {
     var J = _g('mcStatus');
     af.disabled = true;
     J.className = 'mc-status';
-    J.textContent = 'Ejecutando simulación MonteCarlo (' + bM + ' iteraciones) para ' + au.length + ' snapshot(s)...';
+    J.textContent = 'Ejecutando simulación Monte Carlo (' + bM + ' iteraciones) para ' + au.length + (au.length === 1 ? ' instantánea...' : ' instantáneas...');
     setTimeout(function () {
       try {
         var aE = bM;
@@ -4481,11 +4481,11 @@ function __dinoEsc(v) {
         J.textContent =
           'Completado: ' +
           l.length +
-          ' snapshot(s) simulado(s) (' +
+          (l.length === 1 ? ' instantánea simulada (' : ' instantáneas simuladas (') +
           cJ +
           '), ' +
           aE +
-          ' iteraciones cada uno (' +
+          ' iteraciones cada una (' +
           __dinoNum(a6, 0) +
           ' ms).' +
           (a8 ? ' Deriva empírica 2023-2025 activa (n=373/350/400, ver aviso: solo 3 puntos anuales).' : '');
@@ -4583,7 +4583,7 @@ function __dinoEsc(v) {
     if (!lastProjections || !lastProjections.length) {
       aJ.style.display = 'block';
       bW.textContent =
-        'Ejecuta primero una simulación MonteCarlo arriba (botón "Simular / Actualizar") con al menos un snapshot activo.';
+        'Ejecuta primero una simulación Monte Carlo arriba (botón «Ejecutar simulación») con al menos una instantánea activa.';
       return;
     }
     cP();
@@ -5266,6 +5266,11 @@ function __dinoEsc(v) {
     _W.addEventListener('touchmove', onMove, { passive: true });
     _W.addEventListener('touchend', onEnd, { passive: true });
   }
+  function rotateMC3D(dYaw, dPitch) {
+    bh += dYaw;
+    ah = Math.max(-80, Math.min(80, ah + dPitch));
+    refreshMCVisualization();
+  }
   function resetMC3DAngle() {
     ah = 25;
     bh = -35;
@@ -5313,6 +5318,10 @@ function __dinoEsc(v) {
     }
   });
   _W.resetMC3DAngle = resetMC3DAngle;
+  _W.rotateMC3D = rotateMC3D;
+  _W.getMC3DAngle = function () {
+    return { yaw: bh, pitch: ah };
+  };
   _W.refreshMCVisualization = refreshMCVisualization;
   _W.drawMC3DView = drawMC3DView;
   _W.runMC = runMC;
@@ -6490,7 +6499,7 @@ function __dinoEsc(v) {
         (aa === 'solo_exp'
           ? 'Solo Experiencia'
           : aa === 'l1'
-            ? 'L1, mínimo de apartados'
+            ? 'Mínimo de apartados'
             : 'Mínima perturbación cuadrática L2 normalizada') +
         '</div><div>&bull; <strong>Objetivo solicitado:</strong> <span style="color:var(--danger);font-weight:700;">' +
         __dinoNum(A, 2) +
@@ -6532,7 +6541,7 @@ function __dinoEsc(v) {
       (aa === 'solo_exp'
         ? 'Solo Experiencia · ' + cat
         : aa === 'l1'
-          ? 'L1 (' + (K.cardinality || 1) + ' apartados) · ' + cat
+          ? 'Mínimo de apartados (' + (K.cardinality || 1) + ') · ' + cat
           : 'L2 · ' + cat) +
       ')</h3><div style="font-size:0.78rem;color:var(--text);line-height:1.6;margin-bottom:12px;"><div>&bull; <strong>Tope experiencia civil:</strong> <span style="color:var(--khaki);font-weight:700;">' +
       aA +
@@ -15518,7 +15527,7 @@ function renderDraft() {
     ? '<span class="as-n" style="margin:0 4px">¿Vaciar ' + items.length + ' plazas?</span><button type="button" id="btnDCf" style="border-color:var(--danger);color:var(--danger)">Confirmar</button><button type="button" id="btnDCa">Cancelar</button>'
     : '<button type="button" id="btnDCl"' + (items.length ? '' : ' disabled') + '>Vaciar borrador</button>';
   var body = !items.length
-    ? '<div style="text-align:center;padding:24px 12px"><p class="as-n">Todavía no has añadido plazas de 2026.</p><button type="button" class="as-p" id="btnDraftToCat">Ir al Catálogo 2023-2026</button></div>'
+    ? '<div style="text-align:center;padding:24px 12px"><p class="as-n">Todavía no has añadido plazas de 2026.</p><button type="button" class="as-p" id="btnDraftToCat">Ir al Catálogo de 2026</button></div>'
     : items.map(function (it, idx) {
         var r = it.row, tit = r ? (esc(r[1]) + ' · ' + esc(r[3]) + ' (' + esc(r[4]) + (r[4] === 1 ? ' plaza)' : ' plazas)')) : 'Plaza 2026';
         var sub = r ? (esc(r[6]) + ' · ' + esc(r[7]) + ' · Años: ' + esc(it.years.join(', '))) : 'Consulta el catálogo para ver el detalle.';
