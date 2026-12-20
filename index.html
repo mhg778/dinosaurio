@@ -335,7 +335,7 @@
       </div>
       <canvas aria-label="Comparación de edad de referencia y escenario" height="160" id="chartAgeEffect" role="img" width="780"></canvas>
       <div class="bayes-note" style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span><strong>Puntos activos en edad (7 ítems):</strong><strong id="kpi-puntos-causales" style="color:var(--cyan);">16,0</strong> pts · <strong>Descriptivos (8 ítems):</strong><span id="kpi-puntos-descriptivos">5,5</span> pts · <span style="opacity:.85;">Total simple: <span id="kpi-puntos-norm">21,5</span> pts</span></span><span id="clampStatusNote" style="color:var(--lime);font-weight:700;">Dominio interior (sin recorte clamp)</span>
+        <span><strong>Puntos activos en edad (7 ítems):</strong> <strong id="kpi-puntos-causales" style="color:var(--cyan);">16,0</strong> pts · <strong>Descriptivos (8 ítems):</strong> <span id="kpi-puntos-descriptivos">5,5</span> pts</span><span id="clampStatusNote" style="color:var(--lime);font-weight:700;">Dominio interior (sin recorte)</span>
       </div>
       <details class="fold-panel" style="margin:8px 0;">
         <summary>Diagnóstico de calibración, contracción bayesiana (λ) y límites del modelo</summary>
@@ -369,7 +369,7 @@
   <div class="mas-body">
     <label class="ent-sw" for="hypToggle"><input type="checkbox" id="hypToggle"/><span>Probar por encima del tope vigente:</span> <strong id="hypBadgeLabel">+25% fuera de norma</strong></label>
     <div class="mc-card" id="monteCarloCard">
-      <h2>Proyección hasta 15 años · Motor MonteCarlo (bootstrap de residuos reales) <span class="mc-pill">iteraciones ajustables (50.000–150.000)</span></h2>
+      <h2>Proyección hasta 15 años · Motor MonteCarlo (bootstrap de residuos reales) <span class="mc-pill">iteraciones ajustables</span></h2>
       <div class="empty-state" id="mcEmptyState">
         <h3>Examina la incertidumbre del caso</h3>
         <p id="mcEmptyText">Guarda el caso actual como escenario y después ejecuta Monte Carlo.</p>
@@ -833,7 +833,7 @@
     <h4>Modelo jerárquico bayesiano y contracción (τ=80)</h4>
     <p>Estima la edad esperada a partir de méritos declarados mediante regresión jerárquica con coeficientes por apartado y por categoría de vacante (Oficial/Suboficial/Tropa en <em>Ejércitos</em>, y <em>Cuerpos Comunes</em> aparte). El coeficiente final de cada grupo es una media ponderada entre su propio coeficiente OLS y el coeficiente global agregado:</p>
     <p style="text-align:center;font-family:monospace;background:rgba(0,0,0,0.25);padding:6px;border-radius:4px;"> β<sub>grupo</sub> = λ·β<sub>grupo,OLS</sub> + (1 − λ)·β<sub>global</sub>  con  λ = n<sub>grupo</sub> / (n<sub>grupo</sub> + τ)  (τ = 80) </p>
-    <p>En <strong>Ejércitos</strong> (n=769) la contracción es leve (λ≈0,91) por su mayor tamaño muestral. En <strong>Cuerpos Comunes</strong> (n=354) la contracción es mayor (λ≈0,82) para mitigar el sobreajuste frente a muestras pequeñas. Dispersión muestral exacta de los vectores de residuos: std≈7,00796 años (Ejércitos, n=769) y std≈6,06656 años (Comunes, n=354). Escribe <code>dinosaurioDebug()</code> en consola (F12) para inspeccionar coeficientes y límites en vivo.</p>
+    <p>En <strong>Ejércitos</strong> (n=769) la contracción es leve (λ≈0,91) por su mayor tamaño muestral. En <strong>Cuerpos Comunes</strong> (n=354) la contracción es mayor (λ≈0,82) para mitigar el sobreajuste frente a muestras pequeñas. Dispersión muestral de los residuos: std≈7,01 años en Ejércitos y std≈6,07 en Comunes. Escribe <code>dinosaurioDebug()</code> en consola (F12) para inspeccionar coeficientes y límites en vivo.</p>
     <h4>Coeficientes OLS y validación bootstrap al 95 % (5.000 remuestreos)</h4>
     <table class="doc-table">
       <thead>
@@ -850,9 +850,9 @@
         </tr>
       </tbody>
     </table>
-    <p>La compresión bayesiana desplaza la magnitud final de los coeficientes del modelo, pero no altera la significancia original del modelo OLS.</p>
+    <p>La contracción bayesiana desplaza la magnitud final de los coeficientes del modelo, pero no altera la significancia original del modelo OLS.</p>
     <h4>Motor Monte Carlo estocástico (15 años)</h4>
-    <p>Proyección dinámica temporal: <code>Edad<sub>t+1</sub> = Edad<sub>t</sub> + deriva + (shock / σ<sub>grupo</sub>)·σ<sub>shock</sub></code>. El shock remuestrea con reemplazo (bootstrap real) residuos empíricos de la regresión (769 en Ejércitos, 354 en Comunes), preservando su asimetría observada. Con 15.000 iteraciones la desviación de P10/P90 entre ejecuciones es de solo ±0,04 años. Las rutas que rebasan las cotas legales son absorbidas definitivamente (NaN permanente).</p>
+    <p>Proyección dinámica temporal: <code>Edad<sub>t+1</sub> = Edad<sub>t</sub> + deriva + (shock / σ<sub>grupo</sub>)·σ<sub>shock</sub></code>. El shock remuestrea con reemplazo (bootstrap real) residuos empíricos de la regresión, preservando su asimetría observada. Con 15.000 iteraciones la desviación de P10/P90 entre ejecuciones es de solo ±0,04 años. Las rutas que rebasan las cotas legales son absorbidas definitivamente (NaN permanente).</p>
     <h4>Optimizador cuadrático de mínima perturbación (Pareto QP)</h4>
     <p>Resuelve el problema cuadrático exacto: <code>min ½ Σ d<sub>i</sub>²</code> sujeto a <code>c<sup>T</sup>d = Δ<sub>target</sub></code> bajo límites de caja: Experiencia [−10, +10], Factor Académico [−0,5, +0,5], Factor Servicio [−1,0, +1,0]. Enumeración analítica exhaustiva de los 27 estados posibles. Objetivos con Δ &lt; −0,6703 a se declaran formalmente inalcanzables con discrepancia &gt;10<sup>−4</sup>.</p>
     <h4>Métricas de área y distorsión de igualdad</h4>
@@ -885,7 +885,7 @@
   <section class="doc-section" id="docSecFuentes" style="display:none;">
     <h3>2. Catálogo de plazas y fuentes normativas</h3>
     <h4>Catálogo oficial consolidado (2023-2026)</h4>
-    <p>Base de datos completa con <strong>1.550 plazas oficiales</strong> publicadas en el BOE, distribuidas en <strong>1.238 registros</strong> (combinación año+código BOE, 1.550 plazas totales ofertadas):</p>
+    <p>Base de datos completa con <strong>1.550 plazas oficiales</strong> publicadas en el BOE, en <strong>1.238 registros</strong> (uno por año y código BOE):</p>
     <ul>
       <li><strong>Oficiales:</strong> 869 plazas (Grado, Máster, Licenciatura, Ingeniería o Arquitectura).</li>
       <li><strong>Suboficiales:</strong> 388 plazas (Técnico Superior FP, CFGS o Bachillerato).</li>
@@ -913,7 +913,7 @@
   <section class="doc-section" id="docSecSupuestos" style="display:none;">
     <div id="mcEmpiricalNote" class="mc-empirical-doc-note">
       <h4>Deriva empírica 2023–2025: alcance y limitaciones</h4>
-      <p>Ejércitos: −0,98 años/año · Cuerpos Comunes: +0,74 años/año, estimados por regresión OLS sobre solo 3 convocatorias (n=373+350+400 clasificados reales, fechas de nacimiento verificadas). Con solo 3 puntos anuales la pendiente no tiene respaldo estadístico robusto: en Ejércitos el patrón ni siquiera es monótono (baja 2023→2024, sube 2024→2025). Trátalo como orientativo, no como un hecho estadístico. Al activarlo, cada snapshot usa la deriva de su propia categoría y la deriva manual de arriba se ignora.</p>
+      <p>Ejércitos: −0,98 años/año · Cuerpos Comunes: +0,74 años/año, estimados por regresión OLS sobre solo 3 convocatorias (n=373+350+400 clasificados reales). Con solo 3 puntos anuales la pendiente no tiene respaldo estadístico robusto: en Ejércitos el patrón ni siquiera es monótono (baja 2023→2024, sube 2024→2025). Trátalo como orientativo, no como un hecho estadístico. Al activarlo, cada snapshot usa la deriva de su propia categoría y la deriva manual de arriba se ignora.</p>
     </div>
     <h3>3. Supuestos, alcance y limitaciones</h3>
     <h4>Los resultados no son vinculantes</h4>
@@ -943,7 +943,7 @@
     <h4>Límites de la validación con la convocatoria 2026</h4>
     <p>La línea base tiene <strong>3 convocatorias</strong> (2023-2025, con el mismo baremo; 4 con 2026): solo hay dos diferencias interanuales, de modo que la variabilidad entre años está muy mal estimada y no se presenta un p-valor. La media de edad de los admitidos osciló entre 43,7 y 45,0 años entre convocatorias (amplitud de 1,3 años con el baremo constante). Con ese mismo baremo, el intervalo bootstrap por personas excluyó el cero en 12 de 27 comparaciones ensayadas, porque no recoge la variación entre años. <strong>No se afirma ratificación por la mera dirección del cambio</strong>: se informa de la magnitud, de su intervalo y de su comparación con esa variación.</p>
     <p>Sobre quién solicita y quién entra (<span class="ev-badge ev-obs">Observado</span> y <span class="ev-badge ev-rec">Reconstruido</span>), la vista de Optimización y oferta resume los listados oficiales de 2023-2025, clasificados y no clasificados. Incluye recuentos y edades medias, calculadas a la fecha de firma de cada resolución. En 2025, las 400 personas clasificadas tienen una edad media de 44,2 años y las 1.089 no clasificadas, de 41,4. Es una descripción: la diferencia mezcla baremo, tamaño de la oferta y perfil de quien solicita, y no se atribuye al baremo. Las cifras se generan fuera de la aplicación con <code>tools/agregar_listados.py</code>, que solo escribe agregados (sin ningún dato que identifique a personas) y no publica edades de grupos con menos de 5 personas.</p>
-    <p>La herramienta usa una cifra de −0,05 años (unos 18 días) para el efecto de el nuevo baremo de experiencia. Es un rejuvenecimiento <strong>simulado</strong> de la edad media de los seleccionados: no es un descenso observado en 2026 ni un coeficiente del predictor. Resume un análisis externo (herramienta B3) que aplicó el baremo 2026 a las solicitudes históricas de 2023-2025, con las capacidades observadas de cada vacante. Los listados no desglosan experiencia y formación, así que el análisis sorteó entre los tramos compatibles de cada solicitud. Las medianas anuales citadas son −0,034 (2023), −0,074 (2024) y −0,044 (2025), con P5-P95 de −0,23 a +0,10. El rango reproducido es este: con el script original (b3_cotas.py) y un lector propio de los listados salen las tres medianas (−0,0344, −0,0735 y −0,0442), el rango de −0,07 a −0,03 y P5-P95 de −0,23 a +0,10. El −0,05 coincide con la media de las tres (−0,0507), pero el script no lo calcula y no se ha confirmado que esa fuera la regla.</p>
+    <p>La herramienta usa una cifra de −0,05 años (unos 18 días) para el efecto del nuevo baremo de experiencia. Es un rejuvenecimiento <strong>simulado</strong> de la edad media de los seleccionados: no es un descenso observado en 2026 ni un coeficiente del predictor. Resume un análisis externo (herramienta B3) que aplicó el baremo 2026 a las solicitudes históricas de 2023-2025, con las capacidades observadas de cada vacante. Los listados no desglosan experiencia y formación, así que el análisis sorteó entre los tramos compatibles de cada solicitud. El rango reproducido es este: con el script original (b3_cotas.py) y un lector propio de los listados salen las medianas de −0,0344 (2023), −0,0735 (2024) y −0,0442 (2025), el rango de −0,07 a −0,03 y P5-P95 de −0,23 a +0,10. El −0,05 coincide con la media de las tres (−0,0507), pero el script no lo calcula y no se ha confirmado que esa fuera la regla.</p>
     <p>Con los listados oficiales, B3 reproduce las tres convocatorias. Un sorteo propio uniforme entre tramos da en 2025 de −0,045 a −0,048, en 2024 de −0,082 a −0,086 y en 2023 −0,096 (con supuestos propios sobre las anomalías de ese año); otros sorteos dan otras cifras. No es un resultado validado: sirve como orden de magnitud, mucho menor que la variación interanual.</p>
     <p>Dos factores confunden el efecto del baremo. El primero es la repesca (14 % → 19 % → 25 % del cupo): sus admitidos son más jóvenes (diferencia bruta de edad media frente a las plazas originales: −2,0 años en Ejércitos y −6,9 en Comunes), pero esa diferencia compara vacantes distintas y no es el efecto de la repesca. El segundo es la oferta de 2026, que es mayor (500 plazas).</p>
   </section>
@@ -2864,6 +2864,8 @@ function __dinoEsc(v) {
       if (dE) {
         dE.textContent = (d > 0 ? '+' : '') + __dinoNum(d, 2);
         dE.className = 'delta-tag ' + (!aX ? 'zero' : d >= 0 ? 'plus' : 'minus');
+        dE.style.display = aX ? '' : 'none';
+        if (rE && rE.parentNode) rE.parentNode.style.display = aX ? '' : 'none';
       }
       if (aX) aj++;
       var lC = $d('lever-card-' + f.id);
@@ -2886,7 +2888,7 @@ function __dinoEsc(v) {
       var el = _g('subtotal-bloque' + (i + 1));
       if (el) el.textContent = __dinoNum((hypMode ? gH[g] : gN[g]) || 0, 2) + ' pts';
     });
-    _g('kpi-puntos-norm').textContent = __dinoNum(hypMode ? z.totalHyp : z.totalNorm, 2);
+    
     _g('kpi-puntos-hyp').textContent = __dinoNum(z.totalHyp, 2);
     var cu = $d('kpi-puntos-causales'),
       cw = $d('kpi-puntos-descriptivos');
@@ -2902,7 +2904,7 @@ function __dinoEsc(v) {
     var aH = $d('clampStatusNote');
     if (aH) {
       if (activeDet.clampState === 'interior') {
-        aH.textContent = 'Dominio interior (sin recorte: ' + __dinoNum(activeDet.unclampedAge, 2) + ' años)';
+        aH.textContent = 'Dominio interior (sin recorte)';
         aH.style.color = 'var(--lime)';
       } else {
         aH.textContent =
@@ -12706,7 +12708,7 @@ function renderEfecto(P, c) {
   var otra = clave === 'medida' ? 'tope' : 'medida', d = deltasDe(otra), el = $('faContraste');
   if (!el) return;
   var alt = compareVariables(P, { ej: st.ej, retDrop: st.retDrop, cupoBoost: st.cupoBoost, deltaEj: d.ej, deltaCC: d.cc, L: currentL(P) }).baremo;
-  var cifras = ': edad media a ' + c.horizonte + ' años <strong class="fa-m">' + fmt(alt.edadMedia, 2) + '</strong> (' + fmtS(alt.deltaEdad, 2) + ') · servicio útil <strong class="fa-m">' + fmt(alt.servicioUtil, 2) + '</strong> (' + fmtS(alt.deltaServicio, 2) + ').';
+  var cifras = ': edad media a ' + c.horizonte + ' años <strong class="fa-m">' + fmt(alt.edadMedia, 2) + '</strong>' + dlt(alt.deltaEdad) + ' · servicio útil <strong class="fa-m">' + fmt(alt.servicioUtil, 2) + '</strong>' + dlt(alt.deltaServicio) + '.';
   el.innerHTML = otra === 'medida'
     ? '<span class="ev-badge ev-sup">Supuesto</span> Con la cifra del baremo 2026 (rango reproducido; ' + fmtS(m.central, 2) + ' años)' + cifras + ' Su intervalo, de ' + fmtS(m.p5, 2) + ' a ' + fmtS(m.p95, 2) + ', incluye el cero.'
     : '<span class="ev-badge ev-sup">Supuesto</span> Para comparar, con el tope del modelo' + cifras;
@@ -12729,9 +12731,10 @@ function currentL(P) {
   return c === 'tropa' ? (P.Lmt + P.Ldelta) : (P.Lof + P.Ldelta);
 }
 
+function dlt(x) { return Math.abs(x) < 0.005 ? '' : ' (' + fmtS(x, 2) + ')'; }
 function rowsHtml(sc, H) {
-  var dE = ' <span class="' + (sc.deltaEdad <= -0.01 ? 'fa-ok' : (sc.deltaEdad > 0.01 ? 'fa-w' : '')) + '">(' + fmtS(sc.deltaEdad, 2) + ')</span>';
-  var dS = ' <span class="' + (sc.deltaServicio >= 0.01 ? 'fa-ok' : '') + '">(' + fmtS(sc.deltaServicio, 2) + ')</span>';
+  var dE = Math.abs(sc.deltaEdad) < 0.005 ? '' : ' <span class="' + (sc.deltaEdad <= -0.01 ? 'fa-ok' : (sc.deltaEdad > 0.01 ? 'fa-w' : '')) + '">(' + fmtS(sc.deltaEdad, 2) + ')</span>';
+  var dS = Math.abs(sc.deltaServicio) < 0.005 ? '' : ' <span class="' + (sc.deltaServicio >= 0.01 ? 'fa-ok' : '') + '">(' + fmtS(sc.deltaServicio, 2) + ')</span>';
   var items = [
     ['Edad media de la plantilla (en ' + H + ' años)', fmt(sc.edadMedia, 2) + ' años' + dE],
     ['Años de servicio útil por ingreso', fmt(sc.servicioUtil, 2) + ' años' + dS],
@@ -12789,7 +12792,7 @@ function renderTables(R, sel) {
     vw.innerHTML = '<table><thead><tr><th>Código</th><th>Comprobación</th><th class="num">Modelo</th><th class="num">Referencia</th><th>Estado</th></tr></thead><tbody>' +
       R.validaciones.map(function (v) {
         var dec = v.id === 'V4' ? 6 : ((v.id === 'V2' || v.id === 'V3' || v.id === 'V6') ? 0 : 2);
-        return '<tr><td><strong>' + esc(v.id) + '</strong></td><td>' + esc(v.nombre) + '</td><td class="num fa-m">' + fmt(v.valor, dec) + '</td><td class="num fa-m">' + fmt(v.ref, v.id === 'V4' ? 0 : 1) + '</td><td>' + (v.estado === 'ok' ? 'OK' : (v.estado === 'error' ? 'Error' : 'Aviso')) + '</td></tr>';
+        return '<tr><td><strong>' + esc(v.id) + '</strong></td><td>' + esc(v.nombre) + '</td><td class="num fa-m">' + fmt(v.valor, dec) + '</td><td class="num fa-m">' + fmt(v.ref, (dec === 0 || v.id === 'V4') ? 0 : 1) + '</td><td>' + (v.estado === 'ok' ? 'OK' : (v.estado === 'error' ? 'Error' : 'Aviso')) + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
   var rw = $('faRW');
@@ -12884,7 +12887,7 @@ function renderTitular(R) {
   var cab = 'A ' + (R.base.anios[i] - R.base.anios[0]) + ' años (' + R.base.anios[i] + '), ';
   var html = Math.abs(d) < 0.005
     ? cab + 'los cambios activos no modifican la edad media de la plantilla (' + fmt(b.edadMedia, 2) + ' años)' + ambito + '.'
-    : cab + 'la edad media de la plantilla ' + (d < 0 ? 'baja' : 'sube') + ' de ' + fmt(b.edadMedia, 2) + ' a ' + fmt(f.edadMedia, 2) + ' años (' + fmtS(d, 2) + ') con la reforma' + ambito + '. La plantilla es de ' + pers(b.stock) + ' personas sin reforma y de ' + pers(f.stock) + ' con ella.';
+    : cab + 'la edad media de la plantilla ' + (d < 0 ? 'baja' : 'sube') + ' de ' + fmt(b.edadMedia, 2) + ' a ' + fmt(f.edadMedia, 2) + ' años con la reforma' + ambito + '. La plantilla es de ' + pers(b.stock) + ' personas sin reforma y de ' + pers(f.stock) + ' con ella.';
   html += ' <span class="ev-badge ev-pro">Proyectado</span>';
   if (el.innerHTML !== html) el.innerHTML = html;
 }
@@ -13448,9 +13451,9 @@ function render(c) {
   if (!$('faEscCard') || !c) return;
   ultimaComp = c;
   var s = actual(), r = calcular(s), e = r.escenario;
-  $('faEscTxtB').textContent = 'Cambiar el baremo (' + FA().efectos[s.efecto.clave].toLowerCase() + ': ' + fmtS(s.efecto.ej, 2) + ' / ' + fmtS(s.efecto.cc, 2) + ' años)';
-  $('faEscTxtR').textContent = 'Reducir otras bajas (' + fmt(c.hBase * 100, 1) + ' → ' + fmt(c.hNew * 100, 1) + ' %)';
-  $('faEscTxtC').textContent = 'Aumentar el cupo (+' + Math.round(c.cupoBoost) + ' %)';
+  $('faEscTxtB').textContent = 'Cambiar el baremo (' + FA().efectos[s.efecto.clave].toLowerCase() + ')';
+  $('faEscTxtR').textContent = 'Reducir otras bajas';
+  $('faEscTxtC').textContent = 'Aumentar el cupo';
   $('faEscRes').innerHTML = FA().rowsHtml(e, c.horizonte);
 
   var usados = [['baremo', c.baremo], ['bajas', c.bajas], ['cupo', c.cupo]].filter(function (x) { return inc[x[0]]; });
@@ -14096,18 +14099,21 @@ function renderCurve() {
   if (box) {
     box.innerHTML = [['Joven · 4 años', 4], ['Medio · 9 años', 9], ['Veterano · 18 años', 18]].map(function (p) {
       var pc = evalCurve(p[1], cur.pts), pb = evalCurve(p[1], base), df = pc - pb;
-      return '<div class="ent-pb"><div class="ent-pl">' + p[0] + '</div><div class="ent-pv">' + fmt(pc, 1) + ' pts <span class="' + (df > 0.01 ? 'ent-ok' : (df < -0.01 ? 'ent-w' : 'ent-d')) + '">(' + fmtS(df, 1) + ' frente a 2025)</span></div></div>';
+      return '<div class="ent-pb"><div class="ent-pl">' + p[0] + '</div><div class="ent-pv">' + fmt(pc, 1) + ' pts' + (Math.abs(df) < 0.05 ? '' : ' <span class="' + (df > 0.01 ? 'ent-ok' : 'ent-w') + '">(' + fmtS(df, 1) + ' frente a 2025)</span>') + '</div></div>';
     }).join('');
   }
   var imp = computeCurveImpact(cur.pts), sum = $('expCurveSummary');
   var tit = $('entTitular'), tira = $('entradaStrip');
   if (!tit && tira) { tit = D.createElement('p'); tit.id = 'entTitular'; tit.className = 'dino-titular'; tit.setAttribute('aria-live', 'polite'); tira.parentNode.insertBefore(tit, tira.nextSibling); }
   if (tit) {
-    var edad = Math.abs(imp.deltaEj) < 0.005 ? 'no varía en Ejércitos' : (imp.deltaEj > 0 ? 'sube ' : 'baja ') + fmt(Math.abs(imp.deltaEj), 2) + ' años en Ejércitos';
+    var eJ = imp.deltaEj, eC = imp.deltaCC, cero = function (x) { return Math.abs(x) < 0.005; }, verbo = function (x) { return x > 0 ? 'sube ' : 'baja '; }, edad;
+    if (cero(eJ) && cero(eC)) edad = 'no varía en Ejércitos ni en Cuerpos Comunes';
+    else if (!cero(eJ) && !cero(eC) && (eJ > 0) === (eC > 0)) edad = verbo(eJ) + fmt(Math.abs(eJ), 2) + ' años en Ejércitos y ' + fmt(Math.abs(eC), 2) + ' en Cuerpos Comunes';
+    else edad = (cero(eJ) ? 'no varía' : verbo(eJ) + fmt(Math.abs(eJ), 2) + ' años') + ' en Ejércitos y ' + (cero(eC) ? 'no varía' : verbo(eC) + fmt(Math.abs(eC), 2) + ' años') + ' en Cuerpos Comunes';
     var tx = (Math.abs(imp.diffBOE) < 0.005 ? 'La tabla coincide con el baremo 2025: no cambia la puntuación ni la edad de ingreso.' : 'Con esta tabla, un aspirante medio ' + (imp.diffBOE > 0 ? 'suma ' : 'resta ') + fmt(Math.abs(imp.diffBOE), 2) + ' puntos frente al baremo 2025 y la edad media de ingreso ' + edad + '.') + ' <span class="ev-badge ev-sup">Supuesto</span>';
     if (tit.innerHTML !== tx) tit.innerHTML = tx;
   }
-  if (sum) sum.innerHTML = 'Efecto medio con distribución supuesta de experiencia <span class="ev-badge ev-sup">Supuesto</span>: <strong class="ent-m">' + fmtS(imp.diffBOE, 2) + ' pts</strong> (Ejércitos <strong class="ent-m">' + fmtS(imp.deltaEj, 2) + ' años</strong> · Cuerpos Comunes <strong class="ent-m">' + fmtS(imp.deltaCC, 2) + ' años</strong>). Para el baremo 2026 se cita además un efecto mecánico sobre los solicitantes de 2023-2025 de entre <strong class="ent-m">−0,07 y −0,03 años</strong>, con el rango reproducido <span class="ev-badge ev-sup">Supuesto</span>.';
+  if (sum) sum.innerHTML = 'Para el baremo 2026 se cita un efecto mecánico sobre los solicitantes de 2023-2025 de entre <strong class="ent-m">−0,07 y −0,03 años</strong>, con el rango reproducido <span class="ev-badge ev-sup">Supuesto</span>.';
 }
 
 function applyCurveToFuerzaActiva() {
@@ -15399,7 +15405,7 @@ function menuExportar(pref) {
 function renderBaremo() {
   var b = getBaremo();
   if ($('aspScore26')) $('aspScore26').textContent = fmt(b.e26.total, 1) + ' / 50';
-  if ($('aspScoreDiff')) $('aspScoreDiff').textContent = fmtS(b.diff, 1) + ' pts frente a 2025 (' + fmt(b.e25.total, 1) + ')';
+  if ($('aspScoreDiff')) $('aspScoreDiff').textContent = (Math.abs(b.diff) < 0.05 ? 'Igual con el baremo 2025' : 'Con el baremo 2025: ' + fmt(b.e25.total, 1) + ' / 50');
   if ($('aspScoreTot')) $('aspScoreTot').textContent = fmt(b.tot100, 1) + ' / 100';
   if ($('aspDraftKpi')) $('aspDraftKpi').textContent = draftCodes.length + ' / 10';
   if ($('aspCurNote')) {
@@ -15412,7 +15418,7 @@ function renderBaremo() {
   var listEl = $('aspAltList'), cnt = $('aspAltCnt'); if (!listEl) return;
   if (!W.DINO_CATALOG_READY || !W.RAW_CATALOG || !W.RAW_CATALOG.length) { listEl.innerHTML = '<p class="as-n">Cargando convocatoria 2026…</p>'; return; }
   var rec = recomendar(b);
-  if (cnt) cnt.textContent = rec.total + ' vacantes compatibles en 2026';
+  if (cnt) cnt.textContent = rec.total + (rec.total === 1 ? ' vacante' : ' vacantes');
   if (!rec.total) { listEl.innerHTML = '<p class="as-n">No hay vacantes en 2026 con esos filtros. Cambia área o zona para ampliar resultados.</p>'; return; }
   function tarjeta(v, n) {
     var r = v.r, cod = String(r[2]), inD = DINO_DRAFT.has(cod), m = rowMeta(r), comunes = String(r[1]).indexOf('Comunes') >= 0, extra = '';
@@ -15422,7 +15428,7 @@ function renderBaremo() {
       por = por.concat(v.motivos);
       extra = '<div class="as-n as-why"><strong>Por qué aparece:</strong> ' + esc(por.length ? por.join('; ') + '.' : 'cumple los filtros; ninguna regla de perfil la adelanta.') + '</div>' +
         '<div class="as-n">Área: ' + esc(sinPunto(r[5])) + ' · Códigos de experiencia: ' + esc(sinPunto(r[8])) + ' · de formación: ' + esc(sinPunto(r[9])) + '</div>' +
-        '<div class="as-n">Convocada en: ' + esc(aniosConPlazas(r)) + '</div>';
+        (m.years.length > 1 ? '<div class="as-n">Convocada en: ' + esc(aniosConPlazas(r)) + '</div>' : '');
     }
     return '<div class="as-it' + (n ? ' as-rec' : '') + '"' + (n ? ' data-rec="' + n + '"' : '') + '><div class="as-it-t"><div>' + (n ? '<span class="as-tag">Recomendada ' + n + '</span> ' : '') + '<strong class="as-m" style="color:#b4e86c">' + esc(cod) + '</strong> · <strong>' + esc(r[1]) + '</strong> · ' + esc(r[3]) + ' (' + esc(r[4]) + (r[4] === 1 ? ' plaza)' : ' plazas)') + (m.reused ? ' <span class="as-w">Código reutilizado</span>' : '') + '</div>' +
       '<span class="as-n" style="margin:0">' + esc(m.years.join(', ')) + ' (' + m.years.length + '/4)</span></div>' +
@@ -15512,7 +15518,7 @@ function renderDraft() {
     ? '<span class="as-n" style="margin:0 4px">¿Vaciar ' + items.length + ' plazas?</span><button type="button" id="btnDCf" style="border-color:var(--danger);color:var(--danger)">Confirmar</button><button type="button" id="btnDCa">Cancelar</button>'
     : '<button type="button" id="btnDCl"' + (items.length ? '' : ' disabled') + '>Vaciar borrador</button>';
   var body = !items.length
-    ? '<div style="text-align:center;padding:24px 12px"><p class="as-n">Todavía no has añadido plazas de 2026 (máximo 10 según la base 7.1.f).</p><button type="button" class="as-p" id="btnDraftToCat">Ir al Catálogo 2023-2026</button></div>'
+    ? '<div style="text-align:center;padding:24px 12px"><p class="as-n">Todavía no has añadido plazas de 2026.</p><button type="button" class="as-p" id="btnDraftToCat">Ir al Catálogo 2023-2026</button></div>'
     : items.map(function (it, idx) {
         var r = it.row, tit = r ? (esc(r[1]) + ' · ' + esc(r[3]) + ' (' + esc(r[4]) + (r[4] === 1 ? ' plaza)' : ' plazas)')) : 'Plaza 2026';
         var sub = r ? (esc(r[6]) + ' · ' + esc(r[7]) + ' · Años: ' + esc(it.years.join(', '))) : 'Consulta el catálogo para ver el detalle.';
@@ -15590,10 +15596,7 @@ if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); el
 var W = window, D = document;
 var GLOBOS = [
   {"k":"e0","buscar":{"sel":".display-box","texto":"Edad de referencia"},"texto":"Edad que el modelo calcula para el perfil de referencia: el punto de partida. No es la edad media de una promoción.","icono":true},
-  {"k":"es","buscar":{"sel":".display-box","texto":"Edad del escenario"},"texto":"Edad que resulta con los cambios que has hecho. Si no has tocado nada, es igual que la de referencia.","icono":true},
-  {"k":"delta","buscar":{"sel":".display-box","texto":"Desplazamiento"},"texto":"Diferencia entre las dos edades (Eₛ − E₀). Si es negativa, la edad baja; si es positiva, sube. «a» significa años.","icono":true},
-  {"k":"contador","buscar":{"id":"leverCounter"},"texto":"Cuenta cuántos controles has movido respecto a la referencia."},
-  {"k":"solo","buscar":{"sel":"button","texto":"Solo cambios","exacto":true},"texto":"Muestra únicamente los controles que has movido, para ver de un vistazo qué has cambiado."},
+  {"k":"delta","buscar":{"sel":".display-box","texto":"Desplazamiento"},"texto":"Cambio de la edad respecto a la referencia: si es negativo, rejuvenece. «a» significa años.","icono":true},
   {"k":"base","buscar":{"sel":"button","texto":"Base modelo","exacto":false},"texto":"Carga el perfil de calibración del modelo para el grupo elegido (43,49 años en Oficiales) y lo fija como referencia."},
   {"k":"vincular","buscar":{"id":"chkLinkExpBOE","ancla":"label"},"texto":"Si lo marcas, la herramienta convierte los años de experiencia que escribas en puntos del deslizador con el baremo elegido (2023–2025 o 2026).","icono":true},
   {"k":"anios","buscar":{"id":"inputExpYearsBOE"},"texto":"Años de experiencia civil afín. Con 7 años: 10 puntos del baremo con el marco 2023–2025 y 15 con el de 2026."},
@@ -15615,17 +15618,12 @@ var GLOBOS = [
   {"k":"s-tope","buscar":{"sel":"label","texto":"Tope experiencia civil","en":"tabPaneObservatory"},"texto":"Máximo de puntos que puede dar la experiencia civil (hoy 25). Bajarlo rejuvenece un poco; es una sensibilidad ilustrativa.","icono":false},
   {"k":"s-acad","buscar":{"sel":"label","texto":"Ponderación méritos académicos","en":"tabPaneObservatory"},"texto":"Multiplica el peso de los méritos académicos (1× = baremo actual). Subirlo baja la edad.","icono":false},
   {"k":"s-serv","buscar":{"sel":"label","texto":"Ponderación servicio previo","en":"tabPaneObservatory"},"texto":"Multiplica el peso del servicio previo (1× = baremo actual). Subirlo sube la edad.","icono":false},
-  {"k":"c-anio","buscar":{"sel":"label","texto":"Año BOE","en":"tabPaneCatalog"},"texto":"Convocatoria de la que quieres ver las plazas.","icono":true},
-  {"k":"c-ej","buscar":{"sel":"label","texto":"Ejército / Cuerpo","en":"tabPaneCatalog"},"texto":"Ejército o cuerpo al que pertenece la plaza.","icono":false},
-  {"k":"c-cat","buscar":{"sel":"label","texto":"Categoría","en":"tabPaneCatalog"},"texto":"Categoría de la plaza: oficial, suboficial o tropa y marinería.","icono":false},
   {"k":"c-busca","buscar":{"sel":"label","texto":"Búsqueda en Cometido","en":"tabPaneCatalog"},"texto":"Escribe una palabra del cometido, la unidad o los requisitos.","icono":false},
   {"k":"c-plazas","buscar":{"id":"kpiCatPlazas"},"texto":"Suma de las plazas ofertadas en los registros que cumplen el filtro.","icono":false},
   {"k":"c-registros","buscar":{"id":"kpiCatCodigos"},"texto":"Número de registros año + código que cumplen el filtro. Un mismo código puede repetirse en varios años.","icono":false},
   {"k":"c-ficha","buscar":{"sel":"button","texto":"Ficha","en":"tabPaneCatalog","exacto":false},"texto":"Detalle de la plaza: requisitos, méritos y el historial de uso de su código."},
-  {"k":"c-pag","buscar":{"id":"catPagInfo"},"texto":"Se ven 12 registros por página; usa Anterior y Siguiente.","icono":false},
   {"k":"p-obj","buscar":{"sel":"label","texto":"Objetivo de desplazamiento","en":"tabPaneOraculo"},"texto":"Cuánto quieres que cambie la edad estimada respecto a la referencia (negativo = más joven). Solo se ofrecen objetivos que las variables pueden alcanzar.","icono":true},
   {"k":"p-crit","buscar":{"sel":"label","texto":"Criterio para repartir el cambio","en":"tabPaneOraculo"},"texto":"Cómo repartir el esfuerzo entre las variables: menor perturbación total, tocar solo la experiencia civil o tocar el menor número de apartados.","icono":false},
-  {"k":"p-aplicar","buscar":{"sel":"button","texto":"Aplicar y comprobar","en":"tabPaneOraculo","exacto":false},"texto":"Mueve los deslizadores del Laboratorio a la receta propuesta y comprueba el resultado."},
   {"k":"p-dscore","buscar":{"sel":"label","texto":"Puntuación de mérito específico","en":"tabPaneOraculo"},"texto":"Puntos de mérito específico que quieres descomponer (el máximo del baremo es 50).","icono":true},
   {"k":"p-dmarco","buscar":{"sel":"label","texto":"Marco de convocatoria","en":"tabPaneOraculo"},"texto":"Baremo con el que se descompone la puntuación: el de 2026 o el de 2023–2025.","icono":false},
   {"k":"p-resolver","buscar":{"sel":"button","texto":"Buscar combinaciones","en":"tabPaneOraculo","exacto":false},"texto":"Lista las combinaciones de experiencia, titulación y cursos que producen esa puntuación."},
@@ -15815,11 +15813,8 @@ var TIPS = {
   modeAspBtn: { t: 'Simulador de concurso: calcula tu puntuación, consulta el catálogo y prepara tu borrador.', s: 0 },
   dinoShareBtn: { t: 'Copia un enlace con tus parámetros actuales codificados en la dirección URL.', s: 0 },
   dinoAyudaTop: { t: 'Abre la ayuda de esta vista y el tutorial ilustrado paso a paso.', s: 0 },
-  enterPlanBtn: { t: 'Abre el Laboratorio para analizar edad de ingreso, plantilla completa y años de servicio útil.', s: 1 },
-  enterAspBtn: { t: 'Abre el Simulador para calcular tu baremo 2026, consultar el catálogo y montar tu borrador.', s: 1 },
-  portalTutorialBtn: { t: 'Abre el tutorial ilustrado paso a paso.', s: 1 },
   faEjSel: { t: 'Elige las Fuerzas Armadas al completo (2.989 efectivos en 2025) o un ejército concreto.', s: 1 },
-  faHorSel: { t: 'Número de años proyectados desde el cierre oficial de 2025 (5, 10 o 15 años).', s: 1 },
+  faHorSel: { t: 'Número de años proyectados desde el cierre oficial de 2025.', s: 1 },
   faRetSl: { t: 'Reduce la tasa anual de otras bajas no debidas a la edad (sin renovación o voluntarias; parámetro h).', s: 2 },
   faCupSl: { t: 'Multiplica las plazas convocadas al año respecto a la oferta de 2026.', s: 2 },
   faEscB: { t: 'Mete en el escenario combinado la cifra elegida en «Efecto del baremo».', s: 2 },
@@ -15827,7 +15822,6 @@ var TIPS = {
   faEscC: { t: 'Mete en el escenario combinado el aumento de cupo de la columna 3.', s: 2 },
   faEscNombre: { t: 'Nombre del escenario. Si ya existe, al guardar se actualiza.', s: 2 },
   faEscGuardar: { t: 'Guarda en este navegador los cambios marcados, los supuestos y el cupo futuro. Hasta 6 escenarios.', s: 2 },
-  faEscUndo: { t: 'Deshace el último guardado o borrado.', s: 2 },
   'm2-coste-unit': { t: 'Coste unitario supuesto de formación inicial (€). Déjalo vacío para no mostrar importes.', s: 2 },
   faBtnMatlab: { t: 'Descarga un guion reproducible (.m) con las series anuales, bajas separadas y matrices de edad.', s: 5 },
   faBtnPdf: { t: 'Genera el informe ejecutivo A4 en blanco y negro listo para imprimir o guardar en PDF.', s: 5 },
@@ -15980,12 +15974,12 @@ var HELP = {
   },
   'plan-fuerza': {
     t: 'Ayuda · Plantilla y retorno',
-    f: ['¿Qué mueve más la edad media y los años útiles de la plantilla completa?', 'Laboratorio · Plantilla y retorno', '3 minutos', 'No predice bajas voluntarias reales: el 7 % anual es un supuesto calibrado con 2016-2025.'],
+    f: ['¿Qué mueve más la edad media y los años útiles de la plantilla completa?', 'Laboratorio · Plantilla y retorno', '3 minutos', 'No predice las bajas voluntarias reales.'],
     ok: ['«Con los supuestos actuales, reducir otras bajas anuales aporta más años útiles por ingreso que tocar solo el baremo.»', '«Las bajas por límite legal de edad (61 y 58 años) y las otras bajas se calculan siempre por separado.»'],
     no: [['«Si cambiamos el baremo hoy, la plantilla rejuvenecerá al año siguiente.»', 'El personal ya activo envejece un año cada año; la reforma tarda años en desplazar la media total.'],
          ['«Las bajas voluntarias serán exactamente del 7 %.»', 'El 7 % es un supuesto calibrado frente a la serie oficial del Ejército de Tierra 2016-2025.']],
     q: [['¿Cuánto cambio de baremo supone la columna 1?', 'El que elijas en «Efecto del baremo». Se abre con el tope del modelo (−0,70 años de entrada en Ejércitos y −1,75 en Cuerpos Comunes), que es un máximo, no una propuesta. Las otras opciones son la cifra del baremo 2026 (−0,05 años), tu tabla de experiencia o una cifra tuya.'],
-        ['¿Qué significa la línea del baremo 2026 bajo la columna 1?', 'El mismo cálculo con −0,05 años, unos 18 días menos en la edad media de los seleccionados. Sale de un análisis externo que aplicó el baremo 2026 a las solicitudes de 2023-2025, con medianas anuales de −0,03, −0,07 y −0,04. Es una simulación, no un descenso observado, y su intervalo, de −0,23 a +0,10, incluye el cero. El método y sus límites están en Documentación.'],
+        ['¿Qué significa la línea del baremo 2026 bajo la columna 1?', 'El mismo cálculo con −0,05 años, unos 18 días menos en la edad media de los seleccionados. Sale de un análisis externo que aplicó el baremo 2026 a las solicitudes de 2023-2025. Es una simulación, no un descenso observado, y su intervalo, de −0,23 a +0,10, incluye el cero. El método y sus límites están en Documentación.'],
         ['¿Por qué cambiar el baremo mueve tan despacio la edad de la plantilla?', 'Por la inercia del personal ya en plantilla (2.989 efectivos en 2025): el baremo solo modifica las nuevas incorporaciones.'],
         ['¿Cómo junto varios cambios a la vez?', 'En «Escenario combinado», bajo las tres columnas: marca baremo, bajas y cupo. Se simulan juntos, así que el resultado no tiene por qué ser la suma de las columnas; la línea de debajo muestra ambas cifras.'],
         ['¿Qué guarda un escenario?', 'Los cambios marcados con sus cifras, los supuestos y el cupo futuro. No guarda resultados: se recalculan con lo que tengas elegido en ejército, horizonte y categoría. Quedan solo en este navegador, no viajan en el enlace compartido y se pierden si borras los datos del navegador.'],
@@ -16045,7 +16039,7 @@ var HELP = {
     f: ['¿Cómo ordeno mis hasta 10 preferencias de 2026 para llevarlas listas a la solicitud?', 'Simulador · Tu borrador (N/10)', '2 minutos', 'No presenta la solicitud oficial en la sede electrónica.'],
     ok: ['«Mi lista ordenada de hasta 10 códigos queda guardada en este navegador y lista para copiar o imprimir en PDF.»'],
     no: [['«Al guardar el borrador mi solicitud queda registrada.»', 'Es una herramienta personal de preparación; debes introducir los códigos en la sede oficial.']],
-    q: [['No me deja añadir una plaza número 11', 'La base 7.1.f fija un tope máximo de 10 plazas por solicitud. Quita una plaza antes de añadir otra.'],
+    q: [['No me deja añadir una plaza número 11', 'La base 7.1.f fija un tope de 10 plazas por solicitud. Quita una plaza antes de añadir otra.'],
         ['¿Cómo exporto mi borrador?', '«Exportar», junto a «Imprimir borrador (PDF)», descarga un resumen en Markdown o una hoja de cálculo (.xlsx) con tu perfil, tu puntuación, las vacantes compatibles y las plazas del borrador en orden.']]
   }
 };
@@ -16054,7 +16048,6 @@ function buildTutorialSteps(mode) {
   if (mode === 'asp') {
     var b = W.DINO_ASP_API && W.DINO_ASP_API.getBaremoState ? W.DINO_ASP_API.getBaremoState() : null;
     var s26 = b ? fmt(b.e26.total, 1) : '21,0', s25 = b ? fmt(b.e25.total, 1) : '16,0';
-    var df = b ? ((b.diff >= 0 ? '+' : '−') + fmt(Math.abs(b.diff), 1)) : '+5,0';
     var yrs = b ? b.yrs : 7, nD = W.DINO_DRAFT ? W.DINO_DRAFT.getCodes().length : 0;
     return [
       {
@@ -16063,9 +16056,9 @@ function buildTutorialSteps(mode) {
           SV.R(14, 34, 170, 86, '#142234', '#2c4054', 1, 7) + SV.T(24, 51, 'Experiencia: ' + yrs + ' años', 10, '#e6eff9', 'start', '700') +
           SV.T(24, 68, 'Titulación adicional + Cursos', 9, '#a9bed4') + SV.hi(18, 38, 162, 36) + SV.cal(1, 174, 42) +
           SV.R(196, 34, 170, 86, '#142234', '#9fb36a', 1.5, 7) + SV.T(206, 51, 'Mérito específico 2026', 9, '#a9bed4', 'start', '600') +
-          SV.T(206, 80, s26 + ' / 50', 22, '#b4e86c', 'start', '800') + SV.T(206, 100, df + ' pts frente a 2025 (' + s25 + ')', 9, '#e6eff9') + SV.cal(2, 356, 42) +
+          SV.T(206, 80, s26 + ' / 50', 22, '#b4e86c', 'start', '800') + SV.T(206, 100, 'Con el baremo 2025: ' + s25, 9, '#e6eff9') + SV.cal(2, 356, 42) +
           SV.bubble(132, 'Recuerda el tope en cursos:', 'Cuentan como máximo 8 cursos afines (4,0 puntos).')),
-        cap: '<p>Introduce experiencia, titulación adicional y cursos en <b>Tu puntuación y destinos</b> (<b>①</b>). Ahora mismo sumas <b>' + s26 + ' de 50 puntos</b> (<b>②</b>), una diferencia de <b>' + df + ' puntos</b> frente al baremo de 2025.</p><p class="a3-nota">Abre el desplegable inferior si quieres estimar también tu nota total sobre 100.</p>'
+        cap: '<p>Introduce experiencia, titulación adicional y cursos en <b>Tu puntuación y destinos</b> (<b>①</b>). Ahora mismo sumas <b>' + s26 + ' de 50 puntos</b> (<b>②</b>); con el baremo de 2025 serían <b>' + s25 + '</b>.</p><p class="a3-nota">Abre el desplegable inferior si quieres estimar también tu nota total sobre 100.</p>'
       },
       {
         n: 2, v: 'asp-baremo', t: 'Comprueba el historial y los códigos reutilizados',
@@ -17092,7 +17085,7 @@ function buildMode2PDFHtml(opts) {
 
   var vRows = (R.validaciones || []).map(function (v) {
     var dec = v.id === 'V4' ? 6 : ((v.id === 'V2' || v.id === 'V3' || v.id === 'V6') ? 0 : 2);
-    return '<tr><td><strong>' + esc(v.id) + '</strong></td><td>' + esc(v.nombre) + '</td><td class="num">' + fmt(v.valor, dec) + '</td><td class="num">' + fmt(v.ref, v.id === 'V4' ? 0 : 1) + '</td><td>' + (v.estado === 'ok' ? 'Conforme' : (v.estado === 'error' ? 'Error' : 'Aviso')) + '</td></tr>';
+    return '<tr><td><strong>' + esc(v.id) + '</strong></td><td>' + esc(v.nombre) + '</td><td class="num">' + fmt(v.valor, dec) + '</td><td class="num">' + fmt(v.ref, (dec === 0 || v.id === 'V4') ? 0 : 1) + '</td><td>' + (v.estado === 'ok' ? 'Conforme' : (v.estado === 'error' ? 'Error' : 'Aviso')) + '</td></tr>';
   }).join('');
 
   return '<div class="d3-pdf">' +
