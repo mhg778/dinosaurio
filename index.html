@@ -376,7 +376,7 @@
         <p id="mcEmptyText">Guarda el caso actual como escenario y después ejecuta Monte Carlo.</p>
         <button class="primary" id="btnPrepareMC" onclick="prepareCurrentCaseForMC()" type="button">Preparar caso actual</button>
       </div>
-      <p class="sub">Simulación estocástica de paseo aleatorio con bootstrap de residuos empíricos reales (de 50.000 a 150.000 rutas, reproducible por semilla mulberry32). Proyección A, B y C en abanico 2D o en cinco vistas 3D.</p>
+      <p class="sub">Simulación estocástica de paseo aleatorio con bootstrap de residuos empíricos reales (de 50.000 a 1.000.000 de rutas, reproducible por semilla mulberry32). Proyección A, B y C en abanico 2D o en cinco vistas 3D.</p>
       <div class="mc-controls">
         <div class="mc-ctrl" style="min-width:0;">
           <label>Instantáneas a proyectar (marca una o varias)</label>
@@ -390,7 +390,7 @@
           <div class="track-wrap">
             <div class="zone-base">
             </div>
-            <input id="mcIterations" max="150000" min="50000" step="5000" type="range" value="100000"/>
+            <input id="mcIterations" max="1000000" min="50000" step="5000" type="range" value="100000"/>
           </div>
           <span class="mc-val" id="val-mcIterations">100.000 iteraciones</span>
         </div>
@@ -853,7 +853,7 @@
     </table>
     <p>La contracción bayesiana desplaza la magnitud final de los coeficientes del modelo, pero no altera la significancia original del modelo OLS.</p>
     <h4>Motor Monte Carlo estocástico (15 años)</h4>
-    <p>Proyección dinámica temporal: <code>Edad<sub>t+1</sub> = Edad<sub>t</sub> + deriva + (shock / σ<sub>grupo</sub>)·σ<sub>shock</sub></code>. El shock remuestrea con reemplazo (bootstrap real) residuos empíricos de la regresión, preservando su asimetría observada. La semilla es fija: repetir la simulación con los mismos datos da el mismo resultado. Entre 50.000 y 150.000 iteraciones, el P10 y el P90 del año 10 varían menos de 0,02 años (medido con el perfil de referencia de Oficiales). Las rutas que rebasan las cotas legales quedan excluidas durante el resto de la proyección.</p>
+    <p>Proyección dinámica temporal: <code>Edad<sub>t+1</sub> = Edad<sub>t</sub> + deriva + (shock / σ<sub>grupo</sub>)·σ<sub>shock</sub></code>. El shock remuestrea con reemplazo (bootstrap real) residuos empíricos de la regresión, preservando su asimetría observada. La semilla es fija: repetir la simulación con los mismos datos da el mismo resultado. Con la semilla fija de la aplicación, el P10 y el P90 del año 10 varían menos de 0,02 años entre 50.000 y 1.000.000 de iteraciones. Con otras semillas (diez, sobre el perfil de referencia de Oficiales), esas cifras y la mediana oscilan hasta 0,08 años con 50.000 iteraciones y hasta 0,03 con 1.000.000. Cada simulación pequeña son las primeras rutas de la grande, así que un cambio gradual al subir la barra puede ser solo el promedio asentándose. Con 1.000.000 de iteraciones cada instantánea tarda unos 2 segundos y ocupa unos 100 MB (medido en el equipo de pruebas). Las rutas que rebasan las cotas legales quedan excluidas durante el resto de la proyección.</p>
     <h4>Optimizador cuadrático de mínima perturbación (Pareto QP)</h4>
     <p>Resuelve el problema cuadrático exacto: <code>min ½ Σ d<sub>i</sub>²</code> sujeto a <code>c<sup>T</sup>d = Δ<sub>target</sub></code> bajo límites de caja: Experiencia [−10, +10], Factor Académico [−0,5, +0,5], Factor Servicio [−1,0, +1,0]. Enumeración analítica exhaustiva de los 27 estados posibles. Los objetivos por debajo del máximo rejuvenecimiento del grupo (−0,7003 años en Ejércitos y −1,7463 en Comunes con los coeficientes por defecto) se declaran formalmente inalcanzables con discrepancia &gt;10<sup>−4</sup>.</p>
     <h4>Métricas de área y distorsión de igualdad</h4>
@@ -4353,7 +4353,7 @@ function __dinoEsc(v) {
             : pctJovenFromMean(n.mean, j.bounds.sigma);
         a4.textContent = __dinoNum(a5, 1) + '%';
       }
-      bL.textContent = __dinoNum(j.runtimeMs, 0) + ' ms · ' + j.nPaths + ' rutas';
+      bL.textContent = __dinoNum(j.runtimeMs, 0) + ' ms · ' + fmtN(j.nPaths) + ' rutas';
     } else {
       var cB = l.map(function (j) {
         var n = j.results[j.results.length - 1];
@@ -4442,16 +4442,18 @@ function __dinoEsc(v) {
       'Listo para simular ' +
       at.length +
       (at.length === 1 ? ' instantánea con ' : ' instantáneas con ') +
-      _g('mcIterations').value +
+      fmtN(_g('mcIterations').value) +
       ' iteraciones: ' +
       at.join(', ') +
-      '.';
+      '.' +
+      (parseInt(_g('mcIterations').value, 10) > 300000 ? ' Con tantas iteraciones cada instantánea puede tardar varios segundos y la página no responde mientras calcula.' : '');
   }
   ['A', 'B', 'C'].forEach(function (s) {
     var cb = _g('mcUse' + s);
     if (cb) cb.addEventListener('change', updateSnapLabel);
   });
   updateSnapLabel();
+  _g('mcIterations').addEventListener('input', updateSnapLabel);
 
   function runMC() {
     var ae = getActiveSlots();
@@ -4476,7 +4478,7 @@ function __dinoEsc(v) {
     var J = _g('mcStatus');
     af.disabled = true;
     J.className = 'mc-status';
-    J.textContent = 'Ejecutando simulación Monte Carlo (' + bM + ' iteraciones) para ' + au.length + (au.length === 1 ? ' instantánea...' : ' instantáneas...');
+    J.textContent = 'Ejecutando simulación Monte Carlo (' + fmtN(bM) + ' iteraciones) para ' + au.length + (au.length === 1 ? ' instantánea...' : ' instantáneas...');
     setTimeout(function () {
       try {
         var aE = bM;
@@ -4524,7 +4526,7 @@ function __dinoEsc(v) {
           (l.length === 1 ? ' instantánea simulada (' : ' instantáneas simuladas (') +
           cJ +
           '), ' +
-          aE +
+          fmtN(aE) +
           ' iteraciones cada una (' +
           __dinoNum(a6, 0) +
           ' ms).' +
@@ -4545,6 +4547,7 @@ function __dinoEsc(v) {
       }
     }, 30);
   }
+  function fmtN(n) { return Number(n).toLocaleString('es-ES', { useGrouping: 'always' }); }
   function a9(id, cK, bQ) {
     var bR = _g(id);
     var label = _g('val-' + id);
@@ -4636,7 +4639,7 @@ function __dinoEsc(v) {
     drawSpectralView(j);
     bW.textContent =
       'Relieve generado a partir de ' +
-      j.nPaths +
+      fmtN(j.nPaths) +
       ' rutas del snapshot ' +
       j.slot +
       ' (' +
@@ -4654,7 +4657,7 @@ function __dinoEsc(v) {
       drawSpectralView(j);
       _g('spectralFoot').textContent =
         'Relieve generado a partir de ' +
-        j.nPaths +
+        fmtN(j.nPaths) +
         ' rutas del snapshot ' +
         j.slot +
         ' (' +
@@ -4927,7 +4930,12 @@ function __dinoEsc(v) {
     drawWaterfall(snap);
   });
   _g('btnExportVensim').addEventListener('click', function () {
-    if (!lastProjections) return;
+    if (!lastProjections) {
+      var aviso = _g('mcStatus');
+      aviso.className = 'mc-status err';
+      aviso.textContent = 'No hay proyecciones Monte Carlo simuladas. Ejecuta la simulación antes de exportar.';
+      return;
+    }
     downloadFile('dinosaurio_proyeccion_vensim.csv', buildCSV(lastProjections), 'text/csv');
   });
 
@@ -11907,22 +11915,38 @@ function __dinoEsc(v) {
       try { W.location.hash = hash; } catch (e2) { }
     }
     var url = W.location ? W.location.href : hash;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).catch(function () { });
-    } else {
+    function avisar(copiado) {
+      if (copiado) showToast('Enlace copiado', 1800);
+      else showToast('No se pudo copiar. El enlace está en la barra de direcciones del navegador.', 4500);
+    }
+    function copiarConTextarea() {
+      var bien = false, ta = null;
       try {
-        var ta = D.createElement('textarea');
+        ta = D.createElement('textarea');
         ta.value = url;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         D.body.appendChild(ta);
         ta.select();
-        D.execCommand('copy');
-        D.body.removeChild(ta);
-      } catch (e3) { }
+        bien = !!D.execCommand('copy');
+      } catch (e3) { bien = false; }
+      try { if (ta && ta.parentNode) ta.parentNode.removeChild(ta); } catch (e4) { }
+      return bien;
     }
-    showToast('Enlace copiado', 1800);
+    var viaApi = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var pr = navigator.clipboard.writeText(url);
+        viaApi = true;
+        if (pr && typeof pr.then === 'function') {
+          pr.then(function () { avisar(true); }, function () { avisar(copiarConTextarea()); });
+        } else {
+          avisar(true);
+        }
+      }
+    } catch (e5) { viaApi = false; }
+    if (!viaApi) avisar(copiarConTextarea());
     return url;
   }
 
@@ -15010,7 +15034,7 @@ function sensibilidad() {
     marcar();
     W.dispatchEvent(new Event('resize'));
   };
-  strip.querySelectorAll('[data-opt-sub="reglas"],[data-opt-sub="oferta"]').forEach(function (x) {
+  strip.querySelectorAll('[data-opt-sub]:not([data-opt-sub="sens"])').forEach(function (x) {
     x.addEventListener('click', function () {
       if (!enSens) return;
       W.switchDinoTab('oraculo');
@@ -16852,7 +16876,7 @@ function empaquetarXlsx(nombres, hojas, anchos) {
     nombres.map(function (n, i) { return '<sheet name="' + n + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets><calcPr fullCalcOnLoad="1"/></workbook>';
   var relLibro = cab + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     nombres.map(function (n, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') +
-    '<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    '<Relationship Id="rId' + (nombres.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
   var tipos = cab + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
     '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
     nombres.map(function (n, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') +
